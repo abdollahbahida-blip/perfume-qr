@@ -8,11 +8,11 @@ export const Route = createFileRoute("/_site/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: "Perfume QR — a scannable catalogue for every perfume boutique" },
+      { title: "Perfume QR — كاتالوج العطور ديالك بمسحة وحدة" },
       {
         name: "description",
         content:
-          "Give your perfume boutique its own link, catalogue and QR code. Clients browse your scents and order on WhatsApp in one tap.",
+          "عطي للبوتيك ديالك الرابط، الكاتالوج و الكود QR ديالو. الكليان كيقلبو فالعطور و كيطلبو على الواتساب بدقة وحدة.",
       },
     ],
   }),

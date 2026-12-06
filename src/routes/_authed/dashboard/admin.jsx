@@ -39,7 +39,7 @@ function AdminPage() {
       await toggle({ data: { shopId: shop.id, active } });
       await router.invalidate();
     } catch (error) {
-      toast.error(error?.message || "That boutique could not be updated.");
+      toast.error(error?.message || "ما قدرناش نبدلو هاد البوتيك.");
     } finally {
       setBusy(null);
     }
@@ -50,9 +50,9 @@ function AdminPage() {
     try {
       await removeShop({ data: { shopId: shop.id } });
       await router.invalidate();
-      toast.success(`${shop.name} deleted.`);
+      toast.success(`${shop.name} تحيد.`);
     } catch (error) {
-      toast.error(error?.message || "That boutique could not be deleted.");
+      toast.error(error?.message || "ما قدرناش نمسحو هاد البوتيك.");
     } finally {
       setBusy(null);
     }
@@ -63,30 +63,29 @@ function AdminPage() {
 
   return (
     <div className="px-6 py-10 md:px-10 md:py-14">
-      <p className="label-caps">Platform</p>
-      <h1 className="mt-3 text-4xl md:text-5xl">All boutiques</h1>
+      <p className="label-caps">المنصة</p>
+      <h1 className="mt-3 text-4xl md:text-5xl">كل البوتيكات</h1>
       <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted-foreground">
-        Every boutique on Perfume QR, with its catalogue. Hide a boutique to take it offline without
-        deleting it.
+        كل بوتيك فـ Perfume QR، مع الكاتالوج ديالو. خبّي بوتيك باش تحيدو بلا ما تمسحو.
       </p>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Boutiques" value={shops.length} />
-        <StatCard label="Live" value={live} />
-        <StatCard label="Scents" value={scents} />
+        <StatCard label="البوتيكات" value={shops.length} />
+        <StatCard label="خدّام" value={live} />
+        <StatCard label="العطور" value={scents} />
       </div>
 
       <div className="mt-10 overflow-hidden rounded-sm border border-border bg-card">
-        <div className="hidden grid-cols-[2fr_1fr_1fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground md:grid">
-          <span>Boutique</span>
-          <span>Link</span>
-          <span>Scents</span>
-          <span className="text-right">Status</span>
+        <div className="hidden grid-cols-[2fr_1fr_1fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] text-muted-foreground md:grid">
+          <span>البوتيك</span>
+          <span>الرابط</span>
+          <span>العطور</span>
+          <span className="text-end">الحالة</span>
         </div>
 
         {shops.length === 0 ? (
           <p className="px-5 py-12 text-center text-[13px] text-muted-foreground">
-            No boutique has been created yet.
+            مازال ما تصاوب حتى بوتيك.
           </p>
         ) : (
           shops.map((shop) => (
@@ -98,16 +97,18 @@ function AdminPage() {
                 <Link
                   to="/dashboard/$shopId"
                   params={{ shopId: shop.id }}
-                  className="truncate font-heading text-xl leading-tight hover:text-accent"
+                  className="truncate font-heading text-xl leading-snug hover:text-accent"
                 >
                   {shop.name}
                 </Link>
                 <p className="truncate text-[11.5px] text-muted-foreground">
-                  {shop.city || "No city"}
+                  {shop.city || "بلا مدينة"}
                 </p>
               </div>
-              <p className="truncate text-[12.5px] text-muted-foreground">/s/{shop.slug}</p>
-              <p className="text-[12.5px] text-muted-foreground">{shop.product_count} scents</p>
+              <p className="truncate text-[12.5px] text-muted-foreground" dir="ltr">
+                /s/{shop.slug}
+              </p>
+              <p className="text-[12.5px] text-muted-foreground">{shop.product_count} عطر</p>
               <div className="flex items-center justify-end gap-3">
                 <Switch
                   checked={Boolean(shop.active)}
@@ -120,23 +121,23 @@ function AdminPage() {
                       type="button"
                       className="text-[12px] text-muted-foreground underline decoration-border underline-offset-4 hover:text-destructive hover:decoration-destructive"
                     >
-                      Delete
+                      حذف
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Delete {shop.name}?</AlertDialogTitle>
+                      <AlertDialogTitle>تحذف {shop.name}؟</AlertDialogTitle>
                       <AlertDialogDescription>
-                        The catalogue, its scents and its QR code will stop working permanently.
+                        الكاتالوج، العطور و الكود QR غادي يوقفو نهائياً.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel>إلغاء</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={() => destroy(shop)}
                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                       >
-                        Delete
+                        حذف
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>

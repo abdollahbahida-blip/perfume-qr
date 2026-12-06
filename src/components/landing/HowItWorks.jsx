@@ -1,18 +1,18 @@
 const STEPS = [
   {
     n: "01",
-    title: "Create your boutique",
-    copy: "Pick your name, your link, your logo and your WhatsApp number. It takes a minute and it is yours alone.",
+    title: "دير البوتيك ديالك",
+    copy: "ختار السمية، الرابط، اللوگو و رقم الواتساب. كياخد دقيقة و كيبقى ديالك وحدك.",
   },
   {
     n: "02",
-    title: "Fill your shelves",
-    copy: "Add each scent with its house, notes, sizes and price. Your catalogue updates the moment you save.",
+    title: "عمّر الرفوف",
+    copy: "زيد كل عطر مع الماركة، النوتات، الحجم و الثمن. الكاتالوج كيتبدل غير كتسجّل.",
   },
   {
     n: "03",
-    title: "Print the QR",
-    copy: "Download your code, place it on the counter or on each tester, and let clients browse and order.",
+    title: "طبع الكود",
+    copy: "حمّل الكود، حطو على الكونتوار ولا على كل عطرة، و خلي الكليان يقلبو و يطلبو.",
   },
 ];
 
@@ -22,14 +22,13 @@ export default function HowItWorks() {
       <div className="shell">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="label-caps">How it works</p>
-            <h2 className="mt-4 max-w-xl text-4xl leading-[1.1] md:text-5xl">
-              From the bottle on your shelf to a message on your phone.
+            <p className="label-caps">كيفاش كيخدم</p>
+            <h2 className="mt-4 max-w-xl text-4xl leading-[1.25] md:text-5xl">
+              من العطرة اللي فالرف حتى للرسالة اللي فالتليفون ديالك.
             </h2>
           </div>
           <p className="max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-            No marketplace, no commission, no shared listings. Each boutique is completely
-            independent.
+            بلا ماركيت، بلا كوميسيون، بلا إعلانات مشتركة. كل بوتيك مستقل تماماً.
           </p>
         </div>
 
@@ -37,7 +36,7 @@ export default function HowItWorks() {
           {STEPS.map((step) => (
             <div key={step.n} className="bg-card p-8 md:p-10">
               <p className="font-heading text-3xl text-accent">{step.n}</p>
-              <h3 className="mt-6 text-2xl leading-tight">{step.title}</h3>
+              <h3 className="mt-6 text-2xl leading-snug">{step.title}</h3>
               <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
                 {step.copy}
               </p>

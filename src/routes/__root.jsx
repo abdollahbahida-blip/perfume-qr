@@ -11,11 +11,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Perfume QR" },
+      { title: "Perfume QR — كاتالوج العطور بمسحة وحدة" },
       {
         name: "description",
         content:
-          "Perfume QR gives every independent perfume boutique its own scannable catalogue, WhatsApp ordering and QR code.",
+          "Perfume QR كتعطي كل بوتيك عطور الرابط ديالو، الكاتالوج ديالو و الكود QR ديالو، و الطلبات كتوصل مباشرة على الواتساب.",
       },
       { name: "theme-color", content: "#F7F2E9" },
     ],
@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap",
       },
     ],
   }),
@@ -46,7 +46,7 @@ function RootComponent() {
 
 function RootDocument({ children }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>

@@ -49,84 +49,88 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
       }}
     >
       <section className="space-y-4">
-        <h2 className="text-2xl">The house</h2>
+        <h2 className="text-2xl">البيت</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Boutique name">
+          <Field label="سمية البوتيك">
             <input
               required
               value={values.name}
               onChange={set("name")}
-              placeholder="Maison Oud"
+              placeholder="دار العود"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
-          <Field label="Link" hint="Your catalogue lives at /s/your-link">
+          <Field label="الرابط" hint="الكاتالوج ديالك كيكون فـ /s/الرابط-ديالك">
             <div className="flex items-center rounded-sm border border-input bg-card focus-within:border-foreground/40">
-              <span className="pl-3 text-[13px] text-muted-foreground">/s/</span>
+              <span className="pl-3 text-[13px] text-muted-foreground" dir="ltr">
+                /s/
+              </span>
               <input
                 required
+                dir="ltr"
                 value={values.slug}
                 onChange={(event) => {
                   setSlugTouched(true);
                   setValues((current) => ({ ...current, slug: slugify(event.target.value) }));
                 }}
-                placeholder="maison-oud"
+                placeholder="dar-al-oud"
                 className="h-10 w-full bg-transparent px-1 pr-3 text-[13.5px] outline-none"
               />
             </div>
           </Field>
         </div>
-        <Field label="Tagline" hint="One line under your name">
+        <Field label="الجملة التعريفية" hint="سطر وحد تحت السمية">
           <input
             value={values.tagline}
             onChange={set("tagline")}
-            placeholder="Rare oud, blended in Marrakech"
+            placeholder="عود أصيل، مركّب ففاس"
             className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
           />
         </Field>
-        <Field label="About">
+        <Field label="على البوتيك">
           <textarea
             value={values.description}
             onChange={set("description")}
             rows={3}
-            placeholder="A few words about your boutique and what you love to blend."
+            placeholder="شي كلمات على البوتيك ديالك و على اللي كتحب تركب."
             className="w-full rounded-sm border border-input bg-card px-3 py-2 text-[13.5px] outline-none focus:border-foreground/40"
           />
         </Field>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl">Identity</h2>
+        <h2 className="text-2xl">الهوية</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <ImageField
-            label="Logo"
+            label="اللوگو"
             value={values.logo_url}
             onChange={(url) => setValues((current) => ({ ...current, logo_url: url }))}
-            hint="Square works best (stored publicly — anyone with the link can open it)"
+            hint="المربّع كيخدم أكثر (مخزّن عمومياً — أي واحد عندو الرابط يقدر يفتحو)"
           />
           <ImageField
-            label="Cover"
+            label="صورة الغلاف"
             value={values.cover_url}
             onChange={(url) => setValues((current) => ({ ...current, cover_url: url }))}
-            hint="Wide image for the top of your catalogue"
+            hint="صورة عريضة لفوق الكاتالوج ديالك"
             ratio="aspect-[4/3]"
           />
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-2xl">Orders</h2>
+        <h2 className="text-2xl">الطلبات</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="WhatsApp number" hint="With country code, e.g. 212612345678">
+          <Field label="رقم الواتساب" hint="بالكود الدولي، مثلاً 212612345678">
             <input
               required
+              dir="ltr"
               value={values.whatsapp_number}
               onChange={set("whatsapp_number")}
               placeholder="212612345678"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
-          <Field label="Currency">
+          <Field label="العملة">
             <select
               value={values.currency}
               onChange={set("currency")}
@@ -139,32 +143,33 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
               ))}
             </select>
           </Field>
-          <Field label="City">
+          <Field label="المدينة">
             <input
               value={values.city}
               onChange={set("city")}
-              placeholder="Marrakech"
+              placeholder="فاس"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
-          <Field label="Address">
+          <Field label="العنوان">
             <input
               value={values.address}
               onChange={set("address")}
-              placeholder="12 rue des Épices"
+              placeholder="12 زنقة العطارين"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
-          <Field label="Instagram">
+          <Field label="إنستغرام">
             <input
               value={values.instagram}
               onChange={set("instagram")}
-              placeholder="@maisonoud"
+              dir="ltr"
+              placeholder="@daraloud"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
           {showStatus ? (
-            <Field label="Visibility">
+            <Field label="الظهور">
               <label className="flex h-10 items-center gap-2.5 rounded-sm border border-input bg-card px-3 text-[13px]">
                 <input
                   type="checkbox"
@@ -173,7 +178,7 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
                     setValues((current) => ({ ...current, active: event.target.checked }))
                   }
                 />
-                Boutique is live
+                البوتيك خدّام
               </label>
             </Field>
           ) : null}
@@ -182,7 +187,7 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
 
       <div className="flex items-center gap-3 border-t border-border pt-6">
         <button type="submit" disabled={saving} className="btn-gold px-6 py-3 disabled:opacity-60">
-          {saving ? "Saving…" : submitLabel}
+          {saving ? "كنسجّل…" : submitLabel}
         </button>
       </div>
     </form>

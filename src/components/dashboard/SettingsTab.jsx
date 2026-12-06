@@ -29,9 +29,9 @@ export default function SettingsTab({ shop }) {
     try {
       await save({ data: { ...values, shopId: shop.id } });
       await router.invalidate();
-      toast.success("Boutique updated.");
+      toast.success("البوتيك تبدل.");
     } catch (error) {
-      toast.error(error?.message || "That change could not be saved.");
+      toast.error(error?.message || "ما قدرناش نسجلو هاد التبديل.");
     } finally {
       setSaving(false);
     }
@@ -42,10 +42,10 @@ export default function SettingsTab({ shop }) {
     try {
       await removeShop({ data: { shopId: shop.id } });
       await router.invalidate();
-      toast.success("Boutique deleted.");
+      toast.success("البوتيك تحيد.");
       navigate({ to: "/dashboard" });
     } catch (error) {
-      toast.error(error?.message || "That boutique could not be deleted.");
+      toast.error(error?.message || "ما قدرناش نمسحو هاد البوتيك.");
       setDeleting(false);
     }
   };
@@ -57,15 +57,15 @@ export default function SettingsTab({ shop }) {
           initial={shop}
           onSubmit={submit}
           saving={saving}
-          submitLabel="Save changes"
+          submitLabel="سجّل التبديلات"
           showStatus
         />
       </div>
 
       <div className="max-w-3xl rounded-sm border border-destructive/30 bg-destructive/5 p-6">
-        <h2 className="text-2xl">Delete this boutique</h2>
+        <h2 className="text-2xl">حذف هاد البوتيك</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-          The catalogue, its scents and the QR code stop working immediately. This cannot be undone.
+          الكاتالوج، العطور و الكود QR غادي يوقفو دغيا. ما تقدرش ترجع من بعد.
         </p>
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -73,24 +73,24 @@ export default function SettingsTab({ shop }) {
               type="button"
               className="mt-5 rounded-sm border border-destructive/40 px-4 py-2 text-[12.5px] text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground"
             >
-              Delete boutique
+              حذف البوتيك
             </button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete {shop.name}?</AlertDialogTitle>
+              <AlertDialogTitle>تحذف {shop.name}؟</AlertDialogTitle>
               <AlertDialogDescription>
-                Every scent in this catalogue will be removed and the QR code will stop working.
+                كل عطر فهاد الكاتالوج غادي يتحيد و الكود QR غادي يوقف.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Keep it</AlertDialogCancel>
+              <AlertDialogCancel>خليه</AlertDialogCancel>
               <AlertDialogAction
                 onClick={destroy}
                 disabled={deleting}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                {deleting ? "Deleting…" : "Delete"}
+                {deleting ? "كنحيد…" : "حذف"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

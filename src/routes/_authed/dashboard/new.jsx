@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowLeft } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import ShopForm from "@/components/dashboard/ShopForm";
 import { createShop } from "@/lib/server-fns";
 
@@ -22,10 +22,10 @@ function NewShop() {
     try {
       const shop = await save({ data: values });
       await router.invalidate();
-      toast.success("Boutique created — your QR code is ready.");
+      toast.success("البوتيك تصاوب — الكود QR ديالك واجد.");
       navigate({ to: "/dashboard/$shopId", params: { shopId: shop.id }, search: { tab: "qr" } });
     } catch (error) {
-      toast.error(error?.message || "That boutique could not be created.");
+      toast.error(error?.message || "ما قدرناش نصاوبو هاد البوتيك.");
     } finally {
       setSaving(false);
     }
@@ -37,17 +37,16 @@ function NewShop() {
         to="/dashboard"
         className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-3.5" strokeWidth={1.6} />
-        Back to your boutiques
+        <ArrowRight className="size-3.5" strokeWidth={1.6} />
+        رجع للبوتيكات ديالك
       </Link>
-      <h1 className="mt-5 text-4xl md:text-5xl">Open a boutique</h1>
+      <h1 className="mt-5 text-4xl md:text-5xl">حل بوتيك</h1>
       <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted-foreground">
-        This becomes your public catalogue: your name, your scents, your WhatsApp. You can change
-        everything later.
+        هادا كيولي هو الكاتالوج العمومي ديالك: السمية، العطور، الواتساب. كلشي كتقدر تبدلو من بعد.
       </p>
 
       <div className="mt-10 max-w-3xl">
-        <ShopForm onSubmit={submit} saving={saving} submitLabel="Create boutique" />
+        <ShopForm onSubmit={submit} saving={saving} submitLabel="دير البوتيك" />
       </div>
     </div>
   );

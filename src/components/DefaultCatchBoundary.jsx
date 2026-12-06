@@ -10,9 +10,9 @@ export function DefaultCatchBoundary({ error }) {
       <ErrorComponent error={error} />
       <div className="flex gap-2">
         <Button variant="outline" onClick={() => router.invalidate()}>
-          Try again
+          عاود المحاولة
         </Button>
-        <Button asChild>{isRoot ? <Link to="/">Home</Link> : <Link to="/" onClick={(e) => { e.preventDefault(); window.history.back(); }}>Go back</Link>}</Button>
+        <Button asChild>{isRoot ? <Link to="/">الرئيسية</Link> : <Link to="/" onClick={(e) => { e.preventDefault(); window.history.back(); }}>رجع</Link>}</Button>
       </div>
     </div>
   );

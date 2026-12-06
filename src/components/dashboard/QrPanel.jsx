@@ -19,60 +19,61 @@ export default function QrPanel({ shop }) {
     <div>
       <div className="grid gap-8 md:grid-cols-[260px_1fr] md:items-start">
         <div className="rounded-sm border border-border bg-card p-4">
-        <Image src={qr} alt={`QR code for ${shop.name}`} className="h-auto w-full" />
-      </div>
-
-      <div>
-        <h2 className="text-2xl">Your QR code</h2>
-        <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
-          Print it on the counter, on a tester strip or on a card in the window. Every scan opens
-          your catalogue.
-        </p>
-
-        <div className="mt-6 flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-2">
-          <span className="truncate text-[13px]">{link}</span>
-          <button
-            type="button"
-            onClick={copy}
-            className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground"
-          >
-            {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-            {copied ? "Copied" : "Copy"}
-          </button>
+          <Image src={qr} alt={`كود QR ديال ${shop.name}`} className="h-auto w-full" />
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-3">
-          <a
-            href={qr}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-gold px-5 py-2.5"
-          >
-            Save QR image
-          </a>
-          <a
-            href={link}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-2.5 text-[13px] transition-colors hover:bg-secondary"
-          >
-            <ExternalLink className="size-3.5" strokeWidth={1.6} />
-            Open catalogue
-          </a>
-        </div>
+        <div>
+          <h2 className="text-2xl">كود QR ديالك</h2>
+          <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
+            طبعو على الكونتوار، على العطرات ولا على كارت فالشباك. كل مسحة كتحل الكاتالوج ديالك.
+          </p>
 
-        <p className="mt-6 text-[11.5px] text-muted-foreground">
-          Changing your link changes the QR code. Re-download it after any change.
-        </p>
+          <div className="mt-6 flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-2">
+            <span className="truncate text-[13px]" dir="ltr">
+              {link}
+            </span>
+            <button
+              type="button"
+              onClick={copy}
+              className="mr-auto inline-flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground"
+            >
+              {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+              {copied ? "تنسخ" : "نسخ"}
+            </button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href={qr}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-gold px-5 py-2.5"
+            >
+              حمّل صورة QR
+            </a>
+            <a
+              href={link}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-2.5 text-[13px] transition-colors hover:bg-secondary"
+            >
+              <ExternalLink className="size-3.5" strokeWidth={1.6} />
+              فتح الكاتالوج
+            </a>
+          </div>
+
+          <p className="mt-6 text-[11.5px] text-muted-foreground">
+            تبديل الرابط كيبدل الكود QR. حمّلو من جديد من بعد كل تبديل.
+          </p>
         </div>
       </div>
 
       <div className="mt-12 border-t border-border pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h3 className="text-2xl">Counter card</h3>
+            <h3 className="text-2xl">كارت الكونتوار</h3>
             <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              A6 card in Darija, ready for the printer. Place it next to the testers.
+              كارت A6 بالدارجة، واجد للطابعة. حطو حدا العطرات.
             </p>
           </div>
           <button
@@ -81,7 +82,7 @@ export default function QrPanel({ shop }) {
             className="btn-gold gap-2 px-5 py-2.5"
           >
             <Printer className="size-4" strokeWidth={1.6} />
-            Print card
+            طبع الكارت
           </button>
         </div>
 

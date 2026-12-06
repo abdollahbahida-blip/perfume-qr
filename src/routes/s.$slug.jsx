@@ -11,13 +11,13 @@ export const Route = createFileRoute("/s/$slug")({
   head: ({ loaderData }) => ({
     meta: [
       {
-        title: loaderData ? `${loaderData.shop.name} — Perfume QR` : "Boutique — Perfume QR",
+        title: loaderData ? `${loaderData.shop.name} — Perfume QR` : "بوتيك — Perfume QR",
       },
       {
         name: "description",
         content:
           loaderData?.shop?.tagline ||
-          "Browse this perfume catalogue and order directly on WhatsApp.",
+          "قلّب فهاد الكاتالوج ديال العطور و اطلب مباشرة على الواتساب.",
       },
     ],
   }),
@@ -30,13 +30,12 @@ function Storefront() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <Sparkles className="size-6 text-accent" strokeWidth={1.4} />
-        <h1 className="mt-6 text-4xl">This boutique is not open.</h1>
+        <h1 className="mt-6 text-4xl">هاد البوتيك ماشي محلول.</h1>
         <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-          The link may have changed, or the boutique is taking a pause. Ask the owner for their new
-          QR code.
+          يمكن الرابط تبدل، ولا البوتيك واقف شي شوية. سول المولّف على الكود الجديد.
         </p>
         <Link to="/shops" className="btn-gold mt-8 px-6 py-3">
-          Browse the boutiques
+          شوف البوتيكات
         </Link>
       </div>
     );
@@ -70,7 +69,7 @@ function Storefront() {
             className="hidden items-center gap-2 rounded-sm bg-primary px-4 py-2 text-[12.5px] text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex"
           >
             <MessageCircle className="size-3.5" strokeWidth={1.7} />
-            WhatsApp
+            واتساب
           </a>
         </div>
       </header>
@@ -97,16 +96,16 @@ function Storefront() {
               {shop.name.slice(0, 1)}
             </span>
           )}
-          <h1 className="mt-6 text-5xl leading-[1.05] md:text-6xl">{shop.name}</h1>
+          <h1 className="mt-6 text-5xl leading-[1.2] md:text-6xl">{shop.name}</h1>
           {shop.tagline ? (
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-primary-foreground/80">
               {shop.tagline}
             </p>
           ) : null}
           {shop.city || shop.address ? (
-            <p className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] uppercase tracking-[0.2em] text-primary-foreground/70">
+            <p className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] text-primary-foreground/70">
               <MapPin className="size-3" strokeWidth={1.6} />
-              {[shop.address, shop.city].filter(Boolean).join(", ")}
+              {[shop.address, shop.city].filter(Boolean).join("، ")}
             </p>
           ) : null}
         </div>
@@ -115,10 +114,10 @@ function Storefront() {
       <div className="shell relative -mt-8">
         <div className="flex flex-col items-center justify-between gap-4 rounded-sm border border-border bg-card px-5 py-4 sm:flex-row">
           <p className="text-[13px] text-muted-foreground">
-            {shop.description || "Questions, a gift, a discovery set? Write to us directly."}
+            {shop.description || "شي سؤال، هدية، ولا بغيتي تشوف العطور؟ كتب لينا مباشرة."}
           </p>
           <a href={greeting} target="_blank" rel="noreferrer" className="btn-gold shrink-0 px-5 py-2.5">
-            Order on WhatsApp
+            اطلب على واتساب
           </a>
         </div>
       </div>
@@ -126,11 +125,11 @@ function Storefront() {
       <section className="shell py-14 md:py-20">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="label-caps">The catalogue</p>
-            <h2 className="mt-3 text-4xl md:text-5xl">Scents</h2>
+            <p className="label-caps">الكاتالوج</p>
+            <h2 className="mt-3 text-4xl md:text-5xl">العطور</h2>
           </div>
           <p className="hidden text-[12px] text-muted-foreground sm:block">
-            Tap a bottle to see its notes
+            دق على عطرة باش تشوف النوتات
           </p>
         </div>
 
@@ -141,12 +140,12 @@ function Storefront() {
 
       <footer className="border-t border-border py-10">
         <div className="shell flex flex-col items-center gap-2 text-center text-[12px] text-muted-foreground">
-          {shop.instagram ? <p>{shop.instagram}</p> : null}
+          {shop.instagram ? <p dir="ltr">{shop.instagram}</p> : null}
           <Link
             to="/"
             className="underline decoration-border underline-offset-4 hover:decoration-foreground"
           >
-            Catalogue by Perfume QR
+            كاتالوج من Perfume QR
           </Link>
         </div>
       </footer>
@@ -158,7 +157,7 @@ function Storefront() {
         className="btn-gold fixed inset-x-4 bottom-4 z-40 gap-2 py-3 shadow-xl sm:hidden"
       >
         <MessageCircle className="size-4" strokeWidth={1.7} />
-        Order on WhatsApp
+        اطلب على واتساب
       </a>
     </div>
   );

@@ -3,33 +3,33 @@ import { Link2, MessageCircle, QrCode, Palette, Package, LayoutDashboard } from 
 const FEATURES = [
   {
     icon: Link2,
-    title: "Your own address",
-    copy: "A clean link on your own slug — perfume-qr.com/s/your-house — never a shared listing.",
+    title: "الرابط ديالك وحدك",
+    copy: "رابط نقي على السميّة ديالك — /s/سميّة-البوتيك — ماشي إعلان مشترك مع شي حد آخر.",
   },
   {
     icon: Package,
-    title: "A catalogue that stays current",
-    copy: "House, notes, sizes, prices and stock, edited in seconds from your dashboard.",
+    title: "كاتالوج كيبقى محدّث",
+    copy: "الماركة، النوتات، الأحجام، الأثمنة و الستوك، كتعدلهم فثواني من الداشبورد.",
   },
   {
     icon: MessageCircle,
-    title: "Orders on WhatsApp",
-    copy: "Clients tap once and arrive in your chat with the exact scent and size already written.",
+    title: "الطلبات على واتساب",
+    copy: "الكليان كيدق مرة وحدة و كيوصل للشات ديالك و العطر و الحجم مكتوبين.",
   },
   {
     icon: QrCode,
-    title: "A QR for every counter",
-    copy: "Download the code as an image or print it on a card for the shelf and the tester strip.",
+    title: "كود QR لكل كونتوار",
+    copy: "حمّل الكود كصورة ولا طبعو على كارت للرف و للعطرات.",
   },
   {
     icon: Palette,
-    title: "Your identity, not ours",
-    copy: "Your logo, your colours, your words. The boutique looks like your boutique.",
+    title: "الهوية ديالك، ماشي ديالنا",
+    copy: "اللوگو ديالك، الألوان ديالك، الكلام ديالك. البوتيك كيبان بوتيك ديالك.",
   },
   {
     icon: LayoutDashboard,
-    title: "Private by design",
-    copy: "The dashboard is yours alone. Clients only ever see the catalogue you publish.",
+    title: "خصوصية بالتصميم",
+    copy: "الداشبورد ديالك وحدك. الكليان كيشوفو غير الكاتالوج اللي كتنشر.",
   },
 ];
 
@@ -38,9 +38,9 @@ export default function Features() {
     <section className="border-t border-border/70 bg-secondary/30 py-20 md:py-28">
       <div className="shell">
         <div className="max-w-2xl">
-          <p className="label-caps">What you get</p>
-          <h2 className="mt-4 text-4xl leading-[1.1] md:text-5xl">
-            Everything a perfume house needs, and nothing it does not.
+          <p className="label-caps">شنو كتاخد</p>
+          <h2 className="mt-4 text-4xl leading-[1.25] md:text-5xl">
+            كلشي اللي محتاجو بيت عطور، و لا شي حاجة زايدة.
           </h2>
         </div>
 

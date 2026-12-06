@@ -17,16 +17,16 @@ export default function SiteHeader() {
             to="/shops"
             className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
           >
-            Boutiques
+            البوتيكات
           </Link>
           <Link
             to="/dashboard"
             className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
           >
-            Dashboard
+            الداشبورد
           </Link>
           <Link to="/register" className="btn-gold">
-            Open a boutique
+            دير بوتيك
           </Link>
         </nav>
       </div>

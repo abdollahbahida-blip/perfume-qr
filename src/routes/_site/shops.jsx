@@ -8,10 +8,10 @@ export const Route = createFileRoute("/_site/shops")({
   loader: () => listPublicShops(),
   head: () => ({
     meta: [
-      { title: "Boutiques — Perfume QR" },
+      { title: "البوتيكات — Perfume QR" },
       {
         name: "description",
-        content: "Browse independent perfume boutiques and their catalogues on Perfume QR.",
+        content: "قلّب فبوتيكات العطور المستقلة و الكاتالوجات ديالهم على Perfume QR.",
       },
     ],
   }),
@@ -22,10 +22,10 @@ function ShopsPage() {
 
   return (
     <div className="shell py-16 md:py-24">
-      <p className="label-caps">The houses</p>
-      <h1 className="mt-4 max-w-2xl text-5xl leading-[1.05] md:text-6xl">Boutiques</h1>
+      <p className="label-caps">البيوتات</p>
+      <h1 className="mt-4 max-w-2xl text-5xl leading-[1.2] md:text-6xl">البوتيكات</h1>
       <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-        Every boutique here keeps its own catalogue, its own WhatsApp and its own QR code.
+        كل بوتيك هنا عندو الكاتالوج ديالو، الواتساب ديالو و الكود QR ديالو.
       </p>
 
       {shops.length === 0 ? (
@@ -33,12 +33,12 @@ function ShopsPage() {
           <span className="grid size-11 place-items-center rounded-full border border-foreground/15 text-accent">
             <Sparkles className="size-5" strokeWidth={1.4} />
           </span>
-          <h2 className="mt-6 text-3xl">No boutique has opened its doors yet.</h2>
+          <h2 className="mt-6 text-3xl">مازال ما حل حتى بوتيك.</h2>
           <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-            Be the first house on Perfume QR and put your catalogue behind a single scan.
+            كون أول بيت عطور فـ Perfume QR و حط الكاتالوج ديالك ورا مسحة وحدة.
           </p>
           <Link to="/register" className="btn-gold mt-8 px-6 py-3">
-            Open a boutique
+            دير بوتيك
           </Link>
         </div>
       ) : (
@@ -78,9 +78,9 @@ function ShopsPage() {
                   </span>
                 )}
                 <div>
-                  <h2 className="font-heading text-2xl leading-tight">{shop.name}</h2>
+                  <h2 className="font-heading text-2xl leading-snug">{shop.name}</h2>
                   <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-                    {[shop.city, `${shop.product_count} scents`].filter(Boolean).join(" · ")}
+                    {[shop.city, `${shop.product_count} عطر`].filter(Boolean).join(" · ")}
                   </p>
                 </div>
               </div>

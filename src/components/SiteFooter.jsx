@@ -13,39 +13,39 @@ export default function SiteFooter() {
             <span className="font-heading text-xl leading-none">Perfume QR</span>
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-            Independent perfume boutiques, each with its own link, its own catalogue and its own
-            QR code. Nothing else in the way.
+            بوتيكات عطور مستقلة، كل واحد عندو الرابط ديالو، الكاتالوج ديالو و الكود QR ديالو. بلا
+            وسطاء.
           </p>
         </div>
 
         <div className="flex gap-14 text-[13px]">
           <div className="space-y-3">
-            <p className="label-caps">Platform</p>
+            <p className="label-caps">المنصة</p>
             <Link to="/shops" className="block text-muted-foreground hover:text-foreground">
-              Boutiques
+              البوتيكات
             </Link>
             <Link to="/register" className="block text-muted-foreground hover:text-foreground">
-              Open a boutique
+              دير بوتيك
             </Link>
             <Link to="/login" className="block text-muted-foreground hover:text-foreground">
-              Sign in
+              دخول
             </Link>
           </div>
           <div className="space-y-3">
-            <p className="label-caps">Boutique owners</p>
+            <p className="label-caps">لأصحاب البوتيكات</p>
             <Link to="/login" className="block text-muted-foreground hover:text-foreground">
-              Sign in
+              دخول
             </Link>
             <Link to="/register" className="block text-muted-foreground hover:text-foreground">
-              Create an account
+              إنشاء حساب
             </Link>
           </div>
         </div>
       </div>
       <div className="border-t border-border/70">
         <div className="shell flex flex-col gap-2 py-6 text-[12px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© Perfume QR. Every scent, one scan away.</p>
-          <p>Built for independent perfumers.</p>
+          <p>© Perfume QR. كل عطر، بمسحة وحدة.</p>
+          <p>مصنوع للعطّارين المستقلين.</p>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpLeft } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProductsTab from "@/components/dashboard/ProductsTab";
 import SettingsTab from "@/components/dashboard/SettingsTab";
@@ -27,21 +27,21 @@ function ManageShop() {
         to="/dashboard"
         className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground hover:text-foreground"
       >
-        <ArrowLeft className="size-3.5" strokeWidth={1.6} />
-        Back to your boutiques
+        <ArrowRight className="size-3.5" strokeWidth={1.6} />
+        رجع للبوتيكات ديالك
       </Link>
 
       <div className="mt-5 flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="label-caps">Boutique</span>
-            <span className="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              {shop.active ? "Live" : "Hidden"}
+            <span className="label-caps">بوتيك</span>
+            <span className="rounded-full border border-border px-2 py-0.5 text-[10px] text-muted-foreground">
+              {shop.active ? "خدّام" : "مخفي"}
             </span>
           </div>
           <h1 className="mt-2 text-4xl md:text-5xl">{shop.name}</h1>
           <p className="mt-2 text-[13px] text-muted-foreground">
-            /s/{shop.slug}
+            <span dir="ltr">/s/{shop.slug}</span>
             {shop.city ? ` · ${shop.city}` : ""}
           </p>
         </div>
@@ -51,8 +51,8 @@ function ManageShop() {
           target="_blank"
           className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 text-[13px] transition-colors hover:bg-secondary"
         >
-          Open catalogue
-          <ArrowUpRight className="size-3.5" strokeWidth={1.6} />
+          فتح الكاتالوج
+          <ArrowUpLeft className="size-3.5" strokeWidth={1.6} />
         </Link>
       </div>
 
@@ -62,19 +62,19 @@ function ManageShop() {
             value="products"
             className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
           >
-            Scents
+            العطور
           </TabsTrigger>
           <TabsTrigger
             value="qr"
             className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
           >
-            QR code
+            كود QR
           </TabsTrigger>
           <TabsTrigger
             value="settings"
             className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
           >
-            Settings
+            الإعدادات
           </TabsTrigger>
         </TabsList>
 

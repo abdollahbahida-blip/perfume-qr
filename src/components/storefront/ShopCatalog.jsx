@@ -19,10 +19,9 @@ export default function ShopCatalog({ shop, products }) {
   if (products.length === 0) {
     return (
       <div className="mt-12 rounded-sm border border-dashed border-border px-6 py-20 text-center">
-        <h2 className="text-3xl">The shelves are being prepared.</h2>
+        <h2 className="text-3xl">الرفوف كيتوجدو.</h2>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
-          This boutique has not published its scents yet. Write to them on WhatsApp to ask what is
-          in store.
+          هاد البوتيك مازال ما نشرش العطور ديالو. كتب ليهم على الواتساب و سولهم شنو كاين.
         </p>
       </div>
     );
@@ -41,7 +40,7 @@ export default function ShopCatalog({ shop, products }) {
                 : "border-border text-muted-foreground hover:text-foreground"
             }`}
           >
-            All
+            الكل
           </button>
           {families.map((name) => (
             <button

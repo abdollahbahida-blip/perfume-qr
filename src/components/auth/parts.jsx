@@ -21,7 +21,7 @@ export function SubmitButton({ busy, busyLabel, children, ...props }) {
     <Button type="submit" className="h-12 w-full font-medium" disabled={busy} {...props}>
       {busy ? (
         <>
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+          <Loader2 className="ml-2 h-4 w-4 animate-spin" aria-hidden="true" />
           {busyLabel}
         </>
       ) : (
@@ -37,10 +37,10 @@ export function GoogleButton({ returnTo, onError }) {
       type="button"
       variant="outline"
       className="mb-6 h-12 w-full text-sm font-medium"
-      onClick={() => signInWithProvider("google", returnTo).catch((err) => onError(err.message || "Unable to sign in with Google"))}
+      onClick={() => signInWithProvider("google", returnTo).catch((err) => onError(err.message || "ما قدرناش ندخلو بجوجل"))}
     >
-      <GoogleIcon className="mr-2 h-5 w-5" />
-      Continue with Google
+      <GoogleIcon className="ml-2 h-5 w-5" />
+      كمّل بجوجل
     </Button>
   );
 }
@@ -51,8 +51,8 @@ export function OrDivider() {
       <div className="absolute inset-0 flex items-center">
         <div className="w-full border-t border-border" />
       </div>
-      <div className="relative flex justify-center text-xs uppercase">
-        <span className="bg-card px-3 text-muted-foreground">or</span>
+      <div className="relative flex justify-center text-xs">
+        <span className="bg-card px-3 text-muted-foreground">ولا</span>
       </div>
     </div>
   );

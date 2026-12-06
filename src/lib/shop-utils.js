@@ -8,18 +8,21 @@ export function slugify(value) {
     .slice(0, 60);
 }
 
+const CURRENCY_LABEL = {
+  MAD: "درهم",
+  EUR: "يورو",
+  USD: "دولار",
+  GBP: "جنيه",
+  AED: "درهم إماراتي",
+};
+
 export function formatPrice(value, currency = "MAD") {
   const amount = Number(value);
   if (!Number.isFinite(amount)) return "";
-  try {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    }).format(amount);
-  } catch {
-    return `${amount} ${currency}`;
-  }
+  const number = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
+  }).format(amount);
+  return `${number} ${CURRENCY_LABEL[currency] || currency}`;
 }
 
 export function waLink(number, message) {
@@ -39,12 +42,12 @@ export function qrImageUrl(link, size = 640) {
 
 export function orderMessage(shop, product) {
   if (!product) {
-    return `Hello ${shop.name}, I found your catalogue on Perfume QR and I would like some advice.`;
+    return `سلام ${shop.name}، لقيت الكاتالوج ديالكم فـ Perfume QR و بغيت شي نصيحة.`;
   }
   const details = [product.size, formatPrice(product.price, shop.currency)]
     .filter(Boolean)
     .join(" — ");
-  return `Hello ${shop.name}, I am interested in ${product.name}${
+  return `سلام ${shop.name}، مهتم بـ ${product.name}${
     details ? ` (${details})` : ""
-  }. Is it available?`;
+  }. واش متوفر؟`;
 }

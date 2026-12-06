@@ -48,9 +48,9 @@ export default function ProductsTab({ shop, products }) {
       await router.invalidate();
       setOpen(false);
       setEditing(null);
-      toast.success(editing ? "Scent updated." : "Scent added to your catalogue.");
+      toast.success(editing ? "العطر تبدل." : "العطر تزاد فالكاتالوج ديالك.");
     } catch (error) {
-      toast.error(error?.message || "That scent could not be saved.");
+      toast.error(error?.message || "ما قدرناش نسجلو هاد العطر.");
     } finally {
       setSaving(false);
     }
@@ -61,7 +61,7 @@ export default function ProductsTab({ shop, products }) {
       await setStock({ data: { productId: product.id, in_stock } });
       await router.invalidate();
     } catch (error) {
-      toast.error(error?.message || "Stock could not be updated.");
+      toast.error(error?.message || "ما قدرناش نبدلو الستوك.");
     }
   };
 
@@ -69,9 +69,9 @@ export default function ProductsTab({ shop, products }) {
     try {
       await remove({ data: { productId: product.id } });
       await router.invalidate();
-      toast.success("Scent removed.");
+      toast.success("العطر تحيد.");
     } catch (error) {
-      toast.error(error?.message || "That scent could not be removed.");
+      toast.error(error?.message || "ما قدرناش نحيّدو هاد العطر.");
     }
   };
 
@@ -80,20 +80,20 @@ export default function ProductsTab({ shop, products }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted-foreground">
           {products.length === 0
-            ? "No scents yet."
-            : `${products.length} scent${products.length > 1 ? "s" : ""} in this catalogue`}
+            ? "ما كاين حتى عطر."
+            : `${products.length} عطر فهاد الكاتالوج`}
         </p>
         <button type="button" onClick={openNew} className="btn-gold gap-2 px-4 py-2.5">
           <Plus className="size-4" strokeWidth={1.8} />
-          Add a scent
+          زيد عطر
         </button>
       </div>
 
       {products.length === 0 ? (
         <div className="mt-6 rounded-sm border border-dashed border-border px-6 py-16 text-center">
-          <h3 className="text-2xl">Your shelves are empty.</h3>
+          <h3 className="text-2xl">الرفوف خاوية.</h3>
           <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-            Add your first bottle and it appears on your catalogue instantly.
+            زيد أول عطرة و كتبان فالمات الكاتالوج ديالك.
           </p>
         </div>
       ) : (
@@ -121,7 +121,7 @@ export default function ProductsTab({ shop, products }) {
                     formatPrice(product.price, shop.currency),
                     product.size,
                     product.family,
-                    product.featured ? "Featured" : null,
+                    product.featured ? "مميّز" : null,
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -129,7 +129,7 @@ export default function ProductsTab({ shop, products }) {
               </div>
 
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="text-[11px] text-muted-foreground">In stock</span>
+                <span className="text-[11px] text-muted-foreground">متوفر</span>
                 <Switch
                   checked={product.in_stock !== false}
                   onCheckedChange={(checked) => toggleStock(product, checked)}
@@ -139,7 +139,7 @@ export default function ProductsTab({ shop, products }) {
               <button
                 type="button"
                 onClick={() => openEdit(product)}
-                aria-label={`Edit ${product.name}`}
+                aria-label={`تعديل ${product.name}`}
                 className="grid size-9 place-items-center rounded-sm border border-border text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Pencil className="size-3.5" strokeWidth={1.6} />
@@ -149,7 +149,7 @@ export default function ProductsTab({ shop, products }) {
                 <AlertDialogTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`Remove ${product.name}`}
+                    aria-label={`حذف ${product.name}`}
                     className="grid size-9 place-items-center rounded-sm border border-border text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
                   >
                     <Trash2 className="size-3.5" strokeWidth={1.6} />
@@ -157,18 +157,18 @@ export default function ProductsTab({ shop, products }) {
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Remove {product.name}?</AlertDialogTitle>
+                    <AlertDialogTitle>تحيد {product.name}؟</AlertDialogTitle>
                     <AlertDialogDescription>
-                      It disappears from your catalogue and from any QR code that points to it.
+                      غادي يختفي من الكاتالوج ديالك و من أي كود QR كيشير ليه.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Keep it</AlertDialogCancel>
+                    <AlertDialogCancel>خليه</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={() => destroy(product)}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      Remove
+                      حيّد
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

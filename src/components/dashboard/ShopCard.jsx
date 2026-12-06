@@ -1,6 +1,6 @@
 import { Image } from "@/components/ui/image";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, QrCode } from "lucide-react";
+import { ArrowUpLeft, QrCode } from "lucide-react";
 
 export default function ShopCard({ shop }) {
   return (
@@ -13,8 +13,8 @@ export default function ShopCard({ shop }) {
             <span className="font-heading text-2xl text-primary-foreground/70">{shop.name}</span>
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em]">
-          {shop.active ? "Live" : "Hidden"}
+        <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[10px]">
+          {shop.active ? "خدّام" : "مخفي"}
         </span>
       </div>
 
@@ -28,13 +28,15 @@ export default function ShopCard({ shop }) {
             </span>
           )}
           <div className="min-w-0">
-            <h3 className="truncate font-heading text-xl leading-tight">{shop.name}</h3>
-            <p className="truncate text-[12px] text-muted-foreground">/s/{shop.slug}</p>
+            <h3 className="truncate font-heading text-xl leading-snug">{shop.name}</h3>
+            <p className="truncate text-[12px] text-muted-foreground" dir="ltr">
+              /s/{shop.slug}
+            </p>
           </div>
         </div>
 
         <p className="mt-4 text-[12.5px] text-muted-foreground">
-          {[shop.city, `${shop.product_count} scents`].filter(Boolean).join(" · ")}
+          {[shop.city, `${shop.product_count} عطر`].filter(Boolean).join(" · ")}
         </p>
 
         <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
@@ -43,7 +45,7 @@ export default function ShopCard({ shop }) {
             params={{ shopId: shop.id }}
             className="rounded-sm bg-primary px-4 py-2 text-[12.5px] text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Manage
+            تحكّم
           </Link>
           <Link
             to="/dashboard/$shopId"
@@ -58,10 +60,10 @@ export default function ShopCard({ shop }) {
             to="/s/$slug"
             params={{ slug: shop.slug }}
             target="_blank"
-            className="ml-auto inline-flex items-center gap-1 text-[12.5px] text-muted-foreground hover:text-foreground"
+            className="mr-auto inline-flex items-center gap-1 text-[12.5px] text-muted-foreground hover:text-foreground"
           >
-            Open
-            <ArrowUpRight className="size-3.5" strokeWidth={1.6} />
+            فتح
+            <ArrowUpLeft className="size-3.5" strokeWidth={1.6} />
           </Link>
         </div>
       </div>

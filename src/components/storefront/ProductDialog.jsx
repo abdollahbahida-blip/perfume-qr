@@ -27,7 +27,7 @@ export default function ProductDialog({ shop, product, onClose }) {
 
             <div className="flex flex-col">
               {product.brand ? <p className="label-caps">{product.brand}</p> : null}
-              <DialogTitle className="mt-1 font-heading text-3xl font-normal leading-tight">
+              <DialogTitle className="mt-1 font-heading text-3xl font-normal leading-snug">
                 {product.name}
               </DialogTitle>
               <DialogDescription className="mt-2 text-[13px] text-muted-foreground">
@@ -36,7 +36,7 @@ export default function ProductDialog({ shop, product, onClose }) {
 
               {product.notes ? (
                 <div className="mt-5 border-t border-border pt-4">
-                  <p className="label-caps">Notes</p>
+                  <p className="label-caps">النوتات</p>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed">{product.notes}</p>
                 </div>
               ) : null}
@@ -53,7 +53,7 @@ export default function ProductDialog({ shop, product, onClose }) {
                 </p>
                 {product.in_stock === false ? (
                   <p className="mt-3 text-[12.5px] text-muted-foreground">
-                    Currently sold out — ask us when it returns.
+                    دابا نافد — سولنا إيمتى كيرجع.
                   </p>
                 ) : null}
                 <a
@@ -63,7 +63,7 @@ export default function ProductDialog({ shop, product, onClose }) {
                   className="btn-gold mt-4 w-full gap-2 py-3"
                 >
                   <MessageCircle className="size-4" strokeWidth={1.6} />
-                  Order on WhatsApp
+                  اطلب على واتساب
                 </a>
               </div>
             </div>
