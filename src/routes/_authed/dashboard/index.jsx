@@ -19,29 +19,30 @@ function Overview() {
     <div className="px-6 py-10 md:px-10 md:py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label-caps">الداشبورد</p>
-          <h1 className="mt-3 text-4xl md:text-5xl">البوتيكات ديالك</h1>
+          <p className="label-caps">Espace pro</p>
+          <h1 className="mt-3 text-4xl md:text-5xl">Vos boutiques</h1>
         </div>
         <Link to="/dashboard/new" className="btn-gold gap-2 px-5 py-3">
           <Plus className="size-4" strokeWidth={1.8} />
-          بوتيك جديد
+          Nouvelle boutique
         </Link>
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <StatCard label="البوتيكات" value={shops.length} />
-        <StatCard label="خدّام" value={live} hint="كيبان للكليان" />
-        <StatCard label="العطور" value={scents} hint="فكل الكاتالوجات" />
+        <StatCard label="Boutiques" value={shops.length} />
+        <StatCard label="En ligne" value={live} hint="Visibles par vos clients" />
+        <StatCard label="Parfums" value={scents} hint="Tous catalogues confondus" />
       </div>
 
       {shops.length === 0 ? (
         <div className="mt-10 flex flex-col items-center justify-center rounded-sm border border-dashed border-border px-6 py-20 text-center">
-          <h2 className="text-3xl">أول بوتيك كيبدا من هنا.</h2>
+          <h2 className="text-3xl">Votre première boutique commence ici.</h2>
           <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-            زيد السمية، الواتساب و شي عطور، و الكود QR ديالك كيولي واجد للطبع.
+            Ajoutez votre nom, votre WhatsApp et quelques parfums : votre QR code est prêt à
+            imprimer.
           </p>
           <Link to="/dashboard/new" className="btn-gold mt-8 px-6 py-3">
-            دير بوتيك
+            Créer une boutique
           </Link>
         </div>
       ) : (

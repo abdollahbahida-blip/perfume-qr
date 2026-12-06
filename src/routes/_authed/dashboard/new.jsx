@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import ShopForm from "@/components/dashboard/ShopForm";
 import { createShop } from "@/lib/server-fns";
 
@@ -22,10 +22,10 @@ function NewShop() {
     try {
       const shop = await save({ data: values });
       await router.invalidate();
-      toast.success("البوتيك تصاوب — الكود QR ديالك واجد.");
+      toast.success("Boutique créée — votre QR code est prêt.");
       navigate({ to: "/dashboard/$shopId", params: { shopId: shop.id }, search: { tab: "qr" } });
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نصاوبو هاد البوتيك.");
+      toast.error(error?.message || "Cette boutique n'a pas pu être créée.");
     } finally {
       setSaving(false);
     }
@@ -37,16 +37,17 @@ function NewShop() {
         to="/dashboard"
         className="inline-flex items-center gap-1.5 text-[12.5px] text-muted-foreground hover:text-foreground"
       >
-        <ArrowRight className="size-3.5" strokeWidth={1.6} />
-        رجع للبوتيكات ديالك
+        <ArrowLeft className="size-3.5" strokeWidth={1.6} />
+        Retour à vos boutiques
       </Link>
-      <h1 className="mt-5 text-4xl md:text-5xl">حل بوتيك</h1>
+      <h1 className="mt-5 text-4xl md:text-5xl">Ouvrir une boutique</h1>
       <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted-foreground">
-        هادا كيولي هو الكاتالوج العمومي ديالك: السمية، العطور، الواتساب. كلشي كتقدر تبدلو من بعد.
+        Ce sera votre catalogue public : votre nom, vos parfums, votre WhatsApp. Tout reste
+        modifiable.
       </p>
 
       <div className="mt-10 max-w-3xl">
-        <ShopForm onSubmit={submit} saving={saving} submitLabel="دير البوتيك" />
+        <ShopForm onSubmit={submit} saving={saving} submitLabel="Créer la boutique" />
       </div>
     </div>
   );

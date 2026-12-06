@@ -1,47 +1,63 @@
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
-
-const TITLE = "كل عطر، بمسحة وحدة";
+import { useLang } from "@/lib/i18n";
 
 const PHOTOS = [
   {
     src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/a084f399d0d998e81af5e9ad99bc1f52_generated_image.png",
-    alt: "قنينة عطر زجاجية بلون العنبر بغطاء ذهبي على خلفية رملية دافئة",
+    alt: "Flacon de parfum ambré à bouchon doré sur fond sable",
   },
   {
     src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/b0cc7598310927a7418afb5b1e0f48e9_generated_image.png",
-    alt: "قنينة عطر داكنة بغطاء ذهبي على حرير عاجي",
+    alt: "Flacon sombre à bouchon doré sur soie ivoire",
   },
   {
     src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/3f230f75159a813b0c1d253462a516f2_generated_image.png",
-    alt: "ثلاث قنينات عطر على رخام بجانب وردة يابسة و خشب العود",
+    alt: "Trois flacons sur un rebord de marbre, rose séchée et bois d'oud",
   },
 ];
 
+const COPY = {
+  ar: {
+    eyebrow: "كتالوجات تُقرأ بالمسح",
+    title: "كل عطر، على بعد مسحة واحدة",
+    sub: "لوحة تحكم خاصة ببوتيكك، كتالوج حيّ يتصفّحه عملاؤك، ورمز QR يحوّل كل قنينة معروضة إلى طلب على واتساب.",
+    cta: "أنشئ بوتيكك",
+    link: "تصفّح البوتيكات",
+  },
+  fr: {
+    eyebrow: "Des catalogues qui se scannent",
+    title: "Chaque parfum, à un scan",
+    sub: "Un espace privé pour votre boutique, un catalogue vivant pour vos clients, et un QR code qui transforme chaque flacon en commande WhatsApp.",
+    cta: "Ouvrir ma boutique",
+    link: "Voir les boutiques",
+  },
+};
+
 export default function Hero() {
+  const { lang } = useLang();
+  const t = COPY[lang];
+
   return (
     <section className="hs5-section" aria-label="Perfume QR">
       <div className="hs5-inner">
         <div className="hs5-head">
-          <p className="hs5-eyebrow">كاتالوجات كتقرا بالكود</p>
+          <p className="hs5-eyebrow">{t.eyebrow}</p>
 
-          <h1 className="hs5-title">{TITLE}</h1>
+          <h1 className="hs5-title">{t.title}</h1>
 
-          <p className="hs5-sub">
-            داشبورد خاص بالبوتيك ديالك، كاتالوج مباشر الكليان كيقلبو فيه، و كود QR كيخلي كل عطرة
-            فالبلاصة تتحول لطلب على الواتساب.
-          </p>
+          <p className="hs5-sub">{t.sub}</p>
 
           <div className="hs5-actions">
             <Link to="/register" className="hs5-btn">
-              <span className="hs5-btn-label">دير البوتيك ديالك</span>
+              <span className="hs5-btn-label">{t.cta}</span>
               <span className="hs5-btn-divider" aria-hidden="true" />
               <span className="hs5-btn-arrow" aria-hidden="true">
                 <svg
                   viewBox="0 0 17.4 17.4"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  style={{ transform: "scaleX(-1)" }}
+                  style={lang === "ar" ? { transform: "scaleX(-1)" } : undefined}
                 >
                   <path
                     d="M11.3517 1.52148L14.1053 4.6806C15.9753 6.82906 15.9753 10.3126 14.1053 12.4611L11.3517 15.6202"
@@ -62,7 +78,7 @@ export default function Hero() {
               </span>
             </Link>
             <Link to="/shops" className="hs5-textlink">
-              شوف البوتيكات
+              {t.link}
             </Link>
           </div>
         </div>

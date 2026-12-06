@@ -1,8 +1,25 @@
 import { useMemo, useState } from "react";
 import ProductCard from "@/components/storefront/ProductCard";
 import ProductDialog from "@/components/storefront/ProductDialog";
+import { useLang } from "@/lib/i18n";
+
+const COPY = {
+  ar: {
+    all: "الكل",
+    emptyTitle: "الرفوف قيد التحضير.",
+    emptySub: "هذا البوتيك لم ينشر عطوره بعد. راسله على واتساب واسأله عما هو متوفر.",
+  },
+  fr: {
+    all: "Tous",
+    emptyTitle: "Les étagères se préparent.",
+    emptySub:
+      "Cette boutique n'a pas encore publié ses parfums. Écrivez-lui sur WhatsApp pour découvrir ce qui est disponible.",
+  },
+};
 
 export default function ShopCatalog({ shop, products }) {
+  const { lang } = useLang();
+  const t = COPY[lang];
   const [family, setFamily] = useState("all");
   const [selected, setSelected] = useState(null);
 
@@ -19,9 +36,9 @@ export default function ShopCatalog({ shop, products }) {
   if (products.length === 0) {
     return (
       <div className="mt-12 rounded-sm border border-dashed border-border px-6 py-20 text-center">
-        <h2 className="text-3xl">الرفوف كيتوجدو.</h2>
+        <h2 className="text-3xl">{t.emptyTitle}</h2>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
-          هاد البوتيك مازال ما نشرش العطور ديالو. كتب ليهم على الواتساب و سولهم شنو كاين.
+          {t.emptySub}
         </p>
       </div>
     );
@@ -40,7 +57,7 @@ export default function ShopCatalog({ shop, products }) {
                 : "border-border text-muted-foreground hover:text-foreground"
             }`}
           >
-            الكل
+            {t.all}
           </button>
           {families.map((name) => (
             <button

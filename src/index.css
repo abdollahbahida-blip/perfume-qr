@@ -100,6 +100,13 @@
 }
 
 @layer components {
+  /* French / Latin typography for LTR surfaces (public FR + dashboard) */
+  .lang-ltr {
+    --font-heading: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  }
+
   .shell {
     @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
   }

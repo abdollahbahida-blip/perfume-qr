@@ -2,16 +2,38 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import { listPublicShops } from "@/lib/server-fns";
 import { Sparkles } from "lucide-react";
+import { useLang } from "@/lib/i18n";
+
+const COPY = {
+  ar: {
+    label: "الدور",
+    title: "البوتيكات",
+    sub: "كل بوتيك هنا يحتفظ بكتالوجه، واتسابه ورمز QR الخاص به.",
+    emptyTitle: "لم يُفتح أي بوتيك بعد.",
+    emptySub: "كن أول دار عطور على Perfume QR وضع كتالوجك خلف مسحة واحدة.",
+    cta: "أنشئ بوتيكاً",
+    scents: (n) => `${n} عطر`,
+  },
+  fr: {
+    label: "Les maisons",
+    title: "Boutiques",
+    sub: "Chaque boutique conserve son catalogue, son WhatsApp et son propre QR code.",
+    emptyTitle: "Aucune boutique n'a encore ouvert ses portes.",
+    emptySub: "Soyez la première maison sur Perfume QR et placez votre catalogue derrière un scan.",
+    cta: "Ouvrir une boutique",
+    scents: (n) => `${n} parfum${n > 1 ? "s" : ""}`,
+  },
+};
 
 export const Route = createFileRoute("/_site/shops")({
   component: ShopsPage,
   loader: () => listPublicShops(),
   head: () => ({
     meta: [
-      { title: "البوتيكات — Perfume QR" },
+      { title: "Boutiques — Perfume QR" },
       {
         name: "description",
-        content: "قلّب فبوتيكات العطور المستقلة و الكاتالوجات ديالهم على Perfume QR.",
+        content: "Parcourez les boutiques de parfum indépendantes et leurs catalogues sur Perfume QR.",
       },
     ],
   }),
@@ -19,26 +41,26 @@ export const Route = createFileRoute("/_site/shops")({
 
 function ShopsPage() {
   const shops = Route.useLoaderData();
+  const { lang } = useLang();
+  const t = COPY[lang];
 
   return (
     <div className="shell py-16 md:py-24">
-      <p className="label-caps">البيوتات</p>
-      <h1 className="mt-4 max-w-2xl text-5xl leading-[1.2] md:text-6xl">البوتيكات</h1>
-      <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-        كل بوتيك هنا عندو الكاتالوج ديالو، الواتساب ديالو و الكود QR ديالو.
-      </p>
+      <p className="label-caps">{t.label}</p>
+      <h1 className="mt-4 max-w-2xl text-5xl leading-[1.2] md:text-6xl">{t.title}</h1>
+      <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted-foreground">{t.sub}</p>
 
       {shops.length === 0 ? (
         <div className="mt-16 flex flex-col items-center justify-center rounded-sm border border-dashed border-border px-6 py-20 text-center">
           <span className="grid size-11 place-items-center rounded-full border border-foreground/15 text-accent">
             <Sparkles className="size-5" strokeWidth={1.4} />
           </span>
-          <h2 className="mt-6 text-3xl">مازال ما حل حتى بوتيك.</h2>
+          <h2 className="mt-6 text-3xl">{t.emptyTitle}</h2>
           <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-            كون أول بيت عطور فـ Perfume QR و حط الكاتالوج ديالك ورا مسحة وحدة.
+            {t.emptySub}
           </p>
           <Link to="/register" className="btn-gold mt-8 px-6 py-3">
-            دير بوتيك
+            {t.cta}
           </Link>
         </div>
       ) : (
@@ -80,7 +102,7 @@ function ShopsPage() {
                 <div>
                   <h2 className="font-heading text-2xl leading-snug">{shop.name}</h2>
                   <p className="mt-0.5 text-[12.5px] text-muted-foreground">
-                    {[shop.city, `${shop.product_count} عطر`].filter(Boolean).join(" · ")}
+                    {[shop.city, t.scents(shop.product_count)].filter(Boolean).join(" · ")}
                   </p>
                 </div>
               </div>

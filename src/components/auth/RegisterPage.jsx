@@ -23,7 +23,7 @@ async function submitAccessRequest(confirmationToken) {
   });
   if (!response.ok) {
     const { detail } = await response.json().catch(() => ({}));
-    throw new Error(detail || "ما قدرناش نصيفطو الطلب ديالك. عاود المحاولة.");
+    throw new Error(detail || "Impossible d'envoyer votre demande. Veuillez réessayer.");
   }
 }
 
@@ -51,7 +51,7 @@ export function RegisterPage() {
     e.preventDefault();
     setError("");
     if (password !== confirm) {
-      setError("كلمتين السر ما متطابقينش");
+      setError("Les mots de passe ne correspondent pas");
       return;
     }
     setBusy(true);
@@ -59,7 +59,7 @@ export function RegisterPage() {
       await base44.auth.register({ email, password });
       setStep("otp");
     } catch (err) {
-      setError(err.message || "ما قدرناش نديرو الحساب");
+      setError(err.message || "L'inscription a échoué");
     } finally {
       setBusy(false);
     }
@@ -94,7 +94,7 @@ export function RegisterPage() {
       // Verified server-side but the answer never arrived: the code is spent and
       // there is no token, so the only way forward is a normal sign-in.
       if (isAlreadyVerified(err)) setStep("already_verified");
-      else setError(err.message || "الكود ماشي صحيح");
+      else setError(err.message || "Code de vérification invalide");
       setBusy(false);
     }
   }
@@ -104,10 +104,10 @@ export function RegisterPage() {
     setConfirmationToken(null);
     try {
       await base44.auth.resendOtp(email);
-      toast("الكود تصيفط", { description: "شوف الإيميل ديالك على الكود الجديد." });
+      toast("Code envoyé", { description: "Consultez votre e-mail pour le nouveau code." });
     } catch (err) {
       if (isAlreadyVerified(err)) setStep("already_verified");
-      else setError(err.message || "ما قدرناش نصيفطو الكود");
+      else setError(err.message || "Impossible de renvoyer le code");
     }
   }
 
@@ -116,9 +116,9 @@ export function RegisterPage() {
 
   if (step === "access_requested") {
     return (
-      <AuthLayout icon={UserPlus} title="الطلب تصيفط" subtitle={`غادي نصيفطو إيميل لـ ${email} من بعد ما يوافق مولّف التطبيق.`}>
+      <AuthLayout icon={UserPlus} title="Demande envoyée" subtitle={`Nous écrirons à ${email} dès que le propriétaire de l'application l'aura approuvée.`}>
         <AuthLink to="/login" returnTo={returnTo} className="block text-center text-sm font-medium text-primary hover:underline">
-          رجع للدخول
+          Retour à la connexion
         </AuthLink>
       </AuthLayout>
     );
@@ -126,12 +126,12 @@ export function RegisterPage() {
 
   if (step === "already_verified") {
     return (
-      <AuthLayout icon={UserPlus} title="دير الحساب ديالك" subtitle="سجّل باش تبدا">
+      <AuthLayout icon={UserPlus} title="Créer votre compte" subtitle="Inscrivez-vous pour commencer">
         <p className="mb-4 text-sm text-muted-foreground">
-          <span className="font-medium text-foreground">{email}</span> متأكد من قبل. دخل باش تكمّل.
+          <span className="font-medium text-foreground">{email}</span> est déjà vérifié. Connectez-vous pour continuer.
         </p>
         <AuthLink to="/login" returnTo={returnTo} className="inline-flex h-12 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90">
-          دخول
+          Se connecter
         </AuthLink>
       </AuthLayout>
     );
@@ -139,10 +139,10 @@ export function RegisterPage() {
 
   if (step === "otp") {
     return (
-      <AuthLayout icon={UserPlus} title="دير الحساب ديالك" subtitle="سجّل باش تبدا">
+      <AuthLayout icon={UserPlus} title="Créer votre compte" subtitle="Inscrivez-vous pour commencer">
         <form onSubmit={verify}>
           <p className="mb-4 text-sm text-muted-foreground">
-            صيفطنا كود من 6 أرقام لـ <span className="font-medium text-foreground">{email}</span>.
+            Nous avons envoyé un code à 6 chiffres à <span className="font-medium text-foreground">{email}</span>.
           </p>
           <AuthError>{error}</AuthError>
           <div className="mb-6 flex justify-center">
@@ -154,13 +154,13 @@ export function RegisterPage() {
               </InputOTPGroup>
             </InputOTP>
           </div>
-          <SubmitButton busy={busy} busyLabel="كنتأكدو…" disabled={busy || otpCode.length < 6}>
-            تأكيد
+          <SubmitButton busy={busy} busyLabel="Vérification…" disabled={busy || otpCode.length < 6}>
+            Vérifier
           </SubmitButton>
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            ما وصلكش الكود؟{" "}
+            Code non reçu ?{" "}
             <button type="button" onClick={resend} className="font-medium text-primary hover:underline">
-              عاود صيفطو
+              Renvoyer
             </button>
           </p>
         </form>
@@ -169,40 +169,40 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthLayout icon={UserPlus} title="دير الحساب ديالك" subtitle="سجّل باش تبدا">
+    <AuthLayout icon={UserPlus} title="Créer votre compte" subtitle="Inscrivez-vous pour commencer">
       <GoogleButton returnTo={returnTo} onError={setError} />
       <OrDivider />
       <AuthError>{error}</AuthError>
       <form onSubmit={register} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="register-email">الإيميل</Label>
+          <Label htmlFor="register-email">E-mail</Label>
           <div className="relative">
-            <Mail className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="register-email" type="email" autoComplete="email" autoFocus placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 pr-10" disabled={busy} required />
+            <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="register-email" type="email" autoComplete="email" autoFocus placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 pl-10" disabled={busy} required />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="register-password">كلمة السر</Label>
+          <Label htmlFor="register-password">Mot de passe</Label>
           <div className="relative">
-            <Lock className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="register-password" type="password" autoComplete="new-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 pr-10" disabled={busy} required />
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="register-password" type="password" autoComplete="new-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 pl-10" disabled={busy} required />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="register-confirm">أكد كلمة السر</Label>
+          <Label htmlFor="register-confirm">Confirmer le mot de passe</Label>
           <div className="relative">
-            <Lock className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="register-confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="h-12 pr-10" disabled={busy} required />
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="register-confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="h-12 pl-10" disabled={busy} required />
           </div>
         </div>
-        <SubmitButton busy={busy} busyLabel="كنصاوبو الحساب…">
-          دير الحساب
+        <SubmitButton busy={busy} busyLabel="Création du compte…">
+          Créer mon compte
         </SubmitButton>
       </form>
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        عندك حساب من قبل؟{" "}
+        Vous avez déjà un compte ?{" "}
         <AuthLink to="/login" returnTo={returnTo}>
-          دخول
+          Se connecter
         </AuthLink>
       </p>
     </AuthLayout>

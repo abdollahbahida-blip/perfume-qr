@@ -29,9 +29,9 @@ export default function SettingsTab({ shop }) {
     try {
       await save({ data: { ...values, shopId: shop.id } });
       await router.invalidate();
-      toast.success("البوتيك تبدل.");
+      toast.success("Boutique mise à jour.");
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نسجلو هاد التبديل.");
+      toast.error(error?.message || "Cette modification n'a pas pu être enregistrée.");
     } finally {
       setSaving(false);
     }
@@ -42,10 +42,10 @@ export default function SettingsTab({ shop }) {
     try {
       await removeShop({ data: { shopId: shop.id } });
       await router.invalidate();
-      toast.success("البوتيك تحيد.");
+      toast.success("Boutique supprimée.");
       navigate({ to: "/dashboard" });
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نمسحو هاد البوتيك.");
+      toast.error(error?.message || "Cette boutique n'a pas pu être supprimée.");
       setDeleting(false);
     }
   };
@@ -57,15 +57,16 @@ export default function SettingsTab({ shop }) {
           initial={shop}
           onSubmit={submit}
           saving={saving}
-          submitLabel="سجّل التبديلات"
+          submitLabel="Enregistrer les modifications"
           showStatus
         />
       </div>
 
       <div className="max-w-3xl rounded-sm border border-destructive/30 bg-destructive/5 p-6">
-        <h2 className="text-2xl">حذف هاد البوتيك</h2>
+        <h2 className="text-2xl">Supprimer cette boutique</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-          الكاتالوج، العطور و الكود QR غادي يوقفو دغيا. ما تقدرش ترجع من بعد.
+          Le catalogue, ses parfums et le QR code cessent de fonctionner immédiatement. Action
+          irréversible.
         </p>
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -73,24 +74,25 @@ export default function SettingsTab({ shop }) {
               type="button"
               className="mt-5 rounded-sm border border-destructive/40 px-4 py-2 text-[12.5px] text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground"
             >
-              حذف البوتيك
+              Supprimer la boutique
             </button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent dir="ltr" className="lang-ltr font-body">
             <AlertDialogHeader>
-              <AlertDialogTitle>تحذف {shop.name}؟</AlertDialogTitle>
+              <AlertDialogTitle>Supprimer {shop.name} ?</AlertDialogTitle>
               <AlertDialogDescription>
-                كل عطر فهاد الكاتالوج غادي يتحيد و الكود QR غادي يوقف.
+                Tous les parfums de ce catalogue seront retirés et le QR code cessera de
+                fonctionner.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>خليه</AlertDialogCancel>
+              <AlertDialogCancel>Garder</AlertDialogCancel>
               <AlertDialogAction
                 onClick={destroy}
                 disabled={deleting}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                {deleting ? "كنحيد…" : "حذف"}
+                {deleting ? "Suppression…" : "Supprimer"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

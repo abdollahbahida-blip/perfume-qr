@@ -20,7 +20,7 @@ export default function PrintCard({ shop }) {
           </span>
         )}
 
-        <p className="mt-4 font-arabic text-[11px] text-muted-foreground">كاتالوج العطور</p>
+        <p className="mt-4 font-arabic text-[11px] text-muted-foreground">كتالوج العطور</p>
         <h3 className="mt-1.5 font-arabic text-[27px] leading-tight text-foreground">
           {shop.name}
         </h3>
@@ -39,10 +39,13 @@ export default function PrintCard({ shop }) {
         />
 
         <p className="mt-5 font-arabic text-[15px] leading-relaxed text-foreground">
-          سكانّي هاد الكود وشوف العطور كاملين
+          امسح الرمز لاكتشاف عطورنا
         </p>
-        <p className="mt-1 font-arabic text-[11.5px] leading-relaxed text-muted-foreground">
-          الطلب كيتم مباشرة على الواتساب
+        <p className="mt-1 font-body text-[11px] leading-relaxed text-muted-foreground">
+          Scannez pour découvrir nos parfums
+        </p>
+        <p className="mt-1.5 font-arabic text-[11.5px] leading-relaxed text-muted-foreground">
+          الطلب يتم مباشرة على واتساب
         </p>
 
         <span className="mt-5 h-px w-full bg-accent/40" />

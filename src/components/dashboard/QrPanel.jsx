@@ -19,26 +19,25 @@ export default function QrPanel({ shop }) {
     <div>
       <div className="grid gap-8 md:grid-cols-[260px_1fr] md:items-start">
         <div className="rounded-sm border border-border bg-card p-4">
-          <Image src={qr} alt={`كود QR ديال ${shop.name}`} className="h-auto w-full" />
+          <Image src={qr} alt={`QR code de ${shop.name}`} className="h-auto w-full" />
         </div>
 
         <div>
-          <h2 className="text-2xl">كود QR ديالك</h2>
+          <h2 className="text-2xl">Votre QR code</h2>
           <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
-            طبعو على الكونتوار، على العطرات ولا على كارت فالشباك. كل مسحة كتحل الكاتالوج ديالك.
+            Imprimez-le sur le comptoir, sur les testeurs ou sur une carte en vitrine. Chaque scan
+            ouvre votre catalogue.
           </p>
 
           <div className="mt-6 flex items-center gap-2 rounded-sm border border-border bg-card px-3 py-2">
-            <span className="truncate text-[13px]" dir="ltr">
-              {link}
-            </span>
+            <span className="truncate text-[13px]">{link}</span>
             <button
               type="button"
               onClick={copy}
-              className="mr-auto inline-flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground"
+              className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground hover:text-foreground"
             >
               {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
-              {copied ? "تنسخ" : "نسخ"}
+              {copied ? "Copié" : "Copier"}
             </button>
           </div>
 
@@ -49,7 +48,7 @@ export default function QrPanel({ shop }) {
               rel="noreferrer"
               className="btn-gold px-5 py-2.5"
             >
-              حمّل صورة QR
+              Télécharger le QR
             </a>
             <a
               href={link}
@@ -58,12 +57,12 @@ export default function QrPanel({ shop }) {
               className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-2.5 text-[13px] transition-colors hover:bg-secondary"
             >
               <ExternalLink className="size-3.5" strokeWidth={1.6} />
-              فتح الكاتالوج
+              Ouvrir le catalogue
             </a>
           </div>
 
           <p className="mt-6 text-[11.5px] text-muted-foreground">
-            تبديل الرابط كيبدل الكود QR. حمّلو من جديد من بعد كل تبديل.
+            Changer votre lien change le QR code. Retéléchargez-le après chaque modification.
           </p>
         </div>
       </div>
@@ -71,9 +70,9 @@ export default function QrPanel({ shop }) {
       <div className="mt-12 border-t border-border pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h3 className="text-2xl">كارت الكونتوار</h3>
+            <h3 className="text-2xl">Carte comptoir</h3>
             <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              كارت A6 بالدارجة، واجد للطابعة. حطو حدا العطرات.
+              Carte A6 bilingue (arabe / français), prête à imprimer. Placez-la à côté des testeurs.
             </p>
           </div>
           <button
@@ -82,7 +81,7 @@ export default function QrPanel({ shop }) {
             className="btn-gold gap-2 px-5 py-2.5"
           >
             <Printer className="size-4" strokeWidth={1.6} />
-            طبع الكارت
+            Imprimer la carte
           </button>
         </div>
 

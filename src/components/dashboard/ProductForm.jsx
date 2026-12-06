@@ -33,13 +33,13 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
+      <DialogContent dir="ltr" className="lang-ltr max-h-[90vh] overflow-y-auto font-body sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-heading text-2xl font-normal">
-            {initial ? "تعديل عطر" : "عطر جديد"}
+            {initial ? "Modifier le parfum" : "Nouveau parfum"}
           </DialogTitle>
           <DialogDescription>
-            كلشي هنا كيبان فالمات الكاتالوج ديالك دغيا.
+            Tout ce qui figure ici apparaît immédiatement dans votre catalogue public.
           </DialogDescription>
         </DialogHeader>
 
@@ -51,40 +51,40 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
           }}
         >
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="السمية">
+            <Field label="Nom">
               <input
                 required
                 value={values.name}
                 onChange={set("name")}
-                placeholder="عود ملكي"
+                placeholder="Oud Royal"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="الماركة">
+            <Field label="Maison">
               <input
                 value={values.brand}
                 onChange={set("brand")}
-                placeholder="دار العود"
+                placeholder="Maison Oud"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="العائلة" hint="كتستعمل كفلتر فالمات الكاتالوج">
+            <Field label="Famille" hint="Utilisée comme filtre du catalogue">
               <input
                 value={values.family}
                 onChange={set("family")}
-                placeholder="خشبي"
+                placeholder="Boisé"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="الحجم">
+            <Field label="Format">
               <input
                 value={values.size}
                 onChange={set("size")}
-                placeholder="100 مل"
+                placeholder="100 ml"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="الثمن">
+            <Field label="Prix">
               <input
                 required
                 type="number"
@@ -98,30 +98,30 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
             </Field>
           </div>
 
-          <Field label="النوتات" hint="الرأس، القلب و القاعدة فسطر وحد">
+          <Field label="Notes" hint="Tête, cœur et fond sur une ligne">
             <input
               value={values.notes}
               onChange={set("notes")}
-              placeholder="زعفران · ورد · عود، عنبر، مسك"
+              placeholder="Safran · Rose · Oud, ambre, musc"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
 
-          <Field label="الوصف">
+          <Field label="Description">
             <textarea
               value={values.description}
               onChange={set("description")}
               rows={3}
-              placeholder="عود دافي و راتنجي لليل."
+              placeholder="Un oud chaleureux et résineux pour le soir."
               className="w-full rounded-sm border border-input bg-card px-3 py-2 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>
 
           <ImageField
-            label="صورة العطرة"
+            label="Photo du flacon"
             value={values.image_url}
             onChange={(url) => setValues((c) => ({ ...c, image_url: url }))}
-            hint="مخزّنة عمومياً — أي واحد عندو الرابط يقدر يفتحها"
+            hint="Stockée publiquement — toute personne ayant le lien peut l'ouvrir"
             ratio="aspect-[4/5]"
           />
 
@@ -132,7 +132,7 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 checked={values.in_stock}
                 onChange={(event) => setValues((c) => ({ ...c, in_stock: event.target.checked }))}
               />
-              متوفر
+              En stock
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -140,7 +140,7 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 checked={values.featured}
                 onChange={(event) => setValues((c) => ({ ...c, featured: event.target.checked }))}
               />
-              مميّز
+              Mis en avant
             </label>
           </div>
 
@@ -150,10 +150,10 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
               onClick={() => onOpenChange(false)}
               className="rounded-sm px-4 py-2 text-[13px] text-muted-foreground hover:text-foreground"
             >
-              إلغاء
+              Annuler
             </button>
             <button type="submit" disabled={saving} className="btn-gold px-5 py-2.5 disabled:opacity-60">
-              {saving ? "كنسجّل…" : initial ? "سجّل العطر" : "زيد العطر"}
+              {saving ? "Enregistrement…" : initial ? "Enregistrer le parfum" : "Ajouter le parfum"}
             </button>
           </div>
         </form>

@@ -20,7 +20,7 @@ export function ResetPasswordPage() {
     e.preventDefault();
     setError("");
     if (password !== confirm) {
-      setError("كلمتين السر ما متطابقينش");
+      setError("Les mots de passe ne correspondent pas");
       return;
     }
     setBusy(true);
@@ -28,7 +28,7 @@ export function ResetPasswordPage() {
       await base44.auth.resetPassword({ resetToken: token, newPassword: password });
       window.location.href = "/login";
     } catch (err) {
-      setError(err.message || "ما قدرناش نبدلو كلمة السر");
+      setError(err.message || "La réinitialisation a échoué");
       setBusy(false);
     }
   }
@@ -37,38 +37,38 @@ export function ResetPasswordPage() {
     return (
       <AuthLayout
         icon={AlertTriangle}
-        title="الرابط ماشي صحيح"
-        subtitle="رابط تبديل كلمة السر ناقص ولا ماشي صحيح"
+        title="Lien invalide"
+        subtitle="Ce lien de réinitialisation est incomplet ou invalide"
         footer={
           <Link to="/forgot-password" className="font-medium text-primary hover:underline">
-            طلب رابط جديد
+            Demander un nouveau lien
           </Link>
         }
       >
-        <p className="text-center text-sm text-foreground">الرابط اللي استعملتي ناقص. طلب إيميل جديد لتبديل كلمة السر.</p>
+        <p className="text-center text-sm text-foreground">Le lien utilisé semble incomplet. Demandez un nouvel e-mail de réinitialisation.</p>
       </AuthLayout>
     );
   }
   return (
-    <AuthLayout icon={Lock} title="كلمة سر جديدة" subtitle="كتب كلمة السر الجديدة ديالك">
+    <AuthLayout icon={Lock} title="Nouveau mot de passe" subtitle="Saisissez votre nouveau mot de passe">
       <AuthError>{error}</AuthError>
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="reset-password">كلمة السر الجديدة</Label>
+          <Label htmlFor="reset-password">Nouveau mot de passe</Label>
           <div className="relative">
-            <Lock className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="reset-password" type="password" autoComplete="new-password" autoFocus placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 pr-10" required />
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="reset-password" type="password" autoComplete="new-password" autoFocus placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 pl-10" required />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="reset-confirm">أكد كلمة السر</Label>
+          <Label htmlFor="reset-confirm">Confirmer le mot de passe</Label>
           <div className="relative">
-            <Lock className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <Input id="reset-confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="h-12 pr-10" required />
+            <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="reset-confirm" type="password" autoComplete="new-password" placeholder="••••••••" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="h-12 pl-10" required />
           </div>
         </div>
-        <SubmitButton busy={busy} busyLabel="كنبدلو…">
-          بدّل كلمة السر
+        <SubmitButton busy={busy} busyLabel="Réinitialisation…">
+          Réinitialiser
         </SubmitButton>
       </form>
     </AuthLayout>

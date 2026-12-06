@@ -1,7 +1,16 @@
 import { Image } from "@/components/ui/image";
 import { formatPrice } from "@/lib/shop-utils";
+import { useLang } from "@/lib/i18n";
+
+const LABELS = {
+  ar: { featured: "مميّز", soldOut: "نفد" },
+  fr: { featured: "Signature", soldOut: "Épuisé" },
+};
 
 export default function ProductCard({ product, currency, onOpen }) {
+  const { lang } = useLang();
+  const t = LABELS[lang];
+
   return (
     <button type="button" onClick={onOpen} className="group block text-start">
       <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
@@ -20,12 +29,12 @@ export default function ProductCard({ product, currency, onOpen }) {
         )}
         {product.featured ? (
           <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[9.5px]">
-            مميّز
+            {t.featured}
           </span>
         ) : null}
         {product.in_stock === false ? (
           <span className="absolute inset-x-0 bottom-0 bg-primary/85 py-1.5 text-center text-[10px] text-primary-foreground">
-            نافد
+            {t.soldOut}
           </span>
         ) : null}
       </div>
@@ -34,7 +43,7 @@ export default function ProductCard({ product, currency, onOpen }) {
         {product.brand ? <p className="label-caps">{product.brand}</p> : null}
         <h3 className="mt-1 font-heading text-xl leading-snug">{product.name}</h3>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          {formatPrice(product.price, currency)}
+          {formatPrice(product.price, currency, lang)}
           {product.size ? ` · ${product.size}` : ""}
         </p>
       </div>

@@ -3,6 +3,7 @@ import { DefaultCatchBoundary } from "@/components/DefaultCatchBoundary";
 import { NotFound } from "@/components/NotFound";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
+import { LanguageProvider } from "@/lib/i18n";
 import { Base44Scripts } from "base44:document";
 import appCss from "@/index.css?url";
 
@@ -11,11 +12,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Perfume QR — كاتالوج العطور بمسحة وحدة" },
+      { title: "Perfume QR — le catalogue de votre boutique, à un scan" },
       {
         name: "description",
         content:
-          "Perfume QR كتعطي كل بوتيك عطور الرابط ديالو، الكاتالوج ديالو و الكود QR ديالو، و الطلبات كتوصل مباشرة على الواتساب.",
+          "Perfume QR donne à chaque boutique de parfums son lien, son catalogue et son QR code, avec des commandes directes sur WhatsApp.",
       },
       { name: "theme-color", content: "#F7F2E9" },
     ],
@@ -38,8 +39,10 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <AuthProvider>
-      <Outlet />
-      <Toaster />
+      <LanguageProvider>
+        <Outlet />
+        <Toaster />
+      </LanguageProvider>
     </AuthProvider>
   );
 }

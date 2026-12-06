@@ -15,7 +15,7 @@ export default function ImageField({ label, value, onChange, hint, ratio = "aspe
       const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
       onChange(file_url);
     } catch {
-      toast.error("ما قدرناش نرفعو هاد الصورة.");
+      toast.error("Cette image n'a pas pu être envoyée.");
     } finally {
       setUploading(false);
       event.target.value = "";
@@ -33,14 +33,14 @@ export default function ImageField({ label, value, onChange, hint, ratio = "aspe
             <Image src={value} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center text-[10px] text-muted-foreground">
-              بلا
+              Aucune
             </div>
           )}
         </div>
         <div className="flex flex-col gap-2">
           <label className="inline-flex cursor-pointer items-center gap-2 rounded-sm border border-border px-3 py-2 text-[12.5px] transition-colors hover:bg-secondary">
             <Upload className="size-3.5" strokeWidth={1.6} />
-            {uploading ? "كنرفع…" : value ? "بدّل الصورة" : "رفع صورة"}
+            {uploading ? "Envoi…" : value ? "Remplacer l'image" : "Ajouter une image"}
             <input
               type="file"
               accept="image/*"
@@ -56,7 +56,7 @@ export default function ImageField({ label, value, onChange, hint, ratio = "aspe
               className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground hover:text-foreground"
             >
               <X className="size-3" />
-              حيّد
+              Retirer
             </button>
           ) : null}
         </div>

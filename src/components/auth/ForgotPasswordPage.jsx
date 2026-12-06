@@ -29,27 +29,27 @@ export function ForgotPasswordPage() {
   }
 
   return (
-    <AuthLayout icon={Mail} title="بدّل كلمة السر" subtitle="غادي نصيفطو ليك رابط باش تبدلها">
+    <AuthLayout icon={Mail} title="Réinitialiser le mot de passe" subtitle="Nous vous enverrons un lien pour le changer">
       {sent ? (
-        <p className="text-center text-sm text-foreground">إلا كان حساب بهاد الإيميل، غادي يوصلك رابط تبديل كلمة السر دغيا.</p>
+        <p className="text-center text-sm text-foreground">Si un compte existe avec cet e-mail, vous recevrez un lien de réinitialisation sous peu.</p>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="forgot-email">الإيميل</Label>
+            <Label htmlFor="forgot-email">Adresse e-mail</Label>
             <div className="relative">
-              <Mail className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input id="forgot-email" type="email" autoComplete="email" autoFocus placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 pr-10" required />
+              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <Input id="forgot-email" type="email" autoComplete="email" autoFocus placeholder="vous@exemple.com" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12 pl-10" required />
             </div>
           </div>
-          <SubmitButton busy={busy} busyLabel="كنصيفطو…">
-            صيفط الرابط
+          <SubmitButton busy={busy} busyLabel="Envoi…">
+            Envoyer le lien
           </SubmitButton>
         </form>
       )}
       <p className="mt-6 text-center text-sm text-muted-foreground">
         <AuthLink to="/login" returnTo={returnTo}>
-          <ArrowLeft className="ml-1 inline h-3 w-3 rotate-180" aria-hidden="true" />
-          رجع للدخول
+          <ArrowLeft className="mr-1 inline h-3 w-3" aria-hidden="true" />
+          Retour à la connexion
         </AuthLink>
       </p>
     </AuthLayout>

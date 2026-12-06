@@ -48,9 +48,9 @@ export default function ProductsTab({ shop, products }) {
       await router.invalidate();
       setOpen(false);
       setEditing(null);
-      toast.success(editing ? "العطر تبدل." : "العطر تزاد فالكاتالوج ديالك.");
+      toast.success(editing ? "Parfum mis à jour." : "Parfum ajouté à votre catalogue.");
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نسجلو هاد العطر.");
+      toast.error(error?.message || "Ce parfum n'a pas pu être enregistré.");
     } finally {
       setSaving(false);
     }
@@ -61,7 +61,7 @@ export default function ProductsTab({ shop, products }) {
       await setStock({ data: { productId: product.id, in_stock } });
       await router.invalidate();
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نبدلو الستوك.");
+      toast.error(error?.message || "Le stock n'a pas pu être mis à jour.");
     }
   };
 
@@ -69,9 +69,9 @@ export default function ProductsTab({ shop, products }) {
     try {
       await remove({ data: { productId: product.id } });
       await router.invalidate();
-      toast.success("العطر تحيد.");
+      toast.success("Parfum retiré.");
     } catch (error) {
-      toast.error(error?.message || "ما قدرناش نحيّدو هاد العطر.");
+      toast.error(error?.message || "Ce parfum n'a pas pu être retiré.");
     }
   };
 
@@ -80,20 +80,20 @@ export default function ProductsTab({ shop, products }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted-foreground">
           {products.length === 0
-            ? "ما كاين حتى عطر."
-            : `${products.length} عطر فهاد الكاتالوج`}
+            ? "Aucun parfum pour l'instant."
+            : `${products.length} parfum${products.length > 1 ? "s" : ""} dans ce catalogue`}
         </p>
         <button type="button" onClick={openNew} className="btn-gold gap-2 px-4 py-2.5">
           <Plus className="size-4" strokeWidth={1.8} />
-          زيد عطر
+          Ajouter un parfum
         </button>
       </div>
 
       {products.length === 0 ? (
         <div className="mt-6 rounded-sm border border-dashed border-border px-6 py-16 text-center">
-          <h3 className="text-2xl">الرفوف خاوية.</h3>
+          <h3 className="text-2xl">Vos étagères sont vides.</h3>
           <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-            زيد أول عطرة و كتبان فالمات الكاتالوج ديالك.
+            Ajoutez votre premier flacon : il apparaît immédiatement dans votre catalogue.
           </p>
         </div>
       ) : (
@@ -118,10 +118,10 @@ export default function ProductsTab({ shop, products }) {
                 <p className="truncate font-heading text-lg leading-tight">{product.name}</p>
                 <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
                   {[
-                    formatPrice(product.price, shop.currency),
+                    formatPrice(product.price, shop.currency, "fr"),
                     product.size,
                     product.family,
-                    product.featured ? "مميّز" : null,
+                    product.featured ? "Mis en avant" : null,
                   ]
                     .filter(Boolean)
                     .join(" · ")}
@@ -129,7 +129,7 @@ export default function ProductsTab({ shop, products }) {
               </div>
 
               <div className="hidden items-center gap-2 sm:flex">
-                <span className="text-[11px] text-muted-foreground">متوفر</span>
+                <span className="text-[11px] text-muted-foreground">En stock</span>
                 <Switch
                   checked={product.in_stock !== false}
                   onCheckedChange={(checked) => toggleStock(product, checked)}
@@ -139,7 +139,7 @@ export default function ProductsTab({ shop, products }) {
               <button
                 type="button"
                 onClick={() => openEdit(product)}
-                aria-label={`تعديل ${product.name}`}
+                aria-label={`Modifier ${product.name}`}
                 className="grid size-9 place-items-center rounded-sm border border-border text-muted-foreground transition-colors hover:text-foreground"
               >
                 <Pencil className="size-3.5" strokeWidth={1.6} />
@@ -149,26 +149,26 @@ export default function ProductsTab({ shop, products }) {
                 <AlertDialogTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`حذف ${product.name}`}
+                    aria-label={`Retirer ${product.name}`}
                     className="grid size-9 place-items-center rounded-sm border border-border text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
                   >
                     <Trash2 className="size-3.5" strokeWidth={1.6} />
                   </button>
                 </AlertDialogTrigger>
-                <AlertDialogContent>
+                <AlertDialogContent dir="ltr" className="lang-ltr font-body">
                   <AlertDialogHeader>
-                    <AlertDialogTitle>تحيد {product.name}؟</AlertDialogTitle>
+                    <AlertDialogTitle>Retirer {product.name} ?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      غادي يختفي من الكاتالوج ديالك و من أي كود QR كيشير ليه.
+                      Il disparaîtra de votre catalogue et de tout QR code qui y mène.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>خليه</AlertDialogCancel>
+                    <AlertDialogCancel>Garder</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={() => destroy(product)}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      حيّد
+                      Retirer
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

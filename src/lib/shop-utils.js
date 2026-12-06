@@ -8,21 +8,22 @@ export function slugify(value) {
     .slice(0, 60);
 }
 
-const CURRENCY_LABEL = {
-  MAD: "درهم",
-  EUR: "يورو",
-  USD: "دولار",
-  GBP: "جنيه",
-  AED: "درهم إماراتي",
+const CURRENCY_AR = {
+  MAD: "د.م.",
+  EUR: "€",
+  USD: "$",
+  GBP: "£",
+  AED: "د.إ",
 };
 
-export function formatPrice(value, currency = "MAD") {
+export function formatPrice(value, currency = "MAD", lang = "fr") {
   const amount = Number(value);
   if (!Number.isFinite(amount)) return "";
   const number = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
   }).format(amount);
-  return `${number} ${CURRENCY_LABEL[currency] || currency}`;
+  const label = lang === "ar" ? CURRENCY_AR[currency] || currency : currency;
+  return `${number} ${label}`;
 }
 
 export function waLink(number, message) {
@@ -40,14 +41,18 @@ export function qrImageUrl(link, size = 640) {
   return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=0&data=${encodeURIComponent(link)}`;
 }
 
-export function orderMessage(shop, product) {
+export function orderMessage(shop, product, lang = "fr") {
   if (!product) {
-    return `سلام ${shop.name}، لقيت الكاتالوج ديالكم فـ Perfume QR و بغيت شي نصيحة.`;
+    return lang === "ar"
+      ? `مرحباً ${shop.name}، وجدت كتالوجكم على Perfume QR وأرغب في نصيحتكم.`
+      : `Bonjour ${shop.name}, j'ai trouvé votre catalogue sur Perfume QR et je souhaite un conseil.`;
   }
-  const details = [product.size, formatPrice(product.price, shop.currency)]
+  const details = [product.size, formatPrice(product.price, shop.currency, lang)]
     .filter(Boolean)
     .join(" — ");
-  return `سلام ${shop.name}، مهتم بـ ${product.name}${
-    details ? ` (${details})` : ""
-  }. واش متوفر؟`;
+  return lang === "ar"
+    ? `مرحباً ${shop.name}، أنا مهتم بـ ${product.name}${details ? ` (${details})` : ""}. هل هو متوفر؟`
+    : `Bonjour ${shop.name}, je suis intéressé par ${product.name}${
+        details ? ` (${details})` : ""
+      }. Est-il disponible ?`;
 }
