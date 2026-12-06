@@ -1,7 +1,10 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, MapPin, Sparkles } from "lucide-react";
+import { MessageCircle, MapPin, ShoppingBag, Sparkles } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
+import CartSheet from "@/components/storefront/CartSheet";
+import { useCart } from "@/hooks/useCart";
 import LanguageToggle from "@/components/LanguageToggle";
 import { getStorefront } from "@/lib/server-fns";
 import { orderMessage, waLink } from "@/lib/shop-utils";
@@ -18,6 +21,7 @@ const COPY = {
     scents: "العطور",
     tap: "انقر على عطر لعرض نوتاته",
     defaultIntro: "سؤال، هدية، أو رغبة في اكتشاف العطور؟ راسلنا مباشرة.",
+    cart: "السلة",
     by: "كتالوج من Perfume QR",
   },
   fr: {
@@ -30,6 +34,7 @@ const COPY = {
     scents: "Parfums",
     tap: "Touchez un parfum pour voir ses notes",
     defaultIntro: "Une question, un cadeau, une envie de découvrir ? Écrivez-nous directement.",
+    cart: "Panier",
     by: "Catalogue par Perfume QR",
   },
 };
@@ -57,6 +62,8 @@ function Storefront() {
   const { lang } = useLang();
   const t = COPY[lang];
   const { dir, className } = dirProps(lang);
+  const cart = useCart(data?.shop?.slug ?? "");
+  const [cartOpen, setCartOpen] = useState(false);
 
   if (!data) {
     return (
@@ -99,6 +106,19 @@ function Storefront() {
           </div>
           <div className="flex items-center gap-2">
             <LanguageToggle />
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={t.cart}
+              className="relative grid size-9 place-items-center rounded-full border border-border transition-colors hover:bg-secondary"
+            >
+              <ShoppingBag className="size-4" strokeWidth={1.6} />
+              {cart.count > 0 ? (
+                <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-primary text-[9.5px] text-primary-foreground">
+                  {cart.count}
+                </span>
+              ) : null}
+            </button>
             <a
               href={greeting}
               target="_blank"
@@ -168,7 +188,7 @@ function Storefront() {
         </div>
 
         <div className="mt-10">
-          <ShopCatalog shop={shop} products={products} />
+          <ShopCatalog shop={shop} products={products} onAdd={cart.add} />
         </div>
       </section>
 
@@ -193,6 +213,14 @@ function Storefront() {
         <MessageCircle className="size-4" strokeWidth={1.7} />
         {t.order}
       </a>
+
+      <CartSheet
+        open={cartOpen}
+        onOpenChange={setCartOpen}
+        cart={cart}
+        shop={shop}
+        lang={lang}
+      />
     </div>
   );
 }

@@ -41,6 +41,32 @@ export function qrImageUrl(link, size = 640) {
   return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=0&data=${encodeURIComponent(link)}`;
 }
 
+export function cartMessage(shop, items, lang = "fr") {
+  const lines = items.map((item) => {
+    const details = [item.size, formatPrice(item.price, shop.currency, lang)]
+      .filter(Boolean)
+      .join(" · ");
+    return `• ${item.name}${details ? ` (${details})` : ""} × ${item.qty}`;
+  });
+  const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
+  const totalLabel = formatPrice(total, shop.currency, lang);
+
+  if (lang === "ar") {
+    return [
+      `مرحباً ${shop.name}، أرغب في طلب:`,
+      ...lines,
+      "",
+      `المجموع: ${totalLabel}`,
+    ].join("\n");
+  }
+  return [
+    `Bonjour ${shop.name}, je souhaite commander :`,
+    ...lines,
+    "",
+    `Total : ${totalLabel}`,
+  ].join("\n");
+}
+
 export function orderMessage(shop, product, lang = "fr") {
   if (!product) {
     return lang === "ar"

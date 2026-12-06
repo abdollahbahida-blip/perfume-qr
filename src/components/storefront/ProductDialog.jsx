@@ -1,19 +1,25 @@
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, ShoppingBag } from "lucide-react";
 import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
-  ar: { notes: "النوتات", order: "اطلب على واتساب", soldOut: "نفد حالياً — اسألنا عن موعد توفره." },
+  ar: {
+    notes: "النوتات",
+    order: "اطلب على واتساب",
+    add: "أضف إلى السلة",
+    soldOut: "نفد حالياً — اسألنا عن موعد توفره.",
+  },
   fr: {
     notes: "Notes",
     order: "Commander sur WhatsApp",
+    add: "Ajouter au panier",
     soldOut: "Épuisé pour le moment — demandez-nous son retour.",
   },
 };
 
-export default function ProductDialog({ shop, product, onClose }) {
+export default function ProductDialog({ shop, product, onClose, onAdd }) {
   const { lang } = useLang();
   const t = COPY[lang];
 
@@ -72,13 +78,21 @@ export default function ProductDialog({ shop, product, onClose }) {
                 {product.in_stock === false ? (
                   <p className="mt-3 text-[12.5px] text-muted-foreground">{t.soldOut}</p>
                 ) : null}
+                <button
+                  type="button"
+                  onClick={() => onAdd?.(product)}
+                  className="btn-gold mt-4 w-full gap-2 py-3"
+                >
+                  <ShoppingBag className="size-4" strokeWidth={1.6} />
+                  {t.add}
+                </button>
                 <a
                   href={waLink(shop.whatsapp_number, orderMessage(shop, product, lang))}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-gold mt-4 w-full gap-2 py-3"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-[12.5px] transition-colors hover:bg-secondary"
                 >
-                  <MessageCircle className="size-4" strokeWidth={1.6} />
+                  <MessageCircle className="size-3.5" strokeWidth={1.6} />
                   {t.order}
                 </a>
               </div>
