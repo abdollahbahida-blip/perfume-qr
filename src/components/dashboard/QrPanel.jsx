@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Image } from "@/components/ui/image";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { Check, Copy, ExternalLink, Printer } from "lucide-react";
 import { qrImageUrl, shopUrl } from "@/lib/shop-utils";
+import PrintCard from "@/components/dashboard/PrintCard";
 
 export default function QrPanel({ shop }) {
   const [copied, setCopied] = useState(false);
@@ -15,8 +16,9 @@ export default function QrPanel({ shop }) {
   };
 
   return (
-    <div className="grid gap-8 md:grid-cols-[260px_1fr] md:items-start">
-      <div className="rounded-sm border border-border bg-card p-4">
+    <div>
+      <div className="grid gap-8 md:grid-cols-[260px_1fr] md:items-start">
+        <div className="rounded-sm border border-border bg-card p-4">
         <Image src={qr} alt={`QR code for ${shop.name}`} className="h-auto w-full" />
       </div>
 
@@ -62,6 +64,30 @@ export default function QrPanel({ shop }) {
         <p className="mt-6 text-[11.5px] text-muted-foreground">
           Changing your link changes the QR code. Re-download it after any change.
         </p>
+        </div>
+      </div>
+
+      <div className="mt-12 border-t border-border pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h3 className="text-2xl">Counter card</h3>
+            <p className="mt-2 max-w-md text-[13px] leading-relaxed text-muted-foreground">
+              A6 card in Darija, ready for the printer. Place it next to the testers.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="btn-gold gap-2 px-5 py-2.5"
+          >
+            <Printer className="size-4" strokeWidth={1.6} />
+            Print card
+          </button>
+        </div>
+
+        <div className="mt-8 flex justify-center rounded-sm border border-dashed border-border bg-secondary/30 p-8">
+          <PrintCard shop={shop} />
+        </div>
       </div>
     </div>
   );

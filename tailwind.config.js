@@ -67,6 +67,7 @@ export default {
   		fontFamily: {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
+  			arabic: ['var(--font-arabic)'],
   			display: ['var(--font-display)'],
   			mono: ['var(--font-mono)']
   		},
