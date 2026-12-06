@@ -1,7 +1,7 @@
 export const CONTACT_WHATSAPP = "212635670331";
 
 const MESSAGES = {
-  ar: "السلام عليكم، أرغب في معرفة المزيد عن Perfume QR وفتح متجر رقمي لمحل العطور الخاص بي.",
+  ar: "السلام عليكم، بغيت نعرف أكثر على Perfume QR ونفتح متجر رقمي لمحل العطور ديالي.",
   fr: "Bonjour, je souhaite en savoir plus sur Perfume QR et ouvrir une boutique en ligne pour ma parfumerie.",
 };
 

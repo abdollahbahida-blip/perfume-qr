@@ -7,16 +7,19 @@ import { useLang } from "@/lib/i18n";
 const COPY = {
   ar: {
     label: "لوحة تحكم المالك",
-    title: "أدر متجرك من هاتفك، في دقيقة.",
-    sub: "كل مالك عطور له حساب خاص. يدخل إلى لوحة التحكم، يجد منتجاته، ويقوم بأي تعديل — بلا حاجة إلى مبرمج.",
+    title: "كتسيّر المتجر ديالك من التيليفون، فدقيقة.",
+    sub: "كل مالك عطور عندو حساب خاص ديالو. كيدخل للوحة التحكم، كيلقى منتجاتو، وكيدير أي تعديل بغا — بلا ما يحتاج مبرمج ولا معرفة تقنية.",
     bullets: [
-      "أضف عطراً جديداً بالصورة والوصف والثمن",
-      "ارفع الصور مباشرة من الهاتف",
-      "عدّل الاسم أو الوصف أو الثمن متى شئت",
-      "حدّث التوفر أو احذف منتجاً بضغطة",
+      "زيد عطر جديد بالصورة والوصف والثمن",
+      "حمّل الصور مباشرة من التيليفون",
+      "بدّل الاسم، الوصف ولا الثمن فاش بغيت",
+      "مسح المنتجات وتحديث التوفر بضغطة",
     ],
-    note: "حساب خاص لكل مالك · كل واحد يدير متجره فقط",
+    note: "حساب خاص لكل مالك · كل واحد كيسيّر غير المتجر ديالو",
     stats: ["المنتجات", "متوفر", "الطلبات"],
+    add: "زيد عطر",
+    inStock: "متوفر",
+    outStock: "نافد",
   },
   fr: {
     label: "Espace propriétaire",
@@ -30,6 +33,9 @@ const COPY = {
     ],
     note: "Un compte par propriétaire · chacun gère sa boutique",
     stats: ["Produits", "En stock", "Demandes"],
+    add: "Ajouter",
+    inStock: "En stock",
+    outStock: "Épuisé",
   },
 };
 
@@ -68,7 +74,7 @@ export default function DashboardPreview() {
               <p className="font-heading text-[15px]">Mes parfums</p>
             </div>
             <span className="rounded-sm bg-accent px-2.5 py-1 text-[10px] text-accent-foreground">
-              {lang === "ar" ? "أضف عطراً" : "Ajouter"}
+              {t.add}
             </span>
           </div>
 
@@ -106,7 +112,7 @@ export default function DashboardPreview() {
                       : "bg-accent/15 text-accent"
                   }`}
                 >
-                  {i === 2 ? (lang === "ar" ? "نفد" : "Épuisé") : lang === "ar" ? "متوفر" : "En stock"}
+                  {i === 2 ? t.outStock : t.inStock}
                 </span>
               </div>
             ))}

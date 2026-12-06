@@ -8,13 +8,13 @@ const COPY = {
   ar: {
     nav: [
       { href: "/#features", label: "المميزات" },
-      { href: "/#how", label: "كيف يعمل" },
+      { href: "/#how", label: "كيفاش كتخدم" },
       { href: "/#dashboard", label: "لوحة التحكم" },
       { href: "/#demo", label: "المتجر التجريبي" },
       { href: "/#pricing", label: "الثمن" },
     ],
     login: "دخول أصحاب المحلات",
-    cta: "أنشئ متجرك",
+    cta: "اطلب متجرك",
   },
   fr: {
     nav: [
