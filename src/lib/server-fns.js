@@ -14,6 +14,7 @@ const shopInput = z.object({
   whatsapp_number: z.string().trim().min(6).max(30),
   city: z.string().max(80).default(""),
   address: z.string().max(200).default(""),
+  hours: z.string().max(60).default(""),
   instagram: z.string().max(160).default(""),
   currency: z.enum(["MAD", "EUR", "USD", "GBP", "AED"]).default("MAD"),
 });
@@ -25,10 +26,12 @@ const productInput = z.object({
   notes: z.string().max(240).default(""),
   description: z.string().max(1500).default(""),
   price: z.coerce.number().min(0).max(1000000),
+  old_price: z.number().min(0).max(1000000).nullable().optional(),
   size: z.string().max(40).default(""),
   image_url: z.string().max(700).default(""),
   in_stock: z.boolean().default(true),
   featured: z.boolean().default(false),
+  best_seller: z.boolean().default(false),
 });
 
 const items = (page) => page?.items ?? (Array.isArray(page) ? page : []);

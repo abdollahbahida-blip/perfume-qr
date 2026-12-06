@@ -12,7 +12,7 @@ const COPY = {
     shop: "Maison Al Aṣāla",
     tagline: "عطور أصلية · الدار البيضاء",
     cta: "افتح المتجر التجريبي",
-    meta: "18 عطر · 5 أصناف · بحث وفلترة · طلب على واتساب",
+    meta: "13 عطر · 5 أصناف · بحث وفلترة · طلب على واتساب",
   },
   fr: {
     label: "Boutique démo",
@@ -21,7 +21,7 @@ const COPY = {
     shop: "Maison Al Aṣāla",
     tagline: "Parfums authentiques · Casablanca",
     cta: "Voir les boutiques",
-    meta: "18 parfums · 5 catégories · recherche et filtres · commande WhatsApp",
+    meta: "13 parfums · 5 catégories · recherche et filtres · commande WhatsApp",
   },
 };
 
@@ -38,7 +38,7 @@ export default function DemoStore() {
             <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
             <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
           </div>
-          <Link to="/shops" className="btn-gold shrink-0 px-5 py-2.5">
+          <Link to="/s/$slug" params={{ slug: "demo" }} className="btn-gold shrink-0 px-5 py-2.5">
             {t.cta}
           </Link>
         </div>
@@ -55,7 +55,7 @@ export default function DemoStore() {
           </div>
 
           <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-6">
-            {DEMO_PRODUCTS.map((product) => (
+            {DEMO_PRODUCTS.slice(0, 6).map((product) => (
               <div key={product.name} className="bg-card p-3">
                 <div className="aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
                   <Image

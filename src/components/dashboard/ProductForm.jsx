@@ -16,17 +16,25 @@ const EMPTY = {
   notes: "",
   description: "",
   price: "",
+  old_price: "",
   size: "",
   image_url: "",
   in_stock: true,
   featured: false,
+  best_seller: false,
 };
 
 export default function ProductForm({ open, onOpenChange, initial, onSubmit, saving }) {
   const [values, setValues] = useState(EMPTY);
 
   useEffect(() => {
-    if (open) setValues({ ...EMPTY, ...(initial ?? {}), price: initial?.price ?? "" });
+    if (open)
+      setValues({
+        ...EMPTY,
+        ...(initial ?? {}),
+        price: initial?.price ?? "",
+        old_price: initial?.old_price ?? "",
+      });
   }, [open, initial]);
 
   const set = (key) => (event) => setValues((c) => ({ ...c, [key]: event.target.value }));
@@ -47,7 +55,11 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            onSubmit({ ...values, price: Number(values.price || 0) });
+            onSubmit({
+              ...values,
+              price: Number(values.price || 0),
+              old_price: values.old_price === "" ? null : Number(values.old_price),
+            });
           }}
         >
           <div className="grid gap-4 sm:grid-cols-2">
@@ -96,6 +108,17 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
+            <Field label="Prix barré" hint="Facultatif — s'affiche barré devant le prix">
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={values.old_price}
+                onChange={set("old_price")}
+                placeholder="1290"
+                className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+              />
+            </Field>
           </div>
 
           <Field label="Notes" hint="Tête, cœur et fond sur une ligne">
@@ -141,6 +164,14 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 onChange={(event) => setValues((c) => ({ ...c, featured: event.target.checked }))}
               />
               Mis en avant
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={values.best_seller}
+                onChange={(event) => setValues((c) => ({ ...c, best_seller: event.target.checked }))}
+              />
+              Best-seller
             </label>
           </div>
 

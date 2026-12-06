@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, MapPin, ShoppingBag, Sparkles } from "lucide-react";
+import { MessageCircle, MapPin, ShoppingBag, Sparkles, Clock } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import CartSheet from "@/components/storefront/CartSheet";
@@ -19,6 +19,7 @@ const COPY = {
     order: "اطلب على واتساب",
     catalog: "الكتالوج",
     scents: "العطور",
+    eyebrow: "عطور",
     tap: "انقر على عطر لعرض نوتاته",
     defaultIntro: "سؤال، هدية، أو رغبة في اكتشاف العطور؟ راسلنا مباشرة.",
     cart: "السلة",
@@ -32,6 +33,7 @@ const COPY = {
     order: "Commander sur WhatsApp",
     catalog: "Le catalogue",
     scents: "Parfums",
+    eyebrow: "PARFUMERIE",
     tap: "Touchez un parfum pour voir ses notes",
     defaultIntro: "Une question, un cadeau, une envie de découvrir ? Écrivez-nous directement.",
     cart: "Panier",
@@ -154,17 +156,30 @@ function Storefront() {
               {shop.name.slice(0, 1)}
             </span>
           )}
-          <h1 className="mt-6 text-5xl leading-[1.2] md:text-6xl">{shop.name}</h1>
+          <p className="mt-6 text-[10.5px] uppercase tracking-[0.32em] text-foreground/60">
+            {t.eyebrow}
+          </p>
+          <h1 className="mt-3 text-5xl leading-[1.2] md:text-6xl">{shop.name}</h1>
           {shop.tagline ? (
             <p className="mt-3 max-w-md text-[14px] leading-relaxed text-foreground/80">
               {shop.tagline}
             </p>
           ) : null}
-          {shop.city || shop.address ? (
-            <p className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] text-foreground/70">
-              <MapPin className="size-3" strokeWidth={1.6} />
-              {[shop.address, shop.city].filter(Boolean).join(" · ")}
-            </p>
+          {shop.city || shop.address || shop.hours ? (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11.5px] text-foreground/70">
+              {shop.city || shop.address ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="size-3" strokeWidth={1.6} />
+                  {[shop.address, shop.city].filter(Boolean).join(" · ")}
+                </span>
+              ) : null}
+              {shop.hours ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="size-3" strokeWidth={1.6} />
+                  {shop.hours}
+                </span>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </section>

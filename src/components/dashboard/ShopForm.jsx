@@ -15,6 +15,7 @@ const EMPTY = {
   whatsapp_number: "",
   city: "",
   address: "",
+  hours: "",
   instagram: "",
   currency: "MAD",
   active: true,
@@ -152,6 +153,14 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
               value={values.address}
               onChange={set("address")}
               placeholder="12 rue des Parfumeurs"
+              className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+            />
+          </Field>
+          <Field label="Horaires" hint="Affichés sur la boutique, ex. 9H — 21H">
+            <input
+              value={values.hours}
+              onChange={set("hours")}
+              placeholder="9H — 21H"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>

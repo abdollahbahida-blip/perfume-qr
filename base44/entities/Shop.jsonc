@@ -36,6 +36,10 @@
     "address": {
       "type": "string"
     },
+    "hours": {
+      "type": "string",
+      "description": "Opening hours, e.g. 9H \u2014 21H"
+    },
     "instagram": {
       "type": "string"
     },

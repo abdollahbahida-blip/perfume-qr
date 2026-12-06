@@ -36,7 +36,7 @@ export default function QrFlow() {
   const [qr, setQr] = useState(null);
 
   useEffect(() => {
-    setQr(qrImageUrl(`${window.location.origin}/shops`, 480));
+    setQr(qrImageUrl(`${window.location.origin}/s/demo`, 480));
   }, []);
 
   return (
