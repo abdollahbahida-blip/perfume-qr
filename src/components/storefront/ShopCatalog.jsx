@@ -97,14 +97,18 @@ export default function ShopCatalog({ shop, products, onAdd }) {
 
         <div className="relative w-full md:max-w-xs">
           <Search
-            className="absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground"
+            className={`absolute top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground ${
+              lang === "fr" ? "left-3" : "right-3"
+            }`}
             strokeWidth={1.6}
           />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t.search}
-            className="h-9 w-full rounded-full border border-border bg-card pr-9 pl-4 text-[12.5px] outline-none focus:border-foreground/40"
+            className={`h-9 w-full rounded-full border border-border bg-card text-[12.5px] outline-none focus:border-foreground/40 ${
+              lang === "fr" ? "pl-9 pr-4" : "pr-9 pl-4"
+            }`}
           />
         </div>
       </div>

@@ -1,102 +1,97 @@
 import { Link } from "@tanstack/react-router";
-import { Image } from "@/components/ui/image";
+import { ArrowLeft, ArrowRight, QrCode, Sparkles, Wallet } from "lucide-react";
+import PhoneMockup from "@/components/landing/PhoneMockup";
 import { useLang } from "@/lib/i18n";
-
-const PHOTOS = [
-  {
-    src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/a084f399d0d998e81af5e9ad99bc1f52_generated_image.png",
-    alt: "Flacon de parfum ambré à bouchon doré sur fond sable",
-  },
-  {
-    src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/b0cc7598310927a7418afb5b1e0f48e9_generated_image.png",
-    alt: "Flacon sombre à bouchon doré sur soie ivoire",
-  },
-  {
-    src: "https://media.base44.com/images/public/6b15e7bf00a45c6ed186de5f/3f230f75159a813b0c1d253462a516f2_generated_image.png",
-    alt: "Trois flacons sur un rebord de marbre, rose séchée et bois d'oud",
-  },
-];
+import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
-    eyebrow: "كتالوجات تُقرأ بالمسح",
-    title: "كل عطر، على بعد مسحة واحدة",
-    sub: "لوحة تحكم خاصة ببوتيكك، كتالوج حيّ يتصفّحه عملاؤك، ورمز QR يحوّل كل قنينة معروضة إلى طلب على واتساب.",
-    cta: "أنشئ بوتيكك",
-    link: "تصفّح البوتيكات",
+    badge: "متاجر رقمية لمحلات العطور في المغرب",
+    title: "محل العطور الخاص بك يستحق متجراً رقمياً خاصاً به.",
+    sub: "اعرض عطورك بصور احترافية، وأدر منتجاتك بسهولة، واستقبل الطلبات مباشرة على واتساب. نجهّز لك المتجر كاملاً — وأنت تديره فقط.",
+    primary: "تصفّح البوتيكات",
+    secondary: "اطلب متجرك",
+    perks: [
+      { icon: Wallet, label: "دفع مرة واحدة، بلا اشتراك شهري" },
+      { icon: Sparkles, label: "عربي وفرنسي" },
+      { icon: QrCode, label: "QR code دائم" },
+    ],
+    caption: "متجر خاص بمحلك · رابط و QR code فريد",
   },
   fr: {
-    eyebrow: "Des catalogues qui se scannent",
-    title: "Chaque parfum, à un scan",
-    sub: "Un espace privé pour votre boutique, un catalogue vivant pour vos clients, et un QR code qui transforme chaque flacon en commande WhatsApp.",
-    cta: "Ouvrir ma boutique",
-    link: "Voir les boutiques",
+    badge: "Boutiques digitales pour les parfumeries au Maroc",
+    title: "Votre parfumerie mérite sa propre boutique en ligne.",
+    sub: "Présentez vos parfums avec des photos soignées, gérez vos produits sans effort et recevez les commandes directement sur WhatsApp. Nous préparons la boutique, vous la pilotez.",
+    primary: "Voir les boutiques",
+    secondary: "Commander ma boutique",
+    perks: [
+      { icon: Wallet, label: "Paiement unique, sans abonnement" },
+      { icon: Sparkles, label: "Arabe et français" },
+      { icon: QrCode, label: "QR code permanent" },
+    ],
+    caption: "Une boutique à votre nom · lien et QR code uniques",
   },
 };
 
 export default function Hero() {
   const { lang } = useLang();
   const t = COPY[lang];
+  const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="hs5-section" aria-label="Perfume QR">
-      <div className="hs5-inner">
-        <div className="hs5-head">
-          <p className="hs5-eyebrow">{t.eyebrow}</p>
+    <section className="relative overflow-hidden border-b border-border/60">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-70"
+        style={{
+          background:
+            "radial-gradient(55% 55% at 70% 0%, rgba(197,160,89,0.18) 0%, transparent 65%)",
+        }}
+      />
 
-          <h1 className="hs5-title">{t.title}</h1>
+      <div className="shell relative grid gap-14 py-16 md:grid-cols-2 md:items-center md:py-24">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-[11px] text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-accent" />
+            {t.badge}
+          </p>
 
-          <p className="hs5-sub">{t.sub}</p>
+          <h1 className="mt-6 max-w-xl text-4xl leading-[1.25] md:text-5xl lg:text-[3.4rem]">
+            {t.title}
+          </h1>
 
-          <div className="hs5-actions">
-            <Link to="/register" className="hs5-btn">
-              <span className="hs5-btn-label">{t.cta}</span>
-              <span className="hs5-btn-divider" aria-hidden="true" />
-              <span className="hs5-btn-arrow" aria-hidden="true">
-                <svg
-                  viewBox="0 0 17.4 17.4"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  style={lang === "ar" ? { transform: "scaleX(-1)" } : undefined}
-                >
-                  <path
-                    d="M11.3517 1.52148L14.1053 4.6806C15.9753 6.82906 15.9753 10.3126 14.1053 12.4611L11.3517 15.6202"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeMiterlimit="10"
-                    opacity="0.97"
-                  />
-                  <path
-                    d="M15.5039 8.62988L1.07414 8.62988"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeMiterlimit="10"
-                  />
-                </svg>
+          <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
+            {t.sub}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link to="/shops" className="btn-gold gap-2 px-6 py-3">
+              {t.primary}
+              <Arrow className="size-4" strokeWidth={1.8} />
+            </Link>
+            <a
+              href={contactWaLink(lang)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-border px-6 py-3 text-[13px] transition-colors hover:bg-secondary"
+            >
+              {t.secondary}
+            </a>
+          </div>
+
+          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6">
+            {t.perks.map(({ icon: Icon, label }) => (
+              <span key={label} className="inline-flex items-center gap-2 text-[11.5px] text-muted-foreground">
+                <Icon className="size-3.5 text-accent" strokeWidth={1.6} />
+                {label}
               </span>
-            </Link>
-            <Link to="/shops" className="hs5-textlink">
-              {t.link}
-            </Link>
+            ))}
           </div>
         </div>
 
-        <div className="hs5-gallery">
-          {PHOTOS.map((photo, i) => (
-            <div key={photo.src} className={`hs5-photo hs5-photo--${i + 1}`}>
-              <figure className="hs5-photo-frame">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fittingType="fill"
-                  className="hs5-img"
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
-              </figure>
-            </div>
-          ))}
+        <div className="relative">
+          <PhoneMockup />
+          <p className="mt-8 text-center text-[11px] text-muted-foreground">{t.caption}</p>
         </div>
       </div>
     </section>

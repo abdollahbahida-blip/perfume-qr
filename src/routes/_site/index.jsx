@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Hero from "@/components/landing/Hero";
-import HowItWorks from "@/components/landing/HowItWorks";
 import Features from "@/components/landing/Features";
+import HowItWorks from "@/components/landing/HowItWorks";
+import DashboardPreview from "@/components/landing/DashboardPreview";
+import Benefits from "@/components/landing/Benefits";
+import DemoStore from "@/components/landing/DemoStore";
+import QrFlow from "@/components/landing/QrFlow";
 import Pricing from "@/components/landing/Pricing";
 import ClosingCta from "@/components/landing/ClosingCta";
 
@@ -9,11 +13,11 @@ export const Route = createFileRoute("/_site/")({
   component: Home,
   head: () => ({
     meta: [
-      { title: "Perfume QR — le catalogue de votre boutique, à un scan" },
+      { title: "Perfume QR — la boutique digitale de votre parfumerie" },
       {
         name: "description",
         content:
-          "Donnez à votre boutique de parfums son lien, son catalogue et son QR code. Vos clients parcourent et commandent sur WhatsApp en un geste.",
+          "Boutiques digitales pour les parfumeries au Maroc : catalogue, QR code unique, espace de gestion et commandes WhatsApp. Paiement unique, sans abonnement.",
       },
     ],
   }),
@@ -23,8 +27,12 @@ function Home() {
   return (
     <>
       <Hero />
-      <HowItWorks />
       <Features />
+      <HowItWorks />
+      <DashboardPreview />
+      <Benefits />
+      <DemoStore />
+      <QrFlow />
       <Pricing />
       <ClosingCta />
     </>

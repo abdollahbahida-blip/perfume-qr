@@ -27,7 +27,7 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         dir={lang === "fr" ? "ltr" : "rtl"}
-        className={`max-h-[92vh] overflow-y-auto sm:max-w-2xl ${
+        className={`landing-dark max-h-[92vh] overflow-y-auto bg-background text-foreground sm:max-w-2xl ${
           lang === "fr" ? "lang-ltr font-body" : ""
         }`}
       >

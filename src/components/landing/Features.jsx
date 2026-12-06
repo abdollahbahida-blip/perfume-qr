@@ -1,76 +1,78 @@
-import { Link2, MessageCircle, QrCode, Palette, Package, LayoutDashboard } from "lucide-react";
+import { Store, Images, QrCode, MessageCircle, LayoutDashboard, Layers } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    label: "ما تحصل عليه",
-    title: "كل ما تحتاجه دار عطور، ولا شيء زائد.",
+    label: "المميزات",
+    title: "كل ما يحتاجه محل عطور ليبيع أونلاين — بلا تعقيد.",
+    sub: "ليس مجرد رمز QR. نبني لك متجراً رقمياً كاملاً: الكتالوج، الصور، الأثمنة، لوحة التحكم والطلبات — كل شيء في مكان واحد.",
     items: [
       {
-        icon: Link2,
-        title: "رابطك الخاص",
-        copy: "رابط نظيف على اسمك — /s/nom-de-votre-maison — وليس إعلاناً مشتركاً مع أحد.",
+        icon: Store,
+        title: "متجر رقمي خاص بك",
+        bullets: ["متجر مستقل لكل محل عطور", "اسم المحل والشعار والألوان", "رابط عمومي تشاركه مع زبنائك"],
       },
       {
-        icon: Package,
-        title: "كتالوج محدَّث دائماً",
-        copy: "الدار، النوتات، الأحجام، الأسعار والمخزون، تُعدّلها في ثوانٍ من لوحة التحكم.",
-      },
-      {
-        icon: MessageCircle,
-        title: "الطلبات على واتساب",
-        copy: "العميل ينقر مرة واحدة ويصل إلى محادثتك، والعطر والحجم مكتوبان سلفاً.",
+        icon: Images,
+        title: "كتالوج عطور احترافي",
+        bullets: ["صور عطور بجودة عالية", "الاسم، الماركة، الثمن والوصف", "أصناف: رجالي، نسائي، مختلط", "بحث وفلترة"],
       },
       {
         icon: QrCode,
-        title: "رمز QR لكل طاولة",
-        copy: "حمّل الرمز كصورة أو اطبعه على بطاقة للرف وللقنينات.",
+        title: "QR code خاص بك",
+        bullets: ["رمز فريد لكل متجر", "الزبون يمسح فيصل إلى الكتالوج", "جاهز للطباعة والعرض في المحل"],
       },
       {
-        icon: Palette,
-        title: "هويتك، لا هويتنا",
-        copy: "شعارك، ألوانك، كلماتك. البوتيك يبدو بوتيكك أنت.",
+        icon: MessageCircle,
+        title: "الطلب عبر واتساب",
+        bullets: ["زر واتساب في كل عطر", "الزبون يتواصل معك مباشرة", "الرسالة تحمل اسم العطر والثمن"],
       },
       {
         icon: LayoutDashboard,
-        title: "خصوصية بالتصميم",
-        copy: "لوحة التحكم لك وحدك. العملاء لا يرون إلا الكتالوج الذي تنشره.",
+        title: "لوحة تحكم المالك",
+        bullets: ["أضف عطوراً جديدة", "ارفع الصور من الهاتف", "عدّل الاسم والوصف والثمن", "حدّث التوفر أو احذف منتجاً"],
+      },
+      {
+        icon: Layers,
+        title: "إدارة كاملة للمتاجر",
+        bullets: ["كل متجر بكتالوج مستقل", "كل مالك يدير متجره فقط", "الإدارة تدير جميع المتاجر من لوحة واحدة"],
       },
     ],
   },
   fr: {
-    label: "Ce que vous obtenez",
-    title: "Tout ce qu'une maison de parfum attend, et rien de plus.",
+    label: "Fonctionnalités",
+    title: "Tout ce qu'une parfumerie attend pour vendre en ligne — sans complexité.",
+    sub: "Pas seulement un QR code. Nous construisons une boutique complète : catalogue, photos, prix, espace de gestion et commandes — réunis au même endroit.",
     items: [
       {
-        icon: Link2,
-        title: "Votre adresse",
-        copy: "Un lien propre sur votre nom — /s/votre-maison — jamais une annonce partagée.",
+        icon: Store,
+        title: "Votre boutique digitale",
+        bullets: ["Une boutique indépendante par parfumerie", "Nom, logo et couleurs de votre maison", "Un lien public à partager"],
       },
       {
-        icon: Package,
-        title: "Un catalogue toujours à jour",
-        copy: "Maison, notes, formats, prix et stock, modifiés en quelques secondes depuis votre espace.",
-      },
-      {
-        icon: MessageCircle,
-        title: "Les commandes sur WhatsApp",
-        copy: "Un clic et le client arrive dans votre conversation, le parfum et le format déjà écrits.",
+        icon: Images,
+        title: "Un catalogue soigné",
+        bullets: ["Photos de parfums de qualité", "Nom, marque, prix et description", "Catégories : homme, femme, mixte", "Recherche et filtres"],
       },
       {
         icon: QrCode,
-        title: "Un QR pour chaque comptoir",
-        copy: "Téléchargez le code en image ou imprimez-le sur une carte pour l'étagère et les flacons.",
+        title: "Votre QR code",
+        bullets: ["Un code unique par boutique", "Le client scanne et arrive au catalogue", "Prêt à imprimer pour le comptoir"],
       },
       {
-        icon: Palette,
-        title: "Votre identité, pas la nôtre",
-        copy: "Votre logo, vos couleurs, vos mots. La boutique ressemble à votre boutique.",
+        icon: MessageCircle,
+        title: "Commande sur WhatsApp",
+        bullets: ["Un bouton WhatsApp sur chaque parfum", "Le client vous écrit directement", "Le message contient le parfum et le prix"],
       },
       {
         icon: LayoutDashboard,
-        title: "Privé par conception",
-        copy: "L'espace de gestion est à vous seul. Les clients ne voient que le catalogue publié.",
+        title: "L'espace du propriétaire",
+        bullets: ["Ajoutez de nouveaux parfums", "Envoyez les photos depuis le téléphone", "Modifiez nom, description et prix", "Mettez à jour le stock"],
+      },
+      {
+        icon: Layers,
+        title: "Gestion multi-boutiques",
+        bullets: ["Chaque boutique a son catalogue", "Chaque propriétaire gère la sienne", "L'administration pilote toutes les boutiques"],
       },
     ],
   },
@@ -81,19 +83,35 @@ export default function Features() {
   const t = COPY[lang];
 
   return (
-    <section className="border-t border-border/70 bg-secondary/30 py-20 md:py-28">
+    <section id="features" className="scroll-mt-20 border-t border-border/60 py-20 md:py-28">
       <div className="shell">
         <div className="max-w-2xl">
-          <p className="label-caps">{t.label}</p>
-          <h2 className="mt-4 text-4xl leading-[1.25] md:text-5xl">{t.title}</h2>
+          <p className="label-caps text-accent">{t.label}</p>
+          <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
+          <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
         </div>
 
-        <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {t.items.map(({ icon: Icon, title, copy }) => (
-            <div key={title} className="border-t border-border pt-6">
-              <Icon className="size-5 text-accent" strokeWidth={1.4} />
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.items.map(({ icon: Icon, title, bullets }, i) => (
+            <div
+              key={title}
+              className="rounded-sm border border-border bg-card p-6 transition-colors hover:border-accent/40"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-5 text-accent" strokeWidth={1.4} />
+                <span className="font-heading text-sm text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
               <h3 className="mt-5 text-xl leading-snug">{title}</h3>
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">{copy}</p>
+              <ul className="mt-3 space-y-1.5">
+                {bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-2 text-[12.5px] leading-relaxed text-muted-foreground">
+                    <span className="mt-[7px] size-1 shrink-0 rounded-full bg-accent/70" />
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

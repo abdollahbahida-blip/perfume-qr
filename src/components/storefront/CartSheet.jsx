@@ -34,7 +34,9 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         dir={dir}
-        className={`flex w-full flex-col sm:max-w-md ${lang === "fr" ? "lang-ltr font-body" : "font-body"}`}
+        className={`landing-dark flex w-full flex-col bg-background text-foreground sm:max-w-md ${
+          lang === "fr" ? "lang-ltr font-body" : "font-body"
+        }`}
       >
         <SheetHeader>
           <SheetTitle className="font-heading text-2xl font-normal">{t.title}</SheetTitle>

@@ -69,7 +69,7 @@ function Storefront() {
     return (
       <div
         dir={dir}
-        className={`flex min-h-screen flex-col items-center justify-center px-6 text-center ${className}`}
+        className={`landing-dark flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground ${className}`}
       >
         <Sparkles className="size-6 text-accent" strokeWidth={1.4} />
         <h1 className="mt-6 text-4xl">{t.notOpen}</h1>
@@ -87,7 +87,7 @@ function Storefront() {
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
 
   return (
-    <div dir={dir} className={`min-h-screen bg-background pb-24 sm:pb-0 ${className}`}>
+    <div dir={dir} className={`landing-dark min-h-screen bg-background pb-24 text-foreground sm:pb-0 ${className}`}>
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur-md">
         <div className="shell flex h-16 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -132,7 +132,7 @@ function Storefront() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-primary">
+      <section className="relative overflow-hidden bg-card">
         {shop.cover_url ? (
           <Image
             src={shop.cover_url}
@@ -142,7 +142,7 @@ function Storefront() {
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/75" />
 
-        <div className="relative shell flex min-h-[360px] flex-col items-center justify-center py-16 text-center text-primary-foreground">
+        <div className="relative shell flex min-h-[360px] flex-col items-center justify-center py-16 text-center text-foreground">
           {shop.logo_url ? (
             <Image
               src={shop.logo_url}
@@ -156,12 +156,12 @@ function Storefront() {
           )}
           <h1 className="mt-6 text-5xl leading-[1.2] md:text-6xl">{shop.name}</h1>
           {shop.tagline ? (
-            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-primary-foreground/80">
+            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-foreground/80">
               {shop.tagline}
             </p>
           ) : null}
           {shop.city || shop.address ? (
-            <p className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] text-primary-foreground/70">
+            <p className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] text-foreground/70">
               <MapPin className="size-3" strokeWidth={1.6} />
               {[shop.address, shop.city].filter(Boolean).join(" · ")}
             </p>

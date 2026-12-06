@@ -1,46 +1,108 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { Menu } from "lucide-react";
+import { useState } from "react";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLang } from "@/lib/i18n";
 
-const NAV = {
-  ar: { shops: "البوتيكات", dashboard: "لوحة التحكم", cta: "أنشئ بوتيكاً" },
-  fr: { shops: "Boutiques", dashboard: "Espace pro", cta: "Ouvrir une boutique" },
+const COPY = {
+  ar: {
+    nav: [
+      { href: "/#features", label: "المميزات" },
+      { href: "/#how", label: "كيف يعمل" },
+      { href: "/#dashboard", label: "لوحة التحكم" },
+      { href: "/#demo", label: "المتجر التجريبي" },
+      { href: "/#pricing", label: "الثمن" },
+    ],
+    login: "دخول أصحاب المحلات",
+    cta: "أنشئ متجرك",
+  },
+  fr: {
+    nav: [
+      { href: "/#features", label: "Fonctionnalités" },
+      { href: "/#how", label: "Comment ça marche" },
+      { href: "/#dashboard", label: "Espace pro" },
+      { href: "/#demo", label: "Boutique démo" },
+      { href: "/#pricing", label: "Tarif" },
+    ],
+    login: "Connexion commerçants",
+    cta: "Créer ma boutique",
+  },
 };
 
 export default function SiteHeader() {
   const { lang } = useLang();
-  const t = NAV[lang];
+  const t = COPY[lang];
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="group flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-full border border-foreground/15 bg-primary text-primary-foreground">
-            <Sparkles className="size-4" strokeWidth={1.4} />
+        <Link to="/" className="flex items-center gap-2.5">
+          <span className="grid size-8 place-items-center rounded-full border border-accent/40 text-accent">
+            <span className="size-2 rotate-45 bg-accent" />
           </span>
-          <span className="font-heading text-[22px] leading-none tracking-tight">Perfume QR</span>
+          <span className="font-heading text-lg tracking-[0.18em] uppercase">Perfume QR</span>
         </Link>
 
-        <nav className="flex items-center gap-4 text-[13px] sm:gap-6">
+        <nav className="hidden items-center gap-6 text-[12.5px] lg:flex">
+          {t.nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LanguageToggle className="hidden sm:inline-flex" />
           <Link
-            to="/shops"
-            className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
+            to="/login"
+            className="hidden text-[12.5px] text-muted-foreground transition-colors hover:text-foreground md:block"
           >
-            {t.shops}
+            {t.login}
           </Link>
-          <Link
-            to="/dashboard"
-            className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
-          >
-            {t.dashboard}
-          </Link>
-          <LanguageToggle />
-          <Link to="/register" className="btn-gold">
+          <Link to="/register" className="btn-gold px-4 py-2 text-[12.5px]">
             {t.cta}
           </Link>
-        </nav>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="menu"
+            className="grid size-9 place-items-center rounded-sm border border-border text-muted-foreground lg:hidden"
+          >
+            <Menu className="size-4" strokeWidth={1.6} />
+          </button>
+        </div>
       </div>
+
+      {open ? (
+        <div className="border-t border-border bg-card lg:hidden">
+          <div className="shell flex flex-col gap-1 py-3">
+            {t.nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-sm px-2 py-2 text-[13px] text-muted-foreground hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Link
+              to="/login"
+              className="rounded-sm px-2 py-2 text-[13px] text-muted-foreground hover:text-foreground"
+            >
+              {t.login}
+            </Link>
+            <div className="px-2 py-2">
+              <LanguageToggle />
+            </div>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }

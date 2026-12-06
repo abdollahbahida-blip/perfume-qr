@@ -1,20 +1,24 @@
 import { Link } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
-    eyebrow: "بوتيكات عطور مستقلة",
-    title: "افتح بوتيكك قبل أن يدخل عميلك القادم.",
-    sub: "جهّز كتالوجك ورمز QR في دقائق. عطورك، اسمك، واتسابك.",
-    cta: "أنشئ بوتيكي",
-    link: "شاهد البوتيكات",
+    title: "جاهز لفتح متجر العطور الخاص بك؟",
+    sub: "تواصل معنا على واتساب، ونجهّز لك المتجر بالاسم والشعار والألوان الخاصة بمحلك.",
+    whatsapp: "تواصل على واتساب",
+    register: "أنشئ حسابك",
+    login: "لديك متجر بالفعل؟",
+    loginLink: "ادخل إلى لوحة التحكم",
   },
   fr: {
-    eyebrow: "Boutiques de parfum indépendantes",
-    title: "Ouvrez votre boutique avant le prochain client.",
-    sub: "Préparez votre catalogue et votre QR code en quelques minutes. Vos parfums, votre nom, votre WhatsApp.",
-    cta: "Créer ma boutique",
-    link: "Voir les boutiques",
+    title: "Prêt à ouvrir votre boutique ?",
+    sub: "Écrivez-nous sur WhatsApp : nous préparons votre boutique avec le nom, le logo et les couleurs de votre maison.",
+    whatsapp: "Contacter sur WhatsApp",
+    register: "Créer mon compte",
+    login: "Vous avez déjà une boutique ?",
+    loginLink: "Accéder à l'espace pro",
   },
 };
 
@@ -23,34 +27,47 @@ export default function ClosingCta() {
   const t = COPY[lang];
 
   return (
-    <section className="border-t border-border/70 py-20 md:py-24">
+    <section className="border-t border-border/60 py-20 md:py-24">
       <div className="shell">
-        <div className="relative overflow-hidden rounded-sm bg-primary px-8 py-16 text-center text-primary-foreground md:px-16 md:py-20">
+        <div className="relative overflow-hidden rounded-sm border border-accent/30 bg-card px-8 py-14 text-center md:px-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.18]"
+            className="pointer-events-none absolute inset-0 opacity-70"
             style={{
               background:
-                "radial-gradient(60% 70% at 50% 0%, #B08D57 0%, transparent 65%), radial-gradient(50% 60% at 85% 100%, #B08D57 0%, transparent 60%)",
+                "radial-gradient(60% 80% at 50% 0%, rgba(197,160,89,0.16) 0%, transparent 70%)",
             }}
           />
-          <div className="relative mx-auto max-w-2xl">
-            <p className="text-[11px] font-medium text-primary-foreground/60">{t.eyebrow}</p>
-            <h2 className="mt-5 text-4xl leading-[1.25] md:text-[3.25rem]">{t.title}</h2>
-            <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-primary-foreground/70">
+          <div className="relative mx-auto max-w-xl">
+            <h2 className="text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
+            <p className="mx-auto mt-4 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
               {t.sub}
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link to="/register" className="btn-gold px-6 py-3 text-[13px]">
-                {t.cta}
-              </Link>
-              <Link
-                to="/shops"
-                className="text-[13px] text-primary-foreground/70 underline decoration-primary-foreground/30 underline-offset-4 transition-colors hover:text-primary-foreground"
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={contactWaLink(lang)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-gold gap-2 px-6 py-3"
               >
-                {t.link}
+                <MessageCircle className="size-4" strokeWidth={1.7} />
+                {t.whatsapp}
+              </a>
+              <Link
+                to="/register"
+                className="rounded-sm border border-border px-6 py-3 text-[13px] transition-colors hover:bg-secondary"
+              >
+                {t.register}
               </Link>
             </div>
+
+            <p className="mt-6 text-[12px] text-muted-foreground">
+              {t.login}{" "}
+              <Link to="/login" className="text-accent underline underline-offset-4">
+                {t.loginLink}
+              </Link>
+            </p>
           </div>
         </div>
       </div>
