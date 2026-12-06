@@ -15,6 +15,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import StatCard from "@/components/dashboard/StatCard";
+import LinksDirectory from "@/components/LinksDirectory";
 import { deleteShop, listAllShops, setShopActive } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_authed/dashboard/admin")({
@@ -147,6 +148,17 @@ function AdminPage() {
           ))
         )}
       </div>
+
+      <section className="mt-16 border-t border-border pt-10">
+        <p className="label-caps">Accès rapide</p>
+        <h2 className="mt-3 text-3xl">Liens directs</h2>
+        <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-muted-foreground">
+          Tous les liens de la plateforme, à enregistrer sur votre téléphone.
+        </p>
+        <div className="mt-6">
+          <LinksDirectory />
+        </div>
+      </section>
     </div>
   );
 }
