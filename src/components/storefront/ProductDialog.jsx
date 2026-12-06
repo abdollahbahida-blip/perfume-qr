@@ -10,12 +10,14 @@ const COPY = {
     order: "اطلب على واتساب",
     add: "أضف إلى السلة",
     soldOut: "نفد حالياً — اسألنا عن موعد توفره.",
+    inStock: "متوفر في البوتيك",
   },
   fr: {
     notes: "Notes",
     order: "Commander sur WhatsApp",
     add: "Ajouter au panier",
     soldOut: "Épuisé pour le moment — demandez-nous son retour.",
+    inStock: "En stock en boutique",
   },
 };
 
@@ -73,11 +75,16 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
 
               <div className="mt-auto pt-6">
                 <p className="font-heading text-2xl">
+                  {Boolean(product.old_price) && product.old_price > product.price ? (
+                    <span className="me-2 text-[15px] text-muted-foreground line-through">
+                      {formatPrice(product.old_price, shop.currency, lang)}
+                    </span>
+                  ) : null}
                   {formatPrice(product.price, shop.currency, lang)}
                 </p>
-                {product.in_stock === false ? (
-                  <p className="mt-3 text-[12.5px] text-muted-foreground">{t.soldOut}</p>
-                ) : null}
+                <p className="mt-1 text-[12px] text-muted-foreground">
+                  {product.in_stock === false ? t.soldOut : t.inStock}
+                </p>
                 <button
                   type="button"
                   onClick={() => onAdd?.(product)}

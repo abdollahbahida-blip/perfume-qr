@@ -32,6 +32,7 @@ const productInput = z.object({
   in_stock: z.boolean().default(true),
   featured: z.boolean().default(false),
   best_seller: z.boolean().default(false),
+  new_arrival: z.boolean().optional(),
 });
 
 const items = (page) => page?.items ?? (Array.isArray(page) ? page : []);

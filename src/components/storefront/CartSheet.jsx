@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Image } from "@/components/ui/image";
@@ -13,6 +14,11 @@ const COPY = {
     clear: "إفراغ السلة",
     note: "الطلب يُرسل عبر واتساب، ويؤكده البوتيك مباشرة.",
     close: "متابعة التسوق",
+    name: "الاسم الكامل",
+    namePh: "مثال: يوسف العلمي",
+    phone: "رقم الهاتف",
+    phonePh: "06 12 34 56 78",
+    required: "املأ الاسم والهاتف لتأكيد الطلب بسرعة.",
   },
   fr: {
     title: "Panier",
@@ -23,12 +29,20 @@ const COPY = {
     clear: "Vider le panier",
     note: "La commande part sur WhatsApp et la boutique la confirme directement.",
     close: "Continuer mes achats",
+    name: "Nom complet",
+    namePh: "Ex : Youssef Alami",
+    phone: "Téléphone",
+    phonePh: "06 12 34 56 78",
+    required: "Renseignez votre nom et téléphone pour une confirmation rapide.",
   },
 };
 
 export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
   const t = COPY[lang];
   const dir = lang === "fr" ? "ltr" : "rtl";
+  const [customer, setCustomer] = useState({ name: "", phone: "" });
+
+  const ready = customer.name.trim().length >= 2 && customer.phone.trim().length >= 8;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -107,21 +121,61 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
 
         {cart.items.length > 0 ? (
           <div className="border-t border-border pt-4">
-            <div className="flex items-center justify-between">
+            <div className="grid gap-2">
+              <input
+                value={customer.name}
+                onChange={(event) =>
+                  setCustomer((current) => ({ ...current, name: event.target.value }))
+                }
+                placeholder={t.namePh}
+                aria-label={t.name}
+                className="h-10 w-full rounded-sm border border-border bg-card px-3 text-[13px] outline-none focus:border-foreground/40"
+              />
+              <input
+                value={customer.phone}
+                onChange={(event) =>
+                  setCustomer((current) => ({ ...current, phone: event.target.value }))
+                }
+                placeholder={t.phonePh}
+                aria-label={t.phone}
+                inputMode="tel"
+                dir="ltr"
+                className="h-10 w-full rounded-sm border border-border bg-card px-3 text-[13px] outline-none focus:border-foreground/40"
+              />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between">
               <span className="text-[12px] text-muted-foreground">{t.total}</span>
               <span className="font-heading text-2xl">
                 {formatPrice(cart.total, shop.currency, lang)}
               </span>
             </div>
 
-            <a
-              href={waLink(shop.whatsapp_number, cartMessage(shop, cart.items, lang))}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-gold mt-4 w-full py-3"
-            >
-              {t.order}
-            </a>
+            {ready ? (
+              <a
+                href={waLink(
+                  shop.whatsapp_number,
+                  cartMessage(shop, cart.items, lang, customer),
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-gold mt-4 w-full py-3"
+              >
+                {t.order}
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="btn-gold mt-4 w-full cursor-not-allowed py-3 opacity-55"
+              >
+                {t.order}
+              </button>
+            )}
+
+            {ready ? null : (
+              <p className="mt-2 text-[11px] text-muted-foreground">{t.required}</p>
+            )}
 
             <div className="mt-3 flex items-center justify-between">
               <button

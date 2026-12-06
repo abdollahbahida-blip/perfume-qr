@@ -49,6 +49,11 @@
     "best_seller": {
       "type": "boolean",
       "default": false
+    },
+    "new_arrival": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shown in the Nouveaut\u00e9s shelf"
     }
   },
   "required": [

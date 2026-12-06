@@ -41,15 +41,17 @@ export function qrImageUrl(link, size = 640) {
   return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=0&data=${encodeURIComponent(link)}`;
 }
 
-export function cartMessage(shop, items, lang = "fr") {
+export function cartMessage(shop, items, lang = "fr", customer = null) {
   const lines = items.map((item) => {
-    const details = [item.size, formatPrice(item.price, shop.currency, lang)]
+    const details = [item.brand, item.size, formatPrice(item.price, shop.currency, lang)]
       .filter(Boolean)
       .join(" · ");
     return `• ${item.name}${details ? ` (${details})` : ""} × ${item.qty}`;
   });
   const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
   const totalLabel = formatPrice(total, shop.currency, lang);
+  const name = customer?.name?.trim();
+  const phone = customer?.phone?.trim();
 
   if (lang === "ar") {
     return [
@@ -57,6 +59,7 @@ export function cartMessage(shop, items, lang = "fr") {
       ...lines,
       "",
       `المجموع: ${totalLabel}`,
+      ...(name || phone ? ["", `الزبون: ${[name, phone].filter(Boolean).join(" — ")}`] : []),
     ].join("\n");
   }
   return [
@@ -64,6 +67,7 @@ export function cartMessage(shop, items, lang = "fr") {
     ...lines,
     "",
     `Total : ${totalLabel}`,
+    ...(name || phone ? ["", `Client : ${[name, phone].filter(Boolean).join(" — ")}`] : []),
   ].join("\n");
 }
 

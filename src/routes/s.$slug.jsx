@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MessageCircle, MapPin, ShoppingBag, Sparkles, Clock } from "lucide-react";
+import { MessageCircle, MapPin, ShoppingBag, Sparkles, Clock, ArrowDown } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import CartSheet from "@/components/storefront/CartSheet";
@@ -19,11 +19,14 @@ const COPY = {
     order: "اطلب على واتساب",
     catalog: "الكتالوج",
     scents: "العطور",
-    eyebrow: "عطور",
+    eyebrow: "دار عطور",
     tap: "انقر على عطر لعرض نوتاته",
     defaultIntro: "سؤال، هدية، أو رغبة في اكتشاف العطور؟ راسلنا مباشرة.",
     cart: "السلة",
     by: "كتالوج من Perfume QR",
+    seeCatalog: "اكتشف العطور",
+    perfumes: (n) => `${n} عطر`,
+    houses: (n) => `${n} دار`,
   },
   fr: {
     notOpen: "Cette boutique n'est pas ouverte.",
@@ -32,12 +35,15 @@ const COPY = {
     whatsapp: "WhatsApp",
     order: "Commander sur WhatsApp",
     catalog: "Le catalogue",
-    scents: "Parfums",
+    scents: "Les parfums",
     eyebrow: "PARFUMERIE",
     tap: "Touchez un parfum pour voir ses notes",
     defaultIntro: "Une question, un cadeau, une envie de découvrir ? Écrivez-nous directement.",
     cart: "Panier",
     by: "Catalogue par Perfume QR",
+    seeCatalog: "Découvrir les parfums",
+    perfumes: (n) => `${n} parfums`,
+    houses: (n) => `${n} maisons`,
   },
 };
 
@@ -87,6 +93,7 @@ function Storefront() {
 
   const { shop, products } = data;
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
+  const houses = new Set(products.map((product) => product.brand).filter(Boolean)).size;
 
   return (
     <div dir={dir} className={`landing-dark min-h-screen bg-background pb-24 text-foreground sm:pb-0 ${className}`}>
@@ -97,7 +104,7 @@ function Storefront() {
               <Image
                 src={shop.logo_url}
                 alt={shop.name}
-                className="size-9 rounded-full border border-border object-cover"
+                className="size-9 shrink-0 rounded-full border border-accent/40 object-cover"
               />
             ) : (
               <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border font-heading">
@@ -134,53 +141,73 @@ function Storefront() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden bg-card">
+      <section className="relative isolate overflow-hidden">
         {shop.cover_url ? (
           <Image
             src={shop.cover_url}
             alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/30 to-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-background" />
 
-        <div className="relative shell flex min-h-[360px] flex-col items-center justify-center py-16 text-center text-foreground">
+        <div className="relative shell flex min-h-[520px] flex-col items-center justify-center py-20 text-center">
           {shop.logo_url ? (
             <Image
               src={shop.logo_url}
               alt={shop.name}
-              className="size-20 rounded-full border border-white/25 object-cover shadow-lg"
+              className="size-24 rounded-full border border-accent/40 object-cover shadow-2xl"
             />
           ) : (
-            <span className="grid size-20 place-items-center rounded-full border border-white/25 font-heading text-3xl">
+            <span className="grid size-24 place-items-center rounded-full border border-white/25 font-heading text-3xl">
               {shop.name.slice(0, 1)}
             </span>
           )}
-          <p className="mt-6 text-[10.5px] uppercase tracking-[0.32em] text-foreground/60">
+
+          <p className="mt-7 text-[10.5px] uppercase tracking-[0.34em] text-accent">
             {t.eyebrow}
           </p>
-          <h1 className="mt-3 text-5xl leading-[1.2] md:text-6xl">{shop.name}</h1>
+          <h1 className="mt-3 text-5xl leading-[1.15] md:text-7xl">{shop.name}</h1>
           {shop.tagline ? (
-            <p className="mt-3 max-w-md text-[14px] leading-relaxed text-foreground/80">
+            <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-foreground/80">
               {shop.tagline}
             </p>
           ) : null}
-          {shop.city || shop.address || shop.hours ? (
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11.5px] text-foreground/70">
-              {shop.city || shop.address ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-3" strokeWidth={1.6} />
-                  {[shop.address, shop.city].filter(Boolean).join(" · ")}
-                </span>
-              ) : null}
-              {shop.hours ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-3" strokeWidth={1.6} />
-                  {shop.hours}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11.5px] text-foreground/70">
+            {shop.city || shop.address ? (
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="size-3" strokeWidth={1.6} />
+                {[shop.address, shop.city].filter(Boolean).join(" · ")}
+              </span>
+            ) : null}
+            {shop.hours ? (
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="size-3" strokeWidth={1.6} />
+                {shop.hours}
+              </span>
+            ) : null}
+            {products.length > 0 ? (
+              <span>
+                {t.perfumes(products.length)}
+                {houses > 0 ? ` · ${t.houses(houses)}` : ""}
+              </span>
+            ) : null}
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href={greeting} target="_blank" rel="noreferrer" className="btn-gold gap-2 px-6 py-3">
+              <MessageCircle className="size-4" strokeWidth={1.7} />
+              {t.order}
+            </a>
+            <a
+              href="#catalogue"
+              className="inline-flex items-center gap-2 rounded-sm border border-white/30 px-6 py-3 text-[13px] text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.seeCatalog}
+              <ArrowDown className="size-3.5" strokeWidth={1.8} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -193,7 +220,7 @@ function Storefront() {
         </div>
       </div>
 
-      <section className="shell py-14 md:py-20">
+      <section id="catalogue" className="shell scroll-mt-24 py-14 md:py-20">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="label-caps">{t.catalog}</p>
