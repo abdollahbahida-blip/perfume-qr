@@ -1,0 +1,81 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "shop_id": {
+      "type": "string",
+      "description": "The boutique this scent belongs to"
+    },
+    "name": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Perfume house"
+    },
+    "family": {
+      "type": "string",
+      "description": "Olfactory family, used as catalogue filter"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Top, heart and base notes on one line"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "size": {
+      "type": "string",
+      "description": "e.g. 100 ml"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "in_stock": {
+      "type": "boolean",
+      "default": true
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "shop_id",
+    "name",
+    "price"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

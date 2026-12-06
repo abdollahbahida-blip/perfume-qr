@@ -1,0 +1,151 @@
+import { useState } from "react";
+import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { Switch } from "@/components/ui/switch";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import StatCard from "@/components/dashboard/StatCard";
+import { deleteShop, listAllShops, setShopActive } from "@/lib/server-fns";
+
+export const Route = createFileRoute("/_authed/dashboard/admin")({
+  ssr: false,
+  beforeLoad: ({ context }) => {
+    if (context.user?.role !== "admin") throw redirect({ to: "/dashboard" });
+  },
+  loader: () => listAllShops(),
+  component: AdminPage,
+});
+
+function AdminPage() {
+  const shops = Route.useLoaderData();
+  const router = useRouter();
+  const toggle = useServerFn(setShopActive);
+  const removeShop = useServerFn(deleteShop);
+  const [busy, setBusy] = useState(null);
+
+  const setActive = async (shop, active) => {
+    setBusy(shop.id);
+    try {
+      await toggle({ data: { shopId: shop.id, active } });
+      await router.invalidate();
+    } catch (error) {
+      toast.error(error?.message || "That boutique could not be updated.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const destroy = async (shop) => {
+    setBusy(shop.id);
+    try {
+      await removeShop({ data: { shopId: shop.id } });
+      await router.invalidate();
+      toast.success(`${shop.name} deleted.`);
+    } catch (error) {
+      toast.error(error?.message || "That boutique could not be deleted.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const scents = shops.reduce((total, shop) => total + (shop.product_count ?? 0), 0);
+  const live = shops.filter((shop) => shop.active).length;
+
+  return (
+    <div className="px-6 py-10 md:px-10 md:py-14">
+      <p className="label-caps">Platform</p>
+      <h1 className="mt-3 text-4xl md:text-5xl">All boutiques</h1>
+      <p className="mt-3 max-w-lg text-[13.5px] leading-relaxed text-muted-foreground">
+        Every boutique on Perfume QR, with its catalogue. Hide a boutique to take it offline without
+        deleting it.
+      </p>
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+        <StatCard label="Boutiques" value={shops.length} />
+        <StatCard label="Live" value={live} />
+        <StatCard label="Scents" value={scents} />
+      </div>
+
+      <div className="mt-10 overflow-hidden rounded-sm border border-border bg-card">
+        <div className="hidden grid-cols-[2fr_1fr_1fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground md:grid">
+          <span>Boutique</span>
+          <span>Link</span>
+          <span>Scents</span>
+          <span className="text-right">Status</span>
+        </div>
+
+        {shops.length === 0 ? (
+          <p className="px-5 py-12 text-center text-[13px] text-muted-foreground">
+            No boutique has been created yet.
+          </p>
+        ) : (
+          shops.map((shop) => (
+            <div
+              key={shop.id}
+              className="grid gap-3 border-b border-border px-5 py-4 last:border-b-0 md:grid-cols-[2fr_1fr_1fr_auto] md:items-center md:gap-4"
+            >
+              <div className="min-w-0">
+                <Link
+                  to="/dashboard/$shopId"
+                  params={{ shopId: shop.id }}
+                  className="truncate font-heading text-xl leading-tight hover:text-accent"
+                >
+                  {shop.name}
+                </Link>
+                <p className="truncate text-[11.5px] text-muted-foreground">
+                  {shop.city || "No city"}
+                </p>
+              </div>
+              <p className="truncate text-[12.5px] text-muted-foreground">/s/{shop.slug}</p>
+              <p className="text-[12.5px] text-muted-foreground">{shop.product_count} scents</p>
+              <div className="flex items-center justify-end gap-3">
+                <Switch
+                  checked={Boolean(shop.active)}
+                  disabled={busy === shop.id}
+                  onCheckedChange={(checked) => setActive(shop, checked)}
+                />
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <button
+                      type="button"
+                      className="text-[12px] text-muted-foreground underline decoration-border underline-offset-4 hover:text-destructive hover:decoration-destructive"
+                    >
+                      Delete
+                    </button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Delete {shop.name}?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        The catalogue, its scents and its QR code will stop working permanently.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => destroy(shop)}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  );
+}

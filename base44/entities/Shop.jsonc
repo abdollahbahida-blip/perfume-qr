@@ -1,0 +1,103 @@
+{
+  "name": "Shop",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Boutique name shown on the storefront"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Unique link segment, e.g. maison-oud"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "One line under the boutique name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short story of the boutique"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Public URL of the boutique logo"
+    },
+    "cover_url": {
+      "type": "string",
+      "description": "Public URL of the cover image"
+    },
+    "whatsapp_number": {
+      "type": "string",
+      "description": "WhatsApp number with country code"
+    },
+    "city": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "MAD",
+        "EUR",
+        "USD",
+        "GBP",
+        "AED"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "purple",
+        "yellow"
+      ],
+      "default": "MAD"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "slug"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
