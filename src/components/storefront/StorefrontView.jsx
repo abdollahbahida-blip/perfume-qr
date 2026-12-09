@@ -4,6 +4,7 @@ import { MessageCircle, MapPin, ShoppingBag, Clock, ArrowDown } from "lucide-rea
 import { Image } from "@/components/ui/image";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import CartSheet from "@/components/storefront/CartSheet";
+import BoutiqueGallery from "@/components/storefront/BoutiqueGallery";
 import { useCart } from "@/hooks/useCart";
 import LanguageToggle from "@/components/LanguageToggle";
 import { orderMessage, waLink } from "@/lib/shop-utils";
@@ -23,6 +24,8 @@ const COPY = {
     seeCatalog: "اكتشف العطور",
     categories: "الأقسام",
     browseBy: "اختر عطرك",
+    gallery: "البوتيك",
+    gallerySub: "لمحة من رفوفنا في المحل.",
     count: (n) => `${n} عطر`,
     perfumes: (n) => `${n} عطر`,
     houses: (n) => `${n} دار`,
@@ -40,6 +43,8 @@ const COPY = {
     seeCatalog: "Découvrir les parfums",
     categories: "Catégories",
     browseBy: "Trouvez votre signature",
+    gallery: "La boutique",
+    gallerySub: "Quelques étagères de la maison.",
     count: (n) => `${n} parfum${n > 1 ? "s" : ""}`,
     perfumes: (n) => `${n} parfums`,
     houses: (n) => `${n} maisons`,
@@ -202,6 +207,8 @@ export default function StorefrontView({ shop, products }) {
           </a>
         </div>
       </div>
+
+      <BoutiqueGallery shop={shop} title={t.gallery} subtitle={t.gallerySub} />
 
       {categories.length > 0 ? (
         <section className="shell pt-14 md:pt-20">

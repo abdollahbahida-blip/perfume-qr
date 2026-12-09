@@ -12,6 +12,7 @@ const EMPTY = {
   description: "",
   logo_url: "",
   cover_url: "",
+  gallery_urls: [],
   whatsapp_number: "",
   city: "",
   address: "",
@@ -112,6 +113,30 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
             hint="Image large pour le haut de votre catalogue"
             ratio="aspect-[4/3]"
           />
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-2xl">Photos de la boutique</h2>
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
+          Vos vraies photos du point de vente, affichées en bandeau sur le catalogue.
+        </p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {[0, 1, 2, 3].map((index) => (
+            <ImageField
+              key={index}
+              label={`Photo ${index + 1}`}
+              value={values.gallery_urls?.[index] ?? ""}
+              onChange={(url) =>
+                setValues((current) => {
+                  const next = [0, 1, 2, 3].map((slot) => current.gallery_urls?.[slot] ?? "");
+                  next[index] = url;
+                  return { ...current, gallery_urls: next.filter(Boolean) };
+                })
+              }
+              ratio="aspect-[4/3]"
+            />
+          ))}
         </div>
       </section>
 

@@ -26,6 +26,13 @@
       "type": "string",
       "description": "Public URL of the cover image"
     },
+    "gallery_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Public URLs of real photos of the boutique, shown as a gallery strip"
+    },
     "whatsapp_number": {
       "type": "string",
       "description": "WhatsApp number with country code"

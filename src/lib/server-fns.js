@@ -11,6 +11,7 @@ const shopInput = z.object({
   description: z.string().max(2000).default(""),
   logo_url: z.string().max(700).default(""),
   cover_url: z.string().max(700).default(""),
+  gallery_urls: z.array(z.string().max(700)).max(8).default([]),
   whatsapp_number: z.string().trim().min(6).max(30),
   city: z.string().max(80).default(""),
   address: z.string().max(200).default(""),
