@@ -11,6 +11,7 @@ const COPY = {
     add: "أضف إلى السلة",
     soldOut: "نفد حالياً — اسألنا عن موعد توفره.",
     inStock: "متوفر في البوتيك",
+    onRequest: "السعر عند الطلب",
   },
   fr: {
     notes: "Notes",
@@ -18,12 +19,14 @@ const COPY = {
     add: "Ajouter au panier",
     soldOut: "Épuisé pour le moment — demandez-nous son retour.",
     inStock: "En stock en boutique",
+    onRequest: "Prix sur demande",
   },
 };
 
 export default function ProductDialog({ shop, product, onClose, onAdd }) {
   const { lang } = useLang();
   const t = COPY[lang];
+  const hasPrice = Number(product?.price) > 0;
 
   return (
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
@@ -75,12 +78,16 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
 
               <div className="mt-auto pt-6">
                 <p className="font-heading text-2xl">
-                  {Boolean(product.old_price) && product.old_price > product.price ? (
+                  {hasPrice &&
+                  Boolean(product.old_price) &&
+                  product.old_price > product.price ? (
                     <span className="me-2 text-[15px] text-muted-foreground line-through">
                       {formatPrice(product.old_price, shop.currency, lang)}
                     </span>
                   ) : null}
-                  {formatPrice(product.price, shop.currency, lang)}
+                  {hasPrice
+                    ? formatPrice(product.price, shop.currency, lang)
+                    : t.onRequest}
                 </p>
                 <p className="mt-1 text-[12px] text-muted-foreground">
                   {product.in_stock === false ? t.soldOut : t.inStock}

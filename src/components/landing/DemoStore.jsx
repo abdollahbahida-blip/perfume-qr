@@ -38,7 +38,7 @@ export default function DemoStore() {
             <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
             <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
           </div>
-          <Link to="/s/$slug" params={{ slug: "demo" }} className="btn-gold shrink-0 px-5 py-2.5">
+          <Link to="/s/$slug" params={{ slug: "lux-perfumes" }} className="btn-gold shrink-0 px-5 py-2.5">
             {t.cta}
           </Link>
         </div>

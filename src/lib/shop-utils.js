@@ -49,7 +49,12 @@ export function cartMessage(shop, items, lang = "fr", customer = null) {
     return `• ${item.name}${details ? ` (${details})` : ""} × ${item.qty}`;
   });
   const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
-  const totalLabel = formatPrice(total, shop.currency, lang);
+  const totalLabel =
+    total > 0
+      ? formatPrice(total, shop.currency, lang)
+      : lang === "ar"
+        ? "يُحدَّد عند التأكيد"
+        : "à confirmer";
   const name = customer?.name?.trim();
   const phone = customer?.phone?.trim();
 
@@ -77,7 +82,10 @@ export function orderMessage(shop, product, lang = "fr") {
       ? `مرحباً ${shop.name}، وجدت كتالوجكم على Perfume QR وأرغب في نصيحتكم.`
       : `Bonjour ${shop.name}, j'ai trouvé votre catalogue sur Perfume QR et je souhaite un conseil.`;
   }
-  const details = [product.size, formatPrice(product.price, shop.currency, lang)]
+  const details = [
+    product.size,
+    Number(product.price) > 0 ? formatPrice(product.price, shop.currency, lang) : null,
+  ]
     .filter(Boolean)
     .join(" — ");
   return lang === "ar"

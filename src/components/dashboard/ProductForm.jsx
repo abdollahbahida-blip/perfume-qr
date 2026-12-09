@@ -114,9 +114,8 @@ export default function ProductForm({
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="Prix">
+            <Field label="Prix" hint="Laissez vide pour afficher « Prix sur demande »">
               <input
-                required
                 type="number"
                 min="0"
                 step="0.01"

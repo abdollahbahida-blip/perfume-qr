@@ -10,6 +10,7 @@ const COPY = {
     empty: "سلتك فارغة.",
     emptySub: "أضف عطوراً من الكتالوج لتكوين طلبك.",
     total: "المجموع",
+    onRequest: "السعر عند الطلب",
     order: "أرسل الطلب على واتساب",
     clear: "إفراغ السلة",
     note: "الطلب يُرسل عبر واتساب، ويؤكده البوتيك مباشرة.",
@@ -25,6 +26,7 @@ const COPY = {
     empty: "Votre panier est vide.",
     emptySub: "Ajoutez des parfums du catalogue pour composer votre commande.",
     total: "Total",
+    onRequest: "Prix sur demande",
     order: "Envoyer la commande sur WhatsApp",
     clear: "Vider le panier",
     note: "La commande part sur WhatsApp et la boutique la confirme directement.",
@@ -147,7 +149,7 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
             <div className="mt-4 flex items-center justify-between">
               <span className="text-[12px] text-muted-foreground">{t.total}</span>
               <span className="font-heading text-2xl">
-                {formatPrice(cart.total, shop.currency, lang)}
+                {cart.total > 0 ? formatPrice(cart.total, shop.currency, lang) : t.onRequest}
               </span>
             </div>
 

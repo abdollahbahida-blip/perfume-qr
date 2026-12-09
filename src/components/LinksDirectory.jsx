@@ -12,7 +12,7 @@ const GROUPS = [
     fr: "Liens publics",
     links: [
       { path: "/", ar: "الصفحة الرئيسية", fr: "Page d'accueil" },
-      { path: "/s/demo", ar: "المتجر التجريبي", fr: "Boutique démo" },
+      { path: "/s/lux-perfumes", ar: "المتجر", fr: "Boutique LUX" },
       { path: "/shops", ar: "كل المتاجر", fr: "Toutes les boutiques" },
       { path: "/login", ar: "دخول", fr: "Connexion" },
       { path: "/register", ar: "إنشاء حساب", fr: "Créer un compte" },

@@ -85,7 +85,7 @@ export default function StorefrontView({ shop, products }) {
               <Image
                 src={shop.logo_url}
                 alt={shop.name}
-                className="size-9 shrink-0 rounded-full border border-accent/40 object-cover"
+                className="size-9 shrink-0 rounded-sm border border-accent/30 object-cover"
               />
             ) : (
               <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border font-heading">
@@ -130,14 +130,18 @@ export default function StorefrontView({ shop, products }) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : null}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-background" />
+        {shop.cover_url ? (
+          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-background" />
+        ) : (
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--accent)/0.22),transparent_65%)]" />
+        )}
 
         <div className="relative shell flex min-h-[520px] flex-col items-center justify-center py-20 text-center">
           {shop.logo_url ? (
             <Image
               src={shop.logo_url}
               alt={shop.name}
-              className="size-24 rounded-full border border-accent/40 object-cover shadow-2xl"
+              className="h-32 w-32 rounded-sm border border-accent/30 object-cover shadow-2xl"
             />
           ) : (
             <span className="grid size-24 place-items-center rounded-full border border-white/25 font-heading text-3xl">

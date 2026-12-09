@@ -4,14 +4,27 @@ import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const LABELS = {
-  ar: { featured: "مفضّل", best: "الأكثر مبيعاً", soldOut: "نفد", order: "اطلب" },
-  fr: { featured: "Coup de cœur", best: "Best-seller", soldOut: "Épuisé", order: "Commander" },
+  ar: {
+    featured: "مفضّل",
+    best: "الأكثر مبيعاً",
+    soldOut: "نفد",
+    order: "اطلب",
+    onRequest: "السعر عند الطلب",
+  },
+  fr: {
+    featured: "Coup de cœur",
+    best: "Best-seller",
+    soldOut: "Épuisé",
+    order: "Commander",
+    onRequest: "Prix sur demande",
+  },
 };
 
 export default function ProductCard({ product, shop, onOpen }) {
   const { lang } = useLang();
   const t = LABELS[lang];
-  const hasOld = Boolean(product.old_price) && product.old_price > product.price;
+  const hasPrice = Number(product.price) > 0;
+  const hasOld = hasPrice && Boolean(product.old_price) && product.old_price > product.price;
 
   return (
     <div className="group">
@@ -67,7 +80,7 @@ export default function ProductCard({ product, shop, onOpen }) {
               {formatPrice(product.old_price, shop?.currency, lang)}{" "}
             </span>
           ) : null}
-          {formatPrice(product.price, shop?.currency, lang)}
+          {hasPrice ? formatPrice(product.price, shop?.currency, lang) : t.onRequest}
           {product.size ? ` · ${product.size}` : ""}
         </p>
 
