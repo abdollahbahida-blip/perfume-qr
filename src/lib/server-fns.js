@@ -292,3 +292,205 @@ export const listAllShops = createServerFn({ method: "GET" })
     const counts = await countsByShop(base44);
     return shops.map((shop) => ({ ...shop, product_count: counts[shop.id] ?? 0 }));
   });
+
+/* ------------------------------------------------------------------ *
+ * Bulk perfume image import (Super Admin)
+ * ------------------------------------------------------------------ */
+
+const clamp01 = (value) => Math.min(1, Math.max(0, Number(value) || 0));
+
+const normalizeName = (value) =>
+  String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\u0600-\u06ff]/g, "");
+
+const SHELF_SCHEMA = {
+  type: "object",
+  properties: {
+    image_width: { type: "number" },
+    image_height: { type: "number" },
+    perfumes: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          brand: { type: "string" },
+          readable: { type: "boolean" },
+          box: {
+            type: "object",
+            properties: {
+              x: { type: "number" },
+              y: { type: "number" },
+              width: { type: "number" },
+              height: { type: "number" },
+            },
+            required: ["x", "y", "width", "height"],
+          },
+        },
+        required: ["name", "brand", "box"],
+      },
+    },
+  },
+  required: ["image_width", "image_height", "perfumes"],
+};
+
+const assertAdmin = (user) => {
+  if (user.role !== "admin") {
+    throw Object.assign(new Error("Admins only."), { status: 403 });
+  }
+};
+
+// Finds every individual perfume on a shelf photo and returns one tight
+// bounding box per product (fractions of the image) plus the label it reads.
+export const analyzeShelfPhoto = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ image_url: z.string().min(8).max(1200) }))
+  .handler(async ({ data, context }) => {
+    assertAdmin(context.user);
+    const base44 = context.getBase44().asServiceRole;
+
+    const prompt = `You are cataloguing a shelf photograph of a perfume boutique.
+
+Find EVERY individual perfume product that is physically visible and separable on the shelves: each bottle, each flacon, and each perfume box or gift set that stands on its own.
+
+First report the pixel size of the image you are looking at: image_width and image_height.
+
+For each product return:
+- box: the bounding box of THAT single product, in the SAME pixel space as image_width and image_height (x and y are the left and top edge, width and height its size). The box must cover the whole product, from the very top of its cap to the very bottom of its base, plus a small margin, and must contain exactly one product: never two products, never an entire shelf, never the whole photo.
+- name: the product name printed on the bottle or box, transcribed exactly as printed. If the label is not legible, return an empty string. Never guess, never translate, never invent a name.
+- brand: the perfume house or brand printed on the product, exactly as printed; empty string when not legible.
+- readable: true only when you could actually read the name on the product.
+
+Rules:
+- Do not skip products standing close together: return one entry per distinct product.
+- Do not return the same product twice.
+- Ignore price stickers, the wooden shelving, reflections, ceiling lights and unrelated objects.
+- Order the entries from the top of the image to the bottom, then left to right.
+- A photo of 20 to 40 products must return 20 to 40 entries.`;
+
+    const result = await base44.integrations.Core.InvokeLLM({
+      prompt,
+      file_urls: [data.image_url],
+      response_json_schema: SHELF_SCHEMA,
+    });
+
+    // Models answer either in fractions or in pixels of the frame they saw; both
+    // are normalised to fractions of the photo so the browser can crop it.
+    const found = (Array.isArray(result?.perfumes) ? result.perfumes : []).filter((item) => item?.box);
+    const frameWidth = Number(result?.image_width) || 0;
+    const frameHeight = Number(result?.image_height) || 0;
+    const fractional = found.every((item) =>
+      [item.box.x, item.box.y, item.box.width, item.box.height].every((n) => Number(n) <= 1),
+    );
+    const maxX = Math.max(1, ...found.map((item) => (Number(item.box.x) || 0) + (Number(item.box.width) || 0)));
+    const maxY = Math.max(1, ...found.map((item) => (Number(item.box.y) || 0) + (Number(item.box.height) || 0)));
+    const scaleX = fractional ? 1 : frameWidth || maxX;
+    const scaleY = fractional ? 1 : frameHeight || maxY;
+
+    const perfumes = found
+      .map((item, index) => {
+        const box = {
+          x: clamp01((Number(item.box.x) || 0) / scaleX),
+          y: clamp01((Number(item.box.y) || 0) / scaleY),
+          width: clamp01((Number(item.box.width) || 0) / scaleX),
+          height: clamp01((Number(item.box.height) || 0) / scaleY),
+        };
+        return {
+          key: `${index}-${Math.round(box.x * 1000)}-${Math.round(box.y * 1000)}`,
+          name: String(item.name ?? "").trim().slice(0, 120),
+          brand: String(item.brand ?? "").trim().slice(0, 80),
+          readable: item.readable !== false,
+          box,
+        };
+      })
+      .filter((item) => item.box.width > 0.005 && item.box.height > 0.005)
+      .slice(0, 80);
+
+    return { perfumes };
+  });
+
+// Turns one cropped bottle into a clean studio product shot. The crop is passed
+// as the reference so the design is preserved; the caller keeps the crop as a
+// fallback when this fails.
+export const studioProductShot = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ image_url: z.string().min(8).max(1200), name: z.string().max(120).default("") }))
+  .handler(async ({ data, context }) => {
+    assertAdmin(context.user);
+    const base44 = context.getBase44().asServiceRole;
+
+    const label = data.name ? ` ("${data.name}")` : "";
+    const prompt = `Take the single perfume product${label} shown in this reference image and produce a clean luxury product photograph of exactly that product.
+
+Keep the product identical: same bottle or box shape, same cap, same label text and logo, same colours, same proportions. Do not redesign it, do not change its wording, do not add other products.
+
+Place it centred on a deep charcoal studio backdrop with a soft warm gold glow behind it, standing on a glossy black surface with a subtle reflection, professional commercial perfume photography, soft key light with a delicate gold rim light, sharp focus, the whole product visible with generous margin, vertical 4:5 composition. Remove the shelf, the background clutter and every other object. Single product only, no text overlays, no watermark, no collage.`;
+
+    const result = await base44.integrations.Core.GenerateImage({
+      prompt,
+      existing_image_urls: [data.image_url],
+    });
+
+    return { url: result?.url ?? "" };
+  });
+
+// Saves the reviewed perfumes as products of one shop, skipping any name the
+// catalogue already holds (case, accents and punctuation ignored).
+export const importPerfumes = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(
+    z.object({
+      shopId: z.string().min(1),
+      items: z
+        .array(
+          z.object({
+            name: z.string().trim().min(1).max(120),
+            brand: z.string().max(80).default(""),
+            image_url: z.string().max(700).default(""),
+          }),
+        )
+        .min(1)
+        .max(120),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    await shopForUser(base44, context.user, data.shopId);
+
+    const existing = items(
+      await base44.entities.Product.filter({ shop_id: data.shopId }, { limit: 500 }),
+    );
+    const taken = new Set(existing.map((product) => normalizeName(product.name)));
+
+    const rows = [];
+    const skipped = [];
+    for (const item of data.items) {
+      const key = normalizeName(item.name);
+      if (!key || taken.has(key)) {
+        skipped.push(item.name);
+        continue;
+      }
+      taken.add(key);
+      rows.push({
+        shop_id: data.shopId,
+        name: item.name.trim(),
+        brand: item.brand.trim(),
+        family: "",
+        notes: "",
+        description: "",
+        price: 0,
+        size: "",
+        image_url: item.image_url,
+        in_stock: true,
+        featured: false,
+        best_seller: false,
+        new_arrival: true,
+      });
+    }
+
+    const created = rows.length ? await base44.entities.Product.bulkCreate(rows) : [];
+    return { created: Array.isArray(created) ? created.length : 0, skipped };
+  });

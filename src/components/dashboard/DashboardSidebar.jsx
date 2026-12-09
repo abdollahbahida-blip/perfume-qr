@@ -1,5 +1,5 @@
 import { Link, Outlet } from "@tanstack/react-router";
-import { LayoutGrid, Plus, ShieldCheck, Sparkles, Store } from "lucide-react";
+import { Images, LayoutGrid, Plus, ShieldCheck, Sparkles, Store } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function DashboardSidebar({ user }) {
@@ -34,14 +34,24 @@ export default function DashboardSidebar({ user }) {
           Nouvelle boutique
         </Link>
         {user?.role === "admin" ? (
-          <Link
-            to="/dashboard/admin"
-            className={navClass}
-            activeProps={{ className: `${navClass} ${activeClass}` }}
-          >
-            <ShieldCheck className="size-4" strokeWidth={1.6} />
-            Administration
-          </Link>
+          <>
+            <Link
+              to="/dashboard/admin"
+              className={navClass}
+              activeProps={{ className: `${navClass} ${activeClass}` }}
+            >
+              <ShieldCheck className="size-4" strokeWidth={1.6} />
+              Administration
+            </Link>
+            <Link
+              to="/dashboard/import"
+              className={navClass}
+              activeProps={{ className: `${navClass} ${activeClass}` }}
+            >
+              <Images className="size-4" strokeWidth={1.6} />
+              استيراد صور العطور
+            </Link>
+          </>
         ) : null}
         <Link to="/shops" className={navClass}>
           <Store className="size-4" strokeWidth={1.6} />

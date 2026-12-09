@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, redirect, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { ArrowUpRight } from "lucide-react";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -76,6 +77,22 @@ function AdminPage() {
         <StatCard label="En ligne" value={live} />
         <StatCard label="Parfums" value={scents} />
       </div>
+
+      <Link
+        to="/dashboard/import"
+        className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border bg-card px-5 py-4 transition-colors hover:bg-secondary/50"
+      >
+        <div>
+          <p className="font-heading text-2xl leading-tight">استيراد صور العطور</p>
+          <p className="mt-1 text-[12px] text-muted-foreground">
+            Import en lot : une photo d'étagère, chaque parfum découpé et ajouté séparément.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-[12.5px] text-accent">
+          Ouvrir
+          <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
+        </span>
+      </Link>
 
       <div className="mt-10 overflow-hidden rounded-sm border border-border bg-card">
         <div className="hidden grid-cols-[2fr_1fr_1fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] text-muted-foreground md:grid">
