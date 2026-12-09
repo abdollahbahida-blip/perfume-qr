@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProductsTab from "@/components/dashboard/ProductsTab";
+import CategoriesTab from "@/components/dashboard/CategoriesTab";
 import SettingsTab from "@/components/dashboard/SettingsTab";
 import QrPanel from "@/components/dashboard/QrPanel";
 import { getShopDetail } from "@/lib/server-fns";
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/_authed/dashboard/$shopId")({
 });
 
 function ManageShop() {
-  const { shop, products } = Route.useLoaderData();
+  const { shop, products, categories } = Route.useLoaderData();
   const { tab } = Route.useSearch();
   const [current, setCurrent] = useState(tab);
 
@@ -65,6 +66,12 @@ function ManageShop() {
             Parfums
           </TabsTrigger>
           <TabsTrigger
+            value="categories"
+            className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          >
+            Catégories
+          </TabsTrigger>
+          <TabsTrigger
             value="qr"
             className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
           >
@@ -79,7 +86,10 @@ function ManageShop() {
         </TabsList>
 
         <TabsContent value="products" className="mt-8">
-          <ProductsTab shop={shop} products={products} />
+          <ProductsTab shop={shop} products={products} categories={categories} />
+        </TabsContent>
+        <TabsContent value="categories" className="mt-8">
+          <CategoriesTab shop={shop} categories={categories} products={products} />
         </TabsContent>
         <TabsContent value="qr" className="mt-8">
           <QrPanel shop={shop} />

@@ -13,12 +13,14 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Switch } from "@/components/ui/switch";
 import ShopForm from "@/components/dashboard/ShopForm";
-import { deleteShop, updateShop } from "@/lib/server-fns";
+import { deleteShop, setShopFeatured, updateShop } from "@/lib/server-fns";
 
 export default function SettingsTab({ shop }) {
   const save = useServerFn(updateShop);
   const removeShop = useServerFn(deleteShop);
+  const setFeatured = useServerFn(setShopFeatured);
   const router = useRouter();
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
@@ -34,6 +36,20 @@ export default function SettingsTab({ shop }) {
       toast.error(error?.message || "Cette modification n'a pas pu être enregistrée.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const toggleFeatured = async (featured) => {
+    try {
+      await setFeatured({ data: { shopId: shop.id, featured } });
+      await router.invalidate();
+      toast.success(
+        featured
+          ? "Boutique affichée sur la page d'accueil."
+          : "Boutique retirée de la page d'accueil.",
+      );
+    } catch (error) {
+      toast.error(error?.message || "Cette modification n'a pas pu être enregistrée.");
     }
   };
 
@@ -60,6 +76,17 @@ export default function SettingsTab({ shop }) {
           submitLabel="Enregistrer les modifications"
           showStatus
         />
+      </div>
+
+      <div className="max-w-3xl rounded-sm border border-border p-6">
+        <h2 className="text-2xl">Page d'accueil</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+          La boutique présentée sur la page d'accueil du site.
+        </p>
+        <label className="mt-5 flex items-center gap-3 text-[13px]">
+          <Switch checked={Boolean(shop.featured)} onCheckedChange={toggleFeatured} />
+          Afficher {shop.name} sur la page d'accueil
+        </label>
       </div>
 
       <div className="max-w-3xl rounded-sm border border-destructive/30 bg-destructive/5 p-6">

@@ -113,7 +113,80 @@ export const getShopDetail = createServerFn({ method: "GET" })
     const products = items(
       await base44.entities.Product.filter({ shop_id: shop.id }, { limit: 300 }),
     );
-    return { shop, products };
+    const categories = items(
+      await base44.entities.Category.filter({ shop_id: shop.id }, { sort: "position", limit: 100 }),
+    );
+    return { shop, products, categories };
+  });
+
+export const getPrimaryStorefront = createServerFn({ method: "GET" }).handler(async ({ context }) => {
+  const base44 = context.getBase44();
+  const shops = items(
+    await base44.entities.Shop.filter({ active: true }, { sort: "-created_date", limit: 50 }),
+  );
+  if (!shops.length) return null;
+  const shop = shops.find((item) => item.featured) ?? shops[0];
+  const products = items(
+    await base44.entities.Product.filter({ shop_id: shop.id }, { limit: 300 }),
+  );
+  return { shop, products };
+});
+
+export const setShopFeatured = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ shopId: z.string().min(1), featured: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    await shopForUser(base44, context.user, data.shopId);
+    return await base44.entities.Shop.update(data.shopId, { featured: data.featured });
+  });
+
+export const createCategory = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ shopId: z.string().min(1), name: z.string().trim().min(1).max(40) }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    await shopForUser(base44, context.user, data.shopId);
+    const existing = items(
+      await base44.entities.Category.filter({ shop_id: data.shopId }, { limit: 100 }),
+    );
+    const taken = existing.some(
+      (category) => category.name.toLowerCase() === data.name.toLowerCase(),
+    );
+    if (taken) {
+      throw Object.assign(new Error("Cette catégorie existe déjà."), { status: 409 });
+    }
+    return await base44.entities.Category.create({
+      shop_id: data.shopId,
+      name: data.name,
+      position: existing.length,
+    });
+  });
+
+export const renameCategory = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ categoryId: z.string().min(1), name: z.string().trim().min(1).max(40) }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    const category = await base44.entities.Category.get(data.categoryId);
+    await shopForUser(base44, context.user, category.shop_id);
+    await base44.entities.Category.update(category.id, { name: data.name });
+    await base44.entities.Product.updateMany(
+      { shop_id: category.shop_id, family: category.name },
+      { $set: { family: data.name } },
+    );
+    return { ok: true };
+  });
+
+export const deleteCategory = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ categoryId: z.string().min(1) }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    const category = await base44.entities.Category.get(data.categoryId);
+    await shopForUser(base44, context.user, category.shop_id);
+    await base44.entities.Category.delete(category.id);
+    return { ok: true };
   });
 
 export const createShop = createServerFn({ method: "POST" })

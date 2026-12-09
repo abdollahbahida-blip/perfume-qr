@@ -22,10 +22,22 @@ const EMPTY = {
   in_stock: true,
   featured: false,
   best_seller: false,
+  new_arrival: false,
 };
 
-export default function ProductForm({ open, onOpenChange, initial, onSubmit, saving }) {
+export default function ProductForm({
+  open,
+  onOpenChange,
+  initial,
+  onSubmit,
+  saving,
+  categories = [],
+}) {
   const [values, setValues] = useState(EMPTY);
+  const familyOptions = (() => {
+    const names = categories.map((category) => category.name);
+    return values.family && !names.includes(values.family) ? [...names, values.family] : names;
+  })();
 
   useEffect(() => {
     if (open)
@@ -80,13 +92,19 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>
-            <Field label="Famille" hint="Utilisée comme filtre du catalogue">
-              <input
+            <Field label="Catégorie" hint="Gérez vos catégories dans l'onglet Catégories">
+              <select
                 value={values.family}
                 onChange={set("family")}
-                placeholder="Boisé"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
-              />
+              >
+                <option value="">Sans catégorie</option>
+                {familyOptions.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
             </Field>
             <Field label="Format">
               <input
@@ -172,6 +190,16 @@ export default function ProductForm({ open, onOpenChange, initial, onSubmit, sav
                 onChange={(event) => setValues((c) => ({ ...c, best_seller: event.target.checked }))}
               />
               Best-seller
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={values.new_arrival}
+                onChange={(event) =>
+                  setValues((c) => ({ ...c, new_arrival: event.target.checked }))
+                }
+              />
+              Nouveauté
             </label>
           </div>
 

@@ -9,8 +9,8 @@ import QrFlow from "@/components/landing/QrFlow";
 import Pricing from "@/components/landing/Pricing";
 import ClosingCta from "@/components/landing/ClosingCta";
 
-export const Route = createFileRoute("/_site/")({
-  component: Home,
+export const Route = createFileRoute("/_site/platform")({
+  component: Platform,
   head: () => ({
     meta: [
       { title: "Perfume QR — la boutique digitale de votre parfumerie" },
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_site/")({
   }),
 });
 
-function Home() {
+function Platform() {
   return (
     <>
       <Hero />

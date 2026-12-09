@@ -20,7 +20,7 @@ import ProductForm from "@/components/dashboard/ProductForm";
 import { createProduct, deleteProduct, setProductStock, updateProduct } from "@/lib/server-fns";
 import { formatPrice } from "@/lib/shop-utils";
 
-export default function ProductsTab({ shop, products }) {
+export default function ProductsTab({ shop, products, categories = [] }) {
   const router = useRouter();
   const create = useServerFn(createProduct);
   const update = useServerFn(updateProduct);
@@ -184,6 +184,7 @@ export default function ProductsTab({ shop, products }) {
         initial={editing}
         onSubmit={submit}
         saving={saving}
+        categories={categories}
       />
     </div>
   );

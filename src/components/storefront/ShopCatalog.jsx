@@ -45,10 +45,9 @@ const COPY = {
   },
 };
 
-export default function ShopCatalog({ shop, products, onAdd }) {
+export default function ShopCatalog({ shop, products, onAdd, family = "all", onFamily = () => {} }) {
   const { lang } = useLang();
   const t = COPY[lang];
-  const [family, setFamily] = useState("all");
   const [brand, setBrand] = useState("all");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
@@ -111,28 +110,28 @@ export default function ShopCatalog({ shop, products, onAdd }) {
             title={t.featured}
             subtitle={t.featuredSub}
             products={shelves.featured}
-            currency={shop.currency}
+            shop={shop}
             onOpen={setSelected}
           />
           <ProductRail
             title={t.best}
             subtitle={t.bestSub}
             products={shelves.best}
-            currency={shop.currency}
+            shop={shop}
             onOpen={setSelected}
           />
           <ProductRail
             title={t.new}
             subtitle={t.newSub}
             products={shelves.fresh}
-            currency={shop.currency}
+            shop={shop}
             onOpen={setSelected}
           />
           <ProductRail
             title={t.offers}
             subtitle={t.offersSub}
             products={shelves.offers}
-            currency={shop.currency}
+            shop={shop}
             onOpen={setSelected}
           />
         </div>
@@ -156,7 +155,7 @@ export default function ShopCatalog({ shop, products, onAdd }) {
             family={family}
             brand={brand}
             query={query}
-            onFamily={setFamily}
+            onFamily={onFamily}
             onBrand={setBrand}
             onQuery={setQuery}
           />
@@ -175,7 +174,7 @@ export default function ShopCatalog({ shop, products, onAdd }) {
               <ProductCard
                 key={product.id}
                 product={product}
-                currency={shop.currency}
+                shop={shop}
                 onOpen={() => setSelected(product)}
               />
             ))}

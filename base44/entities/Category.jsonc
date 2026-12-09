@@ -1,0 +1,53 @@
+{
+  "name": "Category",
+  "type": "object",
+  "properties": {
+    "shop_id": {
+      "type": "string",
+      "description": "The boutique this category belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "Category label, e.g. Parfums Homme"
+    },
+    "position": {
+      "type": "number",
+      "default": 0,
+      "description": "Display order in the dashboard and on the storefront"
+    }
+  },
+  "required": [
+    "shop_id",
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
