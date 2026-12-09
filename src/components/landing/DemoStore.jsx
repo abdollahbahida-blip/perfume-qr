@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Image } from "@/components/ui/image";
 import { DEMO_PRODUCTS } from "@/lib/demo-products";
-import { formatPrice } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
@@ -66,9 +65,6 @@ export default function DemoStore() {
                 </div>
                 <p className="mt-2 truncate text-[12px] leading-tight">{product.name}</p>
                 <p className="truncate text-[10px] text-muted-foreground">{product.brand}</p>
-                <p className="mt-1 text-[11px] text-accent">
-                  {formatPrice(product.price, "MAD", lang)}
-                </p>
               </div>
             ))}
           </div>

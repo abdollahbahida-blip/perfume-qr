@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { DEMO_PRODUCTS } from "@/lib/demo-products";
-import { formatPrice } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
@@ -102,9 +101,6 @@ export default function DashboardPreview() {
                   <p className="truncate text-[10.5px] leading-tight">{product.name}</p>
                   <p className="truncate text-[9px] text-muted-foreground">{product.brand}</p>
                 </div>
-                <p className="text-[9.5px] text-muted-foreground">
-                  {formatPrice(product.price, "MAD", lang)}
-                </p>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[8.5px] ${
                     i === 2

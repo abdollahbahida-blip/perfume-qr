@@ -35,7 +35,6 @@ export function useCart(slug) {
           name: product.name,
           brand: product.brand || "",
           size: product.size || "",
-          price: Number(product.price) || 0,
           image_url: product.image_url || "",
           qty: 1,
         },
@@ -54,7 +53,6 @@ export function useCart(slug) {
   const clear = () => setItems([]);
 
   const count = items.reduce((total, item) => total + item.qty, 0);
-  const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
 
-  return { items, add, setQty, remove, clear, count, total };
+  return { items, add, setQty, remove, clear, count };
 }

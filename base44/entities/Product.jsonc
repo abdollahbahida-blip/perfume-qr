@@ -15,7 +15,7 @@
     },
     "family": {
       "type": "string",
-      "description": "Olfactory family, used as catalogue filter"
+      "description": "Category, e.g. Parfums Homme / Parfums Femme / Parfums Unisex"
     },
     "notes": {
       "type": "string",
@@ -25,11 +25,12 @@
       "type": "string"
     },
     "price": {
-      "type": "number"
+      "type": "number",
+      "description": "Unused: prices are not shown on the storefront"
     },
     "old_price": {
       "type": "number",
-      "description": "Original price, shown struck through when higher than price"
+      "description": "Unused: prices are not shown on the storefront"
     },
     "size": {
       "type": "string",
@@ -58,8 +59,7 @@
   },
   "required": [
     "shop_id",
-    "name",
-    "price"
+    "name"
   ],
   "rls": {
     "read": {},

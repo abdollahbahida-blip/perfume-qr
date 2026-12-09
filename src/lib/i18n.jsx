@@ -37,3 +37,15 @@ export function dirProps(lang) {
     ? { dir: "ltr", className: "font-body lang-ltr" }
     : { dir: "rtl", className: "font-body" };
 }
+
+const CATEGORY_LABELS = {
+  "Parfums Homme": { ar: "عطور رجالية", fr: "Parfums Homme" },
+  "Parfums Femme": { ar: "عطور نسائية", fr: "Parfums Femme" },
+  "Parfums Unisex": { ar: "عطور للجنسين", fr: "Parfums Mixtes" },
+};
+
+export function categoryLabel(name, lang = "ar") {
+  if (!name) return "";
+  const found = CATEGORY_LABELS[name];
+  return found ? found[lang] || name : name;
+}

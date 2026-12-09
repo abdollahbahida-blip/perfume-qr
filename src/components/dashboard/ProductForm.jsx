@@ -15,8 +15,6 @@ const EMPTY = {
   family: "",
   notes: "",
   description: "",
-  price: "",
-  old_price: "",
   size: "",
   image_url: "",
   in_stock: true,
@@ -41,12 +39,7 @@ export default function ProductForm({
 
   useEffect(() => {
     if (open)
-      setValues({
-        ...EMPTY,
-        ...(initial ?? {}),
-        price: initial?.price ?? "",
-        old_price: initial?.old_price ?? "",
-      });
+      setValues({ ...EMPTY, ...(initial ?? {}) });
   }, [open, initial]);
 
   const set = (key) => (event) => setValues((c) => ({ ...c, [key]: event.target.value }));
@@ -67,11 +60,7 @@ export default function ProductForm({
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            onSubmit({
-              ...values,
-              price: Number(values.price || 0),
-              old_price: values.old_price === "" ? null : Number(values.old_price),
-            });
+            onSubmit(values);
           }}
         >
           <div className="grid gap-4 sm:grid-cols-2">
@@ -111,28 +100,6 @@ export default function ProductForm({
                 value={values.size}
                 onChange={set("size")}
                 placeholder="100 ml"
-                className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
-              />
-            </Field>
-            <Field label="Prix" hint="Laissez vide pour afficher « Prix sur demande »">
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={values.price}
-                onChange={set("price")}
-                placeholder="450"
-                className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
-              />
-            </Field>
-            <Field label="Prix barré" hint="Facultatif — s'affiche barré devant le prix">
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={values.old_price}
-                onChange={set("old_price")}
-                placeholder="1290"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>

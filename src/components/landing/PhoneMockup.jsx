@@ -1,7 +1,6 @@
 import { Image } from "@/components/ui/image";
 import { Search } from "lucide-react";
 import { DEMO_PRODUCTS } from "@/lib/demo-products";
-import { formatPrice } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
@@ -76,9 +75,6 @@ export default function PhoneMockup() {
                   <p className="truncate text-[10.5px] leading-tight">{product.name}</p>
                   <p className="truncate text-[9px] text-muted-foreground">{product.brand}</p>
                 </div>
-                <p className="shrink-0 text-[9.5px] text-accent">
-                  {formatPrice(product.price, "MAD", lang)}
-                </p>
               </div>
             ))}
           </div>

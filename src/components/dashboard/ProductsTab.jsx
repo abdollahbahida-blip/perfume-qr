@@ -19,7 +19,6 @@ import {
 import ProductForm from "@/components/dashboard/ProductForm";
 import ProductImageButton from "@/components/dashboard/ProductImageButton";
 import { createProduct, deleteProduct, setProductStock, updateProduct } from "@/lib/server-fns";
-import { formatPrice } from "@/lib/shop-utils";
 
 export default function ProductsTab({ shop, products, categories = [] }) {
   const router = useRouter();
@@ -146,7 +145,6 @@ export default function ProductsTab({ shop, products, categories = [] }) {
                 )}
                 <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
                   {[
-                    formatPrice(product.price, shop.currency, "fr"),
                     product.size,
                     product.family,
                     product.featured ? "Mis en avant" : null,

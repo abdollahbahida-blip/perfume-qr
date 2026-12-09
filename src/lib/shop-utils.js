@@ -43,54 +43,33 @@ export function qrImageUrl(link, size = 640) {
 
 export function cartMessage(shop, items, lang = "fr", customer = null) {
   const lines = items.map((item) => {
-    const details = [item.brand, item.size, formatPrice(item.price, shop.currency, lang)]
-      .filter(Boolean)
-      .join(" · ");
+    const details = [item.brand, item.size].filter(Boolean).join(" · ");
     return `• ${item.name}${details ? ` (${details})` : ""} × ${item.qty}`;
   });
-  const total = items.reduce((sum, item) => sum + item.qty * item.price, 0);
-  const totalLabel =
-    total > 0
-      ? formatPrice(total, shop.currency, lang)
-      : lang === "ar"
-        ? "يُحدَّد عند التأكيد"
-        : "à confirmer";
   const name = customer?.name?.trim();
   const phone = customer?.phone?.trim();
 
   if (lang === "ar") {
     return [
-      `مرحباً ${shop.name}، أرغب في طلب:`,
+      `السلام عليكم ${shop.name}، بغيت نطلب:`,
       ...lines,
-      "",
-      `المجموع: ${totalLabel}`,
       ...(name || phone ? ["", `الزبون: ${[name, phone].filter(Boolean).join(" — ")}`] : []),
     ].join("\n");
   }
   return [
     `Bonjour ${shop.name}, je souhaite commander :`,
     ...lines,
-    "",
-    `Total : ${totalLabel}`,
     ...(name || phone ? ["", `Client : ${[name, phone].filter(Boolean).join(" — ")}`] : []),
   ].join("\n");
 }
 
-export function orderMessage(shop, product, lang = "fr") {
+export function orderMessage(shop, product, lang = "ar") {
   if (!product) {
     return lang === "ar"
-      ? `مرحباً ${shop.name}، وجدت كتالوجكم على Perfume QR وأرغب في نصيحتكم.`
-      : `Bonjour ${shop.name}, j'ai trouvé votre catalogue sur Perfume QR et je souhaite un conseil.`;
+      ? "السلام عليكم، بغيت نسول على العطور المتوفرة عندكم."
+      : `Bonjour ${shop?.name || ""}, je souhaite découvrir vos parfums disponibles.`;
   }
-  const details = [
-    product.size,
-    Number(product.price) > 0 ? formatPrice(product.price, shop.currency, lang) : null,
-  ]
-    .filter(Boolean)
-    .join(" — ");
   return lang === "ar"
-    ? `مرحباً ${shop.name}، أنا مهتم بـ ${product.name}${details ? ` (${details})` : ""}. هل هو متوفر؟`
-    : `Bonjour ${shop.name}, je suis intéressé par ${product.name}${
-        details ? ` (${details})` : ""
-      }. Est-il disponible ?`;
+    ? `السلام عليكم، بغيت نطلب هاد العطر: ${product.name}. واش متوفر؟`
+    : `Bonjour, je souhaite commander ce parfum : ${product.name}. Est-il disponible ?`;
 }

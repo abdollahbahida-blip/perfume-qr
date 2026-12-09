@@ -25,7 +25,7 @@ const productInput = z.object({
   family: z.string().max(40).default(""),
   notes: z.string().max(240).default(""),
   description: z.string().max(1500).default(""),
-  price: z.coerce.number().min(0).max(1000000),
+  price: z.coerce.number().min(0).max(1000000).optional(),
   old_price: z.number().min(0).max(1000000).nullable().optional(),
   size: z.string().max(40).default(""),
   image_url: z.string().max(700).default(""),

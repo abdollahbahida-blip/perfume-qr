@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
 import { MessageCircle, ShoppingBag } from "lucide-react";
-import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
-import { useLang } from "@/lib/i18n";
+import { orderMessage, waLink } from "@/lib/shop-utils";
+import { categoryLabel, useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
@@ -11,7 +11,6 @@ const COPY = {
     add: "أضف إلى السلة",
     soldOut: "نفد حالياً — اسألنا عن موعد توفره.",
     inStock: "متوفر في البوتيك",
-    onRequest: "السعر عند الطلب",
   },
   fr: {
     notes: "Notes",
@@ -19,26 +18,24 @@ const COPY = {
     add: "Ajouter au panier",
     soldOut: "Épuisé pour le moment — demandez-nous son retour.",
     inStock: "En stock en boutique",
-    onRequest: "Prix sur demande",
   },
 };
 
 export default function ProductDialog({ shop, product, onClose, onAdd }) {
   const { lang } = useLang();
   const t = COPY[lang];
-  const hasPrice = Number(product?.price) > 0;
 
   return (
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         dir={lang === "fr" ? "ltr" : "rtl"}
-        className={`landing-dark max-h-[92vh] overflow-y-auto bg-background text-foreground sm:max-w-2xl ${
+        className={`landing-dark max-h-[92vh] overflow-y-auto border-accent/25 bg-background text-foreground sm:max-w-2xl ${
           lang === "fr" ? "lang-ltr font-body" : ""
         }`}
       >
         {product ? (
           <div className="grid gap-6 sm:grid-cols-2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
+            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
               {product.image_url ? (
                 <Image
                   src={product.image_url}
@@ -47,7 +44,7 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
                 />
               ) : (
                 <div className="flex h-full items-center justify-center">
-                  <span className="font-heading text-5xl text-foreground/20">
+                  <span className="font-heading text-5xl text-muted-foreground/30">
                     {product.name.slice(0, 1)}
                   </span>
                 </div>
@@ -55,18 +52,22 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
             </div>
 
             <div className="flex flex-col">
-              {product.brand ? <p className="label-caps">{product.brand}</p> : null}
-              <DialogTitle className="mt-1 font-heading text-3xl font-normal leading-snug">
+              {product.family ? (
+                <p className="lux-eyebrow">{categoryLabel(product.family, lang)}</p>
+              ) : null}
+              <DialogTitle className="mt-2 font-heading text-3xl font-normal leading-snug">
                 {product.name}
               </DialogTitle>
-              <DialogDescription className="mt-2 text-[13px] text-muted-foreground">
-                {[product.size, product.family].filter(Boolean).join(" · ")}
+              <DialogDescription className="mt-1 text-[12px] tracking-wide text-muted-foreground">
+                {[product.brand, product.size].filter(Boolean).join(" · ")}
               </DialogDescription>
 
+              <div className="lux-rule mt-5" />
+
               {product.notes ? (
-                <div className="mt-5 border-t border-border pt-4">
-                  <p className="label-caps">{t.notes}</p>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed">{product.notes}</p>
+                <div className="mt-5">
+                  <p className="lux-eyebrow">{t.notes}</p>
+                  <p className="mt-2 text-[13.5px] leading-relaxed">{product.notes}</p>
                 </div>
               ) : null}
 
@@ -77,38 +78,26 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
               ) : null}
 
               <div className="mt-auto pt-6">
-                <p className="font-heading text-2xl">
-                  {hasPrice &&
-                  Boolean(product.old_price) &&
-                  product.old_price > product.price ? (
-                    <span className="me-2 text-[15px] text-muted-foreground line-through">
-                      {formatPrice(product.old_price, shop.currency, lang)}
-                    </span>
-                  ) : null}
-                  {hasPrice
-                    ? formatPrice(product.price, shop.currency, lang)
-                    : t.onRequest}
-                </p>
-                <p className="mt-1 text-[12px] text-muted-foreground">
+                <p className="text-[12px] text-muted-foreground">
                   {product.in_stock === false ? t.soldOut : t.inStock}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => onAdd?.(product)}
-                  className="btn-gold mt-4 w-full gap-2 py-3"
-                >
-                  <ShoppingBag className="size-4" strokeWidth={1.6} />
-                  {t.add}
-                </button>
                 <a
                   href={waLink(shop.whatsapp_number, orderMessage(shop, product, lang))}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-[12.5px] transition-colors hover:bg-secondary"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-accent px-4 py-3 text-[11px] uppercase tracking-[0.22em] text-accent-foreground transition-opacity duration-300 hover:opacity-90"
                 >
-                  <MessageCircle className="size-3.5" strokeWidth={1.6} />
+                  <MessageCircle className="size-4" strokeWidth={1.7} />
                   {t.order}
                 </a>
+                <button
+                  type="button"
+                  onClick={() => onAdd?.(product)}
+                  className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-border px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:border-accent/50 hover:text-accent"
+                >
+                  <ShoppingBag className="size-3.5" strokeWidth={1.6} />
+                  {t.add}
+                </button>
               </div>
             </div>
           </div>

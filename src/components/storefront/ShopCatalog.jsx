@@ -7,41 +7,34 @@ import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    all: "الكل",
     featured: "مختارات الدار",
     featuredSub: "العطور التي نرشحها أولاً.",
     best: "الأكثر مبيعاً",
     bestSub: "ما يطلبه زبناؤنا كل أسبوع.",
-    new: "وصل حديثاً",
-    newSub: "آخر ما دخل الرفوف.",
-    offers: "عروض خاصة",
-    offersSub: "أسعار مخفّضة إلى حين نفاد الكمية.",
+    fresh: "وصل حديثاً",
+    freshSub: "آخر ما دخل الرفوف.",
     catalog: "الكتالوج الكامل",
-    catalogSub: "كل العطور المتوفرة في البوتيك.",
+    catalogSub: "كل عطر في البوتيك، بصورة خاصة به.",
     emptyTitle: "لا نتائج.",
-    emptySub: "جرّب كلمة أخرى أو اختر عائلة عطرية مختلفة.",
+    emptySub: "جرّب كلمة أخرى أو قسماً مختلفاً.",
     shelves: "الرفوف قيد التحضير.",
-    shelvesSub: "هذا البوتيك لم ينشر عطوره بعد. راسله على واتساب واسأله عما هو متوفر.",
+    shelvesSub: "هذا البوتيك لم ينشر عطوره بعد. راسله على واتساب.",
     count: (n) => `${n} عطر`,
   },
   fr: {
-    all: "Tous",
     featured: "Sélection de la maison",
     featuredSub: "Les parfums que nous conseillons en premier.",
     best: "Best-sellers",
     bestSub: "Ce que nos clients demandent chaque semaine.",
-    new: "Nouveautés",
-    newSub: "Les dernières arrivées en boutique.",
-    offers: "Offres spéciales",
-    offersSub: "Prix réduits jusqu'à épuisement du stock.",
-    catalog: "Le catalogue complet",
-    catalogSub: "Tous les parfums disponibles en boutique.",
+    fresh: "Nouveautés",
+    freshSub: "Les dernières arrivées en boutique.",
+    catalog: "Le catalogue",
+    catalogSub: "Chaque parfum, photographié un par un.",
     emptyTitle: "Aucun résultat.",
-    emptySub: "Essayez un autre mot ou une autre famille olfactive.",
+    emptySub: "Essayez un autre mot ou une autre catégorie.",
     shelves: "Les étagères se préparent.",
-    shelvesSub:
-      "Cette boutique n'a pas encore publié ses parfums. Écrivez-lui sur WhatsApp pour découvrir ce qui est disponible.",
-    count: (n) => `${n} parfums`,
+    shelvesSub: "Cette boutique n'a pas encore publié ses parfums. Écrivez-lui sur WhatsApp.",
+    count: (n) => `${n} parfum${n > 1 ? "s" : ""}`,
   },
 };
 
@@ -61,22 +54,18 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
     [products],
   );
 
-  const shelves = useMemo(() => {
-    const byOrder = (list) =>
-      [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
-    return {
-      featured: byOrder(products.filter((product) => product.featured)),
+  const shelves = useMemo(
+    () => ({
+      featured: products.filter((product) => product.featured),
       best: products.filter((product) => product.best_seller),
       fresh: products.filter((product) => product.new_arrival),
-      offers: products.filter(
-        (product) => Boolean(product.old_price) && product.old_price > product.price,
-      ),
-    };
-  }, [products]);
+    }),
+    [products],
+  );
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
-    const list = products.filter((product) => {
+    return products.filter((product) => {
       if (family !== "all" && product.family !== family) return false;
       if (brand !== "all" && product.brand !== brand) return false;
       if (!term) return true;
@@ -86,13 +75,12 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
         .toLowerCase()
         .includes(term);
     });
-    return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   }, [products, family, brand, query]);
 
   if (products.length === 0) {
     return (
-      <div className="mt-12 rounded-sm border border-dashed border-border px-6 py-20 text-center">
-        <h2 className="text-3xl">{t.shelves}</h2>
+      <div className="mt-12 border border-dashed border-border px-6 py-20 text-center">
+        <h2 className="font-heading text-3xl">{t.shelves}</h2>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
           {t.shelvesSub}
         </p>
@@ -105,50 +93,25 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
   return (
     <div>
       {browsing ? (
-        <div className="space-y-12">
-          <ProductRail
-            title={t.featured}
-            subtitle={t.featuredSub}
-            products={shelves.featured}
-            shop={shop}
-            onOpen={setSelected}
-          />
-          <ProductRail
-            title={t.best}
-            subtitle={t.bestSub}
-            products={shelves.best}
-            shop={shop}
-            onOpen={setSelected}
-          />
-          <ProductRail
-            title={t.new}
-            subtitle={t.newSub}
-            products={shelves.fresh}
-            shop={shop}
-            onOpen={setSelected}
-          />
-          <ProductRail
-            title={t.offers}
-            subtitle={t.offersSub}
-            products={shelves.offers}
-            shop={shop}
-            onOpen={setSelected}
-          />
+        <div className="space-y-14">
+          <ProductRail title={t.featured} subtitle={t.featuredSub} products={shelves.featured} shop={shop} onOpen={setSelected} />
+          <ProductRail title={t.best} subtitle={t.bestSub} products={shelves.best} shop={shop} onOpen={setSelected} />
+          <ProductRail title={t.fresh} subtitle={t.freshSub} products={shelves.fresh} shop={shop} onOpen={setSelected} />
         </div>
       ) : null}
 
-      <div className={browsing ? "mt-16 border-t border-border pt-10" : ""}>
-        <div className="flex items-end justify-between gap-4">
+      <div className={browsing ? "mt-16 border-t border-border pt-12" : ""}>
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h3 className="text-2xl md:text-3xl">{t.catalog}</h3>
-            <p className="mt-1 text-[12px] text-muted-foreground">{t.catalogSub}</p>
+            <h3 className="font-heading text-3xl md:text-4xl">{t.catalog}</h3>
+            <p className="mt-1.5 text-[12px] tracking-wide text-muted-foreground">{t.catalogSub}</p>
           </div>
-          <span className="hidden text-[11.5px] text-muted-foreground sm:block">
+          <span className="text-[10.5px] uppercase tracking-[0.22em] text-accent">
             {t.count(visible.length)}
           </span>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-7">
           <CatalogFilters
             families={families}
             brands={brands}
@@ -162,21 +125,16 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
         </div>
 
         {visible.length === 0 ? (
-          <div className="mt-10 rounded-sm border border-dashed border-border px-6 py-16 text-center">
-            <h3 className="text-2xl">{t.emptyTitle}</h3>
+          <div className="mt-10 border border-dashed border-border px-6 py-16 text-center">
+            <h3 className="font-heading text-2xl">{t.emptyTitle}</h3>
             <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
               {t.emptySub}
             </p>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
             {visible.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                shop={shop}
-                onOpen={() => setSelected(product)}
-              />
+              <ProductCard key={product.id} product={product} shop={shop} onOpen={() => setSelected(product)} />
             ))}
           </div>
         )}
