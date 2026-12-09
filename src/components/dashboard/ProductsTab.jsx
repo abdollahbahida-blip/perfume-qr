@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ImagePlus, Pencil, Plus, Trash2 } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -17,6 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import ProductForm from "@/components/dashboard/ProductForm";
+import ProductImageButton from "@/components/dashboard/ProductImageButton";
 import { createProduct, deleteProduct, setProductStock, updateProduct } from "@/lib/server-fns";
 import { formatPrice } from "@/lib/shop-utils";
 
@@ -29,6 +30,11 @@ export default function ProductsTab({ shop, products, categories = [] }) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [onlyMissing, setOnlyMissing] = useState(false);
+  const missingPhotos = products.filter((product) => !product.image_url).length;
+  const visible = onlyMissing
+    ? products.filter((product) => !product.image_url)
+    : products;
 
   const openNew = () => {
     setEditing(null);
@@ -78,11 +84,26 @@ export default function ProductsTab({ shop, products, categories = [] }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[13px] text-muted-foreground">
-          {products.length === 0
-            ? "Aucun parfum pour l'instant."
-            : `${products.length} parfum${products.length > 1 ? "s" : ""} dans ce catalogue`}
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-[13px] text-muted-foreground">
+            {products.length === 0
+              ? "Aucun parfum pour l'instant."
+              : `${products.length} parfum${products.length > 1 ? "s" : ""} dans ce catalogue`}
+          </p>
+          {missingPhotos > 0 ? (
+            <button
+              type="button"
+              onClick={() => setOnlyMissing((current) => !current)}
+              className={`rounded-full border px-3 py-1 text-[11.5px] transition-colors ${
+                onlyMissing
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {onlyMissing ? "Tout afficher" : `${missingPhotos} sans photo`}
+            </button>
+          ) : null}
+        </div>
         <button type="button" onClick={openNew} className="btn-gold gap-2 px-4 py-2.5">
           <Plus className="size-4" strokeWidth={1.8} />
           Ajouter un parfum
@@ -98,7 +119,7 @@ export default function ProductsTab({ shop, products, categories = [] }) {
         </div>
       ) : (
         <div className="mt-6 space-y-3">
-          {products.map((product) => (
+          {visible.map((product) => (
             <div
               key={product.id}
               className="flex items-center gap-4 rounded-sm border border-border bg-card p-3"
@@ -110,12 +131,19 @@ export default function ProductsTab({ shop, products, categories = [] }) {
                     alt=""
                     className="h-full w-full object-cover"
                   />
-                ) : null}
+                ) : (
+                  <div className="grid h-full w-full place-items-center text-muted-foreground">
+                    <ImagePlus className="size-4" strokeWidth={1.5} />
+                  </div>
+                )}
               </div>
 
               <div className="min-w-0 flex-1">
                 {product.brand ? <p className="label-caps">{product.brand}</p> : null}
                 <p className="truncate font-heading text-lg leading-tight">{product.name}</p>
+                {product.image_url ? null : (
+                  <p className="mt-0.5 text-[11px] text-destructive">Photo à ajouter</p>
+                )}
                 <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
                   {[
                     formatPrice(product.price, shop.currency, "fr"),
@@ -135,6 +163,8 @@ export default function ProductsTab({ shop, products, categories = [] }) {
                   onCheckedChange={(checked) => toggleStock(product, checked)}
                 />
               </div>
+
+              <ProductImageButton product={product} />
 
               <button
                 type="button"

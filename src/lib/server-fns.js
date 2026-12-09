@@ -261,6 +261,16 @@ export const setProductStock = createServerFn({ method: "POST" })
     return await base44.entities.Product.update(data.productId, { in_stock: data.in_stock });
   });
 
+export const setProductImage = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(z.object({ productId: z.string().min(1), image_url: z.string().max(700).default("") }))
+  .handler(async ({ data, context }) => {
+    const base44 = context.getBase44();
+    const product = await base44.entities.Product.get(data.productId);
+    await shopForUser(base44, context.user, product.shop_id);
+    return await base44.entities.Product.update(data.productId, { image_url: data.image_url });
+  });
+
 export const deleteProduct = createServerFn({ method: "POST" })
   .middleware([requireUser])
   .validator(z.object({ productId: z.string().min(1) }))
