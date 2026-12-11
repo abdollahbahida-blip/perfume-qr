@@ -10,6 +10,7 @@ import CategoryNav from "@/components/storefront/CategoryNav";
 import { useCart } from "@/hooks/useCart";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { dirProps, useLang } from "@/lib/i18n";
+import { trackLead } from "@/components/MetaPixel";
 
 const COPY = {
   ar: {
@@ -120,7 +121,7 @@ export default function StorefrontView({ shop, products }) {
             ) : null}
           </div>
           <a
-            href={greeting}
+            href={greeting} onClick={() => trackLead({ content_name: shop.name })}
             target="_blank"
             rel="noreferrer"
             className="inline-flex shrink-0 items-center gap-2.5 bg-accent px-7 py-3.5 text-[10.5px] uppercase tracking-[0.24em] text-accent-foreground transition-opacity duration-300 hover:opacity-90"
@@ -145,7 +146,7 @@ export default function StorefrontView({ shop, products }) {
       </footer>
 
       <a
-        href={greeting}
+        href={greeting} onClick={() => trackLead({ content_name: shop.name })}
         target="_blank"
         rel="noreferrer"
         aria-label={t.order}

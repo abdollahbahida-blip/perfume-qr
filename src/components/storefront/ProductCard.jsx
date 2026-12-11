@@ -2,6 +2,7 @@ import { MessageCircle, Eye } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { categoryLabel, useLang } from "@/lib/i18n";
+import { trackLead } from "@/components/MetaPixel";
 
 const LABELS = {
   ar: {
@@ -103,6 +104,7 @@ export default function ProductCard({ product, shop, onOpen }) {
 
         <a
           href={waLink(shop?.whatsapp_number, orderMessage(shop, product, lang))}
+          onClick={() => trackLead({ content_name: product.name, content_ids: [product.id] })}
           target="_blank"
           rel="noreferrer"
           className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-border px-3 py-2.5 text-[9.5px] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-accent-foreground"

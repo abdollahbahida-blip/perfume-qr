@@ -3,6 +3,7 @@ import { Minus, Plus, ShoppingBag, Trash2, MessageCircle } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Image } from "@/components/ui/image";
 import { cartMessage, waLink } from "@/lib/shop-utils";
+import { trackLead } from "@/components/MetaPixel";
 
 const COPY = {
   ar: {
@@ -129,6 +130,12 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
             {ready ? (
               <a
                 href={waLink(shop.whatsapp_number, cartMessage(shop, cart.items, lang, customer))}
+                onClick={() =>
+                  trackLead({
+                    content_name: "Commande panier",
+                    content_ids: cart.items.map((item) => item.id),
+                  })
+                }
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-accent py-3 text-[10.5px] uppercase tracking-[0.22em] text-accent-foreground transition-opacity hover:opacity-90"

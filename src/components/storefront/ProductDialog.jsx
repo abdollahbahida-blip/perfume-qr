@@ -3,6 +3,7 @@ import { Image } from "@/components/ui/image";
 import { MessageCircle, ShoppingBag } from "lucide-react";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { categoryLabel, useLang } from "@/lib/i18n";
+import { trackLead } from "@/components/MetaPixel";
 
 const COPY = {
   ar: {
@@ -84,6 +85,7 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
                 </p>
                 <a
                   href={waLink(shop.whatsapp_number, orderMessage(shop, product, lang))}
+                  onClick={() => trackLead({ content_name: product.name, content_ids: [product.id] })}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-accent px-4 py-3 text-[11px] uppercase tracking-[0.22em] text-accent-foreground transition-opacity duration-300 hover:opacity-90"

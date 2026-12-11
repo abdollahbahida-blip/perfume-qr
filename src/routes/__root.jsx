@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/AuthContext";
 import { LanguageProvider } from "@/lib/i18n";
 import { Base44Scripts } from "base44:document";
+import MetaPixel from "@/components/MetaPixel";
 import appCss from "@/index.css?url";
 
 export const Route = createRootRoute({
@@ -41,6 +42,7 @@ function RootComponent() {
     <AuthProvider>
       <LanguageProvider>
         <Outlet />
+        <MetaPixel />
         <Toaster />
       </LanguageProvider>
     </AuthProvider>
