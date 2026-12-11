@@ -3,6 +3,7 @@ import Hero from "@/components/landing/Hero";
 import HowItWorks from "@/components/landing/HowItWorks";
 import Benefits from "@/components/landing/Benefits";
 import DemoStore from "@/components/landing/DemoStore";
+import WhatsAppBand from "@/components/landing/WhatsAppBand";
 import DashboardPreview from "@/components/landing/DashboardPreview";
 import Features from "@/components/landing/Features";
 import QrFlow from "@/components/landing/QrFlow";
@@ -46,9 +47,10 @@ function Platform() {
       <HowItWorks />
       <Benefits />
       <DemoStore shop={data?.shop} products={data?.products} />
+      <WhatsAppBand />
+      <QrFlow shop={data?.shop} />
       <DashboardPreview />
       <Features />
-      <QrFlow />
       <Pricing />
       <ClosingCta />
     </>

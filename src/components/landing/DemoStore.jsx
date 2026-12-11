@@ -73,7 +73,7 @@ export default function DemoStore({ shop, products }) {
           </Link>
         </div>
 
-        <div className="relative mt-10 overflow-hidden rounded-sm border border-accent/30 bg-background">
+        <div className="landing-dark relative mt-10 overflow-hidden rounded-sm border border-accent/40 bg-background shadow-[0_40px_90px_-50px_rgba(11,11,11,0.5)]">
           <span className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-background/90 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-accent">
             <span className="size-1.5 rounded-full bg-accent" />
             {t.live}

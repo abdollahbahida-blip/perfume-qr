@@ -11,7 +11,7 @@ export default function SiteLayout() {
   return (
     <div
       dir={dir}
-      className={`landing-dark flex min-h-screen flex-col bg-background text-foreground ${className}`}
+      className={`landing-luxe flex min-h-screen flex-col bg-background text-foreground ${className}`}
     >
       <SiteHeader />
       <main className="flex-1">

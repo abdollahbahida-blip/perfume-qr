@@ -1,75 +1,107 @@
 import { useEffect, useState } from "react";
-import { Camera, MessageCircle, PackageCheck, ScanLine } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Camera, MessageCircle, ScanLine } from "lucide-react";
 import { qrImageUrl, shopUrl } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    label: "الـ QR والطلب",
-    title: "من السكان… حتى الطلب على واتساب.",
-    sub: "ما كاين لا تطبيق لا حساب لا سلة معقدة. الزبون كيسكان الكود اللي كيكون فالمحل، كيتفرج فالعطور، وكيصيفط ليك الطلب على واتساب.",
+    label: "الـ QR code",
+    title: "سكان الكود وشوف المتجر الرقمي ديالك.",
+    sub: "هاد الكود حقيقي وكيوجّه مباشرة للمتجر التجريبي. جرّبو بكاميرا التيليفون ديالك — الزبون كيدير نفس الحركة فالمحل.",
     steps: [
-      { icon: ScanLine, title: "الزبون كيسكان الـ QR", copy: "بالكاميرا ديال التيليفون، بلا ما ينزّل شي تطبيق." },
-      { icon: Camera, title: "كيختار العطر", copy: "كيشوف الصورة، الوصف، الحجم والثمن بالدرهم." },
-      { icon: MessageCircle, title: "كيدير زر واتساب", copy: "الرسالة كتتكتب بوحدها: اسم العطر، الثمن ورابط المتجر." },
-      { icon: PackageCheck, title: "الطلب كيوصلك", copy: "كتجاوب الزبون، كتأكد التوفر، وكتسلّم العطر." },
+      { icon: ScanLine, title: "سكان", copy: "بكاميرا التيليفون، بلا تطبيق." },
+      { icon: Camera, title: "تصفّح", copy: "الكتالوج كامل بالصور والأصناف." },
+      { icon: MessageCircle, title: "اطلب", copy: "زر واتساب والرسالة كتتكتب بوحدها." },
     ],
-    caption: "امسح الكود بكاميرا التيليفون وجرّب المتجر التجريبي",
+    demo: "افتح المتجر التجريبي",
+    note: "الكود كيوجّه لـ",
   },
   fr: {
-    label: "QR et commande",
-    title: "Du scan… à la commande sur WhatsApp.",
-    sub: "Pas d'application, pas de compte, pas de panier compliqué. Le client scanne le code en boutique, parcourt les parfums et vous envoie sa commande sur WhatsApp.",
+    label: "Le QR code",
+    title: "Scannez et découvrez votre boutique digitale.",
+    sub: "Ce code est réel : il ouvre directement la boutique de démonstration. Essayez-le avec l'appareil photo de votre téléphone — c'est le geste exact de vos clients en boutique.",
     steps: [
-      { icon: ScanLine, title: "Le client scanne", copy: "Avec l'appareil photo du téléphone, sans rien installer." },
-      { icon: Camera, title: "Il choisit son parfum", copy: "Photo, description, format et prix en dirhams." },
-      { icon: MessageCircle, title: "Il touche WhatsApp", copy: "Le message s'écrit seul : parfum, prix et lien de la boutique." },
-      { icon: PackageCheck, title: "La commande vous arrive", copy: "Vous répondez, confirmez la disponibilité et remettez le parfum." },
+      { icon: ScanLine, title: "Scannez", copy: "Avec l'appareil photo, sans application." },
+      { icon: Camera, title: "Parcourez", copy: "Le catalogue complet, photos et catégories." },
+      { icon: MessageCircle, title: "Commandez", copy: "Un bouton WhatsApp, le message s'écrit seul." },
     ],
-    caption: "Scannez le code avec votre téléphone pour essayer",
+    demo: "Ouvrir la boutique démo",
+    note: "Le code pointe vers",
   },
 };
 
-export default function QrFlow() {
+export default function QrFlow({ shop }) {
   const { lang } = useLang();
   const t = COPY[lang];
   const [qr, setQr] = useState(null);
+  const slug = shop?.slug ?? "lux-perfumes";
 
   useEffect(() => {
-    setQr(qrImageUrl(shopUrl("lux-perfumes"), 480));
-  }, []);
+    setQr(qrImageUrl(shopUrl(slug), 720));
+  }, [slug]);
 
   return (
-    <section className="border-t border-border/60 bg-secondary/40 py-20 md:py-28">
-      <div className="shell">
-        <div className="max-w-2xl">
+    <section id="qr" className="relative scroll-mt-20 overflow-hidden border-t border-border/70 py-20 md:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(45% 55% at 50% 0%, rgba(197,160,89,0.16) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="shell relative">
+        <div className="mx-auto max-w-2xl text-center">
           <p className="label-caps text-accent">{t.label}</p>
-          <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
-          <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
+          <h2 className="mt-4 text-3xl leading-[1.25] md:text-[2.6rem]">{t.title}</h2>
+          <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-muted-foreground">
+            {t.sub}
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[260px_1fr] lg:items-center">
-          <div className="mx-auto text-center">
-            <div className="rounded-sm border border-border bg-card p-4">
-              {qr ? (
-                <img src={qr} alt="QR" className="size-52" width={208} height={208} />
-              ) : (
-                <div className="size-52 animate-pulse rounded-sm bg-secondary" />
-              )}
+        <div className="mx-auto mt-12 grid max-w-4xl items-center gap-10 md:grid-cols-[320px_1fr]">
+          <div className="mx-auto w-full max-w-[320px]">
+            <div className="rounded-sm border border-accent/35 bg-card p-5 shadow-[0_30px_70px_-40px_rgba(11,11,11,0.45)]">
+              <div className="rounded-sm border border-border bg-white p-3">
+                {qr ? (
+                  <img
+                    src={qr}
+                    alt={t.title}
+                    className="aspect-square w-full"
+                    width={272}
+                    height={272}
+                  />
+                ) : (
+                  <div className="aspect-square w-full animate-pulse rounded-sm bg-secondary" />
+                )}
+              </div>
+              <p dir="ltr" className="mt-3 text-center text-[10px] tracking-wide text-muted-foreground">
+                {t.note} perfumeqr.com/s/{slug}
+              </p>
             </div>
-            <p className="mt-3 max-w-[220px] text-[11px] leading-relaxed text-muted-foreground">
-              {t.caption}
-            </p>
           </div>
 
-          <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2">
-            {t.steps.map(({ icon: Icon, title, copy }) => (
-              <div key={title} className="bg-card p-6">
-                <Icon className="size-4 text-accent" strokeWidth={1.5} />
-                <h3 className="mt-4 text-base leading-snug">{title}</h3>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">{copy}</p>
-              </div>
-            ))}
+          <div>
+            <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-3">
+              {t.steps.map(({ icon: Icon, title, copy }) => (
+                <div key={title} className="bg-card p-5">
+                  <Icon className="size-4 text-accent" strokeWidth={1.5} />
+                  <h3 className="mt-3 text-base leading-snug">{title}</h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">{copy}</p>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              to="/s/$slug"
+              params={{ slug }}
+              className="btn-gold mt-6 w-full gap-2 px-6 py-3.5 sm:w-auto"
+            >
+              {t.demo}
+              <ArrowUpRight className="size-4" strokeWidth={1.8} />
+            </Link>
           </div>
         </div>
       </div>

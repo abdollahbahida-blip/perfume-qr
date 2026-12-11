@@ -7,22 +7,22 @@ import { useLang } from "@/lib/i18n";
 const COPY = {
   ar: {
     nav: [
-      { href: "/#features", label: "المميزات" },
-      { href: "/#how", label: "كيفاش كتخدم" },
-      { href: "/#dashboard", label: "لوحة التحكم" },
+      { href: "/platform#features", label: "المميزات" },
+      { href: "/platform#how", label: "كيفاش كتخدم" },
       { href: "/platform#demo", label: "المتجر التجريبي" },
-      { href: "/#pricing", label: "الثمن" },
+      { href: "/platform#qr", label: "الـ QR" },
+      { href: "/platform#pricing", label: "الثمن" },
     ],
     login: "دخول أصحاب المحلات",
     cta: "اطلب متجرك",
   },
   fr: {
     nav: [
-      { href: "/#features", label: "Fonctionnalités" },
-      { href: "/#how", label: "Comment ça marche" },
-      { href: "/#dashboard", label: "Espace pro" },
+      { href: "/platform#features", label: "Fonctionnalités" },
+      { href: "/platform#how", label: "Comment ça marche" },
       { href: "/platform#demo", label: "Boutique démo" },
-      { href: "/#pricing", label: "Tarif" },
+      { href: "/platform#qr", label: "QR code" },
+      { href: "/platform#pricing", label: "Tarif" },
     ],
     login: "Connexion commerçants",
     cta: "Créer ma boutique",
@@ -37,7 +37,7 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="shell flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-2.5">
+        <Link to="/platform" className="flex items-center gap-2.5">
           <span className="grid size-8 place-items-center rounded-full border border-accent/40 text-accent">
             <span className="size-2 rotate-45 bg-accent" />
           </span>

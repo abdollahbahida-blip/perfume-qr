@@ -45,14 +45,14 @@ export default function Pricing() {
 
   return (
     <section id="pricing" className="scroll-mt-20 border-t border-border/60 py-20 md:py-28">
-      <div className="shell">
-        <div className="max-w-2xl">
+      <div className="shell mx-auto max-w-2xl">
+        <div className="text-center">
           <p className="label-caps text-accent">{t.label}</p>
           <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
           <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
         </div>
 
-        <div className="mt-12 max-w-xl rounded-sm border border-accent/40 bg-card p-8">
+        <div className="mx-auto mt-12 max-w-xl rounded-sm border border-accent/40 bg-card p-8 shadow-[0_30px_70px_-50px_rgba(11,11,11,0.45)]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-2xl">{t.plan}</h3>
             <span className="rounded-full bg-accent/15 px-3 py-1 text-[10.5px] text-accent">

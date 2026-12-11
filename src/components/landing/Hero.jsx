@@ -1,16 +1,15 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, QrCode, Sparkles, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, QrCode, Sparkles, Wallet } from "lucide-react";
 import PhoneMockup from "@/components/landing/PhoneMockup";
 import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
-    badge: "خدمة متاجر رقمية لمحلات العطور فالمغرب",
-    title: "محل العطور ديالك كيستاهل متجر رقمي ديالو.",
-    sub: "عرض عطورك بصور احترافية، سييّر المنتجات ديالك بسهولة، وتوصّل بالطلبات مباشرة على واتساب. حنا كنوجدو ليك المتجر كامل — نتا غير كتسيّرو.",
-    primary: "شوف المتجر التجريبي",
-    secondary: "خذ المتجر الرقمي ديالك",
+    badge: "متاجر رقمية لمحلات العطور فالمغرب",
+    title: "محل العطور ديالك كيستاهل متجر رقمي على قد المستوى.",
+    sub: "صور احترافية، كتالوج منظم بالأصناف، QR code خاص بمحلك، والطلبات كتوصلك مباشرة على واتساب. حنا كنوجدو ليك المتجر كامل — نتا غير كتسيّرو.",
+    whatsapp: "تواصل على واتساب",
+    demo: "شوف المتجر التجريبي",
     perks: [
       { icon: Wallet, label: "أداء مرة واحدة، بلا اشتراك شهري" },
       { icon: Sparkles, label: "عربي وفرنسي" },
@@ -20,10 +19,10 @@ const COPY = {
   },
   fr: {
     badge: "Boutiques digitales pour les parfumeries au Maroc",
-    title: "Votre parfumerie mérite sa propre boutique en ligne.",
-    sub: "Présentez vos parfums avec des photos soignées, gérez vos produits sans effort et recevez les commandes directement sur WhatsApp. Nous préparons la boutique, vous la pilotez.",
-    primary: "Découvrir la démo",
-    secondary: "Commander ma boutique",
+    title: "Votre parfumerie mérite une boutique digitale à sa hauteur.",
+    sub: "Des photos soignées, un catalogue classé, un QR code à votre nom et des commandes qui arrivent directement sur WhatsApp. Nous créons la boutique, vous la pilotez.",
+    whatsapp: "Écrire sur WhatsApp",
+    demo: "Voir la démo",
     perks: [
       { icon: Wallet, label: "Paiement unique, sans abonnement" },
       { icon: Sparkles, label: "Arabe et français" },
@@ -39,49 +38,55 @@ export default function Hero() {
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative overflow-hidden border-b border-border/60">
+    <section className="relative overflow-hidden border-b border-border/70">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-70"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(55% 55% at 70% 0%, rgba(197,160,89,0.18) 0%, transparent 65%)",
+            "radial-gradient(60% 60% at 80% 0%, rgba(197,160,89,0.22) 0%, transparent 62%), radial-gradient(50% 45% at 0% 100%, rgba(232,214,178,0.55) 0%, transparent 70%)",
         }}
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
 
-      <div className="shell relative grid gap-14 py-16 md:grid-cols-2 md:items-center md:py-24">
+      <div className="shell relative grid gap-16 py-16 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-[11px] text-muted-foreground">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-card/70 px-3.5 py-1.5 text-[11px] text-muted-foreground">
             <span className="size-1.5 rounded-full bg-accent" />
             {t.badge}
           </p>
 
-          <h1 className="mt-6 max-w-xl text-4xl leading-[1.25] md:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-7 max-w-xl text-[2.4rem] leading-[1.18] tracking-[-0.01em] md:text-[3.2rem]">
             {t.title}
           </h1>
 
-          <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-muted-foreground">
-            {t.sub}
-          </p>
+          <p className="mt-6 max-w-lg text-[14px] leading-relaxed text-muted-foreground">{t.sub}</p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#demo" className="btn-gold gap-2 px-6 py-3">
-              {t.primary}
-              <Arrow className="size-4" strokeWidth={1.8} />
-            </a>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href={contactWaLink(lang)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm border border-border px-6 py-3 text-[13px] transition-colors hover:bg-secondary"
+              className="btn-gold gap-2 px-6 py-3.5"
             >
-              {t.secondary}
+              <MessageCircle className="size-4" strokeWidth={1.9} />
+              {t.whatsapp}
+            </a>
+            <a
+              href="#demo"
+              className="inline-flex items-center gap-2 rounded-sm border border-foreground/20 bg-card/40 px-6 py-3.5 text-[13px] transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.demo}
+              <Arrow className="size-4" strokeWidth={1.8} />
             </a>
           </div>
 
-          <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6">
+          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-border pt-6">
             {t.perks.map(({ icon: Icon, label }) => (
-              <span key={label} className="inline-flex items-center gap-2 text-[11.5px] text-muted-foreground">
+              <span
+                key={label}
+                className="inline-flex items-center gap-2 text-[11.5px] text-muted-foreground"
+              >
                 <Icon className="size-3.5 text-accent" strokeWidth={1.6} />
                 {label}
               </span>
@@ -90,7 +95,14 @@ export default function Hero() {
         </div>
 
         <div className="relative">
-          <PhoneMockup />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 mx-auto h-[380px] w-[380px] max-w-full rounded-full blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(197,160,89,0.35), transparent 70%)" }}
+          />
+          <div className="relative">
+            <PhoneMockup />
+          </div>
           <p className="mt-8 text-center text-[11px] text-muted-foreground">{t.caption}</p>
         </div>
       </div>

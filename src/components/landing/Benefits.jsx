@@ -34,7 +34,7 @@ export default function Benefits() {
   const t = COPY[lang];
 
   return (
-    <section className="border-t border-border/60 bg-secondary/40 py-20 md:py-28">
+    <section className="border-t border-border/60 py-20 md:py-28">
       <div className="shell">
         <div className="max-w-2xl">
           <p className="label-caps text-accent">{t.label}</p>

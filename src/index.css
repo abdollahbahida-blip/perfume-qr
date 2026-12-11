@@ -123,6 +123,35 @@
     --gold-soft: 43 50% 55%;
   }
 
+  /* Light luxury surface — warm ivory, cream and brushed gold */
+  .landing-luxe {
+    --background: 39 52% 96%;
+    --foreground: 22 32% 12%;
+    --card: 42 62% 99%;
+    --card-foreground: 22 32% 12%;
+    --popover: 42 62% 99%;
+    --popover-foreground: 22 32% 12%;
+    --primary: 20 30% 13%;
+    --primary-foreground: 40 50% 96%;
+    --secondary: 37 42% 90%;
+    --secondary-foreground: 22 32% 14%;
+    --muted: 37 36% 91%;
+    --muted-foreground: 25 14% 36%;
+    --accent: 35 45% 48%;
+    --accent-foreground: 22 40% 10%;
+    --border: 36 30% 84%;
+    --input: 36 28% 82%;
+    --ring: 35 45% 48%;
+    --gold: 35 45% 48%;
+    --gold-soft: 38 42% 62%;
+
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(70% 45% at 82% -8%, hsl(var(--accent) / 0.14), transparent 65%),
+      radial-gradient(55% 40% at -5% 18%, hsl(var(--gold-soft) / 0.28), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
   .lux-eyebrow {
     font-size: 10.5px;
     letter-spacing: 0.34em;
