@@ -40,7 +40,8 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
                 <Image
                   src={product.image_url}
                   alt={product.name}
-                  className="h-full w-full object-cover"
+                  fittingType={product.is_pack ? "fit" : "fill"}
+                  className={`h-full w-full ${product.is_pack ? "object-contain" : "object-cover"}`}
                 />
               ) : (
                 <div className="flex h-full items-center justify-center">

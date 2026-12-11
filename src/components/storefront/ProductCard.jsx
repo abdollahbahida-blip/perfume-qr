@@ -32,7 +32,10 @@ export default function ProductCard({ product, shop, onOpen }) {
             <Image
               src={product.image_url}
               alt={product.name}
-              className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+              fittingType={product.is_pack ? "fit" : "fill"}
+              className={`h-full w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.05] ${
+                product.is_pack ? "object-contain p-1" : "object-cover"
+              }`}
             />
           ) : (
             <div className="grid h-full place-items-center font-heading text-4xl text-muted-foreground/40">

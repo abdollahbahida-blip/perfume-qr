@@ -15,7 +15,7 @@
     },
     "family": {
       "type": "string",
-      "description": "Category, e.g. Parfums Homme / Parfums Femme / Parfums Unisex"
+      "description": "Category, e.g. Parfums Homme / Parfums Femme"
     },
     "notes": {
       "type": "string",
@@ -55,6 +55,11 @@
       "type": "boolean",
       "default": false,
       "description": "Shown in the Nouveaut\u00e9s shelf"
+    },
+    "is_pack": {
+      "type": "boolean",
+      "default": false,
+      "description": "Gift set: its photo is a whole pack, shown complete and never cropped"
     }
   },
   "required": [
