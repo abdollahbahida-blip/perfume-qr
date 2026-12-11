@@ -72,11 +72,9 @@ export function LoginPage() {
           Se connecter
         </SubmitButton>
       </form>
-      <p className="mt-6 text-center text-sm text-muted-foreground">
-        Pas encore de compte ?{" "}
-        <AuthLink to="/register" returnTo={returnTo}>
-          Créer un compte
-        </AuthLink>
+      <p className="mt-6 text-center text-[12.5px] leading-relaxed text-muted-foreground">
+        Pas d'inscription publique : les comptes propriétaires sont créés par Perfume QR.
+        Écrivez-nous pour recevoir vos identifiants.
       </p>
     </AuthLayout>
   );

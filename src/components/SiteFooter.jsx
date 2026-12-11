@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Sparkles } from "lucide-react";
+import { Lock, Sparkles } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
@@ -10,7 +10,8 @@ const COPY = {
     platform: "المنصة",
     shops: "المتاجر",
     create: "دخّل متجرك",
-    login: "دخول أصحاب المحلات",
+    login: "دخول صاحب المتجر",
+    loginHint: "مساحة خاصة بأصحاب المتاجر",
     rights: "© Perfume QR. كل عطر، على بعد سكانة وحدة.",
     made: "مصمّم للعطّارين المستقلين.",
   },
@@ -20,7 +21,8 @@ const COPY = {
     platform: "Plateforme",
     shops: "Boutiques",
     create: "Ouvrir une boutique",
-    login: "Connexion commerçants",
+    login: "Connexion propriétaire",
+    loginHint: "Espace réservé aux propriétaires de boutique",
     rights: "© Perfume QR. Chaque parfum, à un scan.",
     made: "Conçu pour les parfumeurs indépendants.",
   },
@@ -56,9 +58,16 @@ export default function SiteFooter() {
           >
             {t.create}
           </a>
-          <Link to="/login" className="block text-muted-foreground hover:text-foreground">
-            {t.login}
-          </Link>
+          <div className="pt-2">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 rounded-sm border border-accent/60 bg-accent/10 px-4 py-2.5 text-[13px] font-medium text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground"
+            >
+              <Lock className="size-3.5" strokeWidth={1.7} />
+              {t.login}
+            </Link>
+            <p className="mt-2 text-[11.5px] text-muted-foreground">{t.loginHint}</p>
+          </div>
         </div>
       </div>
       <div className="border-t border-border/70">

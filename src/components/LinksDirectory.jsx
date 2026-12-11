@@ -15,8 +15,7 @@ const GROUPS = [
       { path: "/", ar: "الصفحة الرئيسية", fr: "Page d'accueil" },
       { path: "/s/lux-perfumes", ar: "المتجر", fr: "Boutique LUX" },
       { path: "/shops", ar: "كل المتاجر", fr: "Toutes les boutiques" },
-      { path: "/login", ar: "دخول", fr: "Connexion" },
-      { path: "/register", ar: "إنشاء حساب", fr: "Créer un compte" },
+      { path: "/login", ar: "دخول صاحب المتجر", fr: "Connexion propriétaire" },
     ],
   },
   {
