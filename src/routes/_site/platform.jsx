@@ -17,19 +17,19 @@ export const Route = createFileRoute("/_site/platform")({
   component: Platform,
   head: () => ({
     meta: [
-      { title: "Perfume QR — la boutique digitale de votre parfumerie" },
+      { title: "Perfume QR — ستور رقمي احترافي لمحل العطور ديالك" },
       {
         name: "description",
         content:
-          "Boutiques digitales pour les parfumeries au Maroc : catalogue, QR code unique, espace de gestion et commandes WhatsApp. Paiement unique, sans abonnement.",
+          "ستور رقمي لمحل العطور ديالك: كتالوج بالصور والأثمنة، تصنيف رجال ونساء، QR Code خاص بالمحل، وطلبات مباشرة على واتساب. أداء مرة واحدة، بلا اشتراك.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Perfume QR" },
-      { property: "og:title", content: "Perfume QR — la boutique digitale de votre parfumerie" },
+      { property: "og:title", content: "Perfume QR — ستور رقمي احترافي لمحل العطور ديالك" },
       {
         property: "og:description",
         content:
-          "Catalogue, QR code, espace de gestion et commandes WhatsApp pour les parfumeries au Maroc.",
+          "كتالوج العطور بالصور والأثمنة، QR Code خاص بالمحل، وطلبات مباشرة على واتساب.",
       },
       { property: "og:url", content: `${SITE_URL}/platform` },
       { name: "twitter:card", content: "summary" },

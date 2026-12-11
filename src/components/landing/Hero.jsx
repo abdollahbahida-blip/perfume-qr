@@ -5,24 +5,24 @@ import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
-    badge: "متاجر رقمية لمحلات العطور فالمغرب",
-    title: "محل العطور ديالك كيستاهل متجر رقمي على قد المستوى.",
-    sub: "صور احترافية، كتالوج منظم بالأصناف، QR code خاص بمحلك، والطلبات كتوصلك مباشرة على واتساب. حنا كنوجدو ليك المتجر كامل — نتا غير كتسيّرو.",
-    whatsapp: "تواصل على واتساب",
-    demo: "شوف المتجر التجريبي",
+    badge: "ستورات رقمية لمحلات العطور فالمغرب",
+    title: "المحل ديال العطور ديالك يستاهل يكون عندو ستور رقمي احترافي!",
+    sub: "وجدنا ليك حل باش تعرض العطور ديالك بطريقة عصرية ومنظمة. كل زبون يقدر يشوف المنتجات والأثمنة ديالك من تلفونو، غير بسكان ديال QR Code.",
+    whatsapp: "تواصل معانا فالواتساب",
+    demo: "شوف كيفاش خدام",
     perks: [
       { icon: Wallet, label: "أداء مرة واحدة، بلا اشتراك شهري" },
-      { icon: Sparkles, label: "عربي وفرنسي" },
-      { icon: QrCode, label: "QR code دائم" },
+      { icon: Sparkles, label: "بالدارجة والفرنسية" },
+      { icon: QrCode, label: "QR Code دائم ديال محلك" },
     ],
-    caption: "متجر خاص بمحلك · رابط و QR code فريد",
+    caption: "ستور خاص بمحلك · رابط و QR Code فريد",
   },
   fr: {
     badge: "Boutiques digitales pour les parfumeries au Maroc",
     title: "Votre parfumerie mérite une boutique digitale à sa hauteur.",
     sub: "Des photos soignées, un catalogue classé, un QR code à votre nom et des commandes qui arrivent directement sur WhatsApp. Nous créons la boutique, vous la pilotez.",
     whatsapp: "Écrire sur WhatsApp",
-    demo: "Voir la démo",
+    demo: "Voir comment ça marche",
     perks: [
       { icon: Wallet, label: "Paiement unique, sans abonnement" },
       { icon: Sparkles, label: "Arabe et français" },
@@ -73,7 +73,7 @@ export default function Hero() {
               {t.whatsapp}
             </a>
             <a
-              href="#demo"
+              href="#how"
               className="inline-flex items-center gap-2 rounded-sm border border-foreground/20 bg-card/40 px-6 py-3.5 text-[13px] transition-colors hover:border-accent hover:text-accent"
             >
               {t.demo}

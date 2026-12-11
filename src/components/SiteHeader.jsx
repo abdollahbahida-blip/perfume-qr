@@ -14,7 +14,7 @@ const COPY = {
       { href: "/platform#pricing", label: "الثمن" },
     ],
     login: "دخول أصحاب المحلات",
-    cta: "اطلب متجرك",
+    cta: "بغيت الستور ديالك",
   },
   fr: {
     nav: [
