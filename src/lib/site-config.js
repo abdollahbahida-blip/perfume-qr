@@ -1,3 +1,5 @@
+export const SITE_URL = "https://perfumeqr.com";
+
 export const CONTACT_WHATSAPP = "212635670331";
 
 const MESSAGES = {

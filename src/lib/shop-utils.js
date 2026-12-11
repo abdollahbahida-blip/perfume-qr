@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site-config";
+
 export function slugify(value) {
   return String(value || "")
     .normalize("NFD")
@@ -32,8 +34,13 @@ export function waLink(number, message) {
   return `https://wa.me/${digits}${text}`;
 }
 
+// Public store links always point at the official domain, so QR codes printed
+// from the dashboard or a preview never carry a platform URL.
 export function shopUrl(slug) {
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const local =
+    typeof window !== "undefined" &&
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0)(:\d+)?$/.test(window.location.host);
+  const origin = local ? window.location.origin : SITE_URL;
   return `${origin}/s/${slug}`;
 }
 

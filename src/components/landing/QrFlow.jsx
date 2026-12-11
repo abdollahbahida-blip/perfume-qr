@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Camera, MessageCircle, PackageCheck, ScanLine } from "lucide-react";
-import { qrImageUrl } from "@/lib/shop-utils";
+import { qrImageUrl, shopUrl } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
@@ -36,7 +36,7 @@ export default function QrFlow() {
   const [qr, setQr] = useState(null);
 
   useEffect(() => {
-    setQr(qrImageUrl(`${window.location.origin}/s/lux-perfumes`, 480));
+    setQr(qrImageUrl(shopUrl("lux-perfumes"), 480));
   }, []);
 
   return (

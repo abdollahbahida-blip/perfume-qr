@@ -1,25 +1,34 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import StorefrontView from "@/components/storefront/StorefrontView";
 import { getPrimaryStorefront } from "@/lib/server-fns";
+import { SITE_URL } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   loader: () => getPrimaryStorefront(),
   component: Home,
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.shop
-          ? `${loaderData.shop.name} — Parfumerie`
-          : "Perfume QR — boutiques de parfums",
-      },
-      {
-        name: "description",
-        content:
-          loaderData?.shop?.tagline ||
-          "Découvrez notre catalogue de parfums et commandez directement sur WhatsApp.",
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const shop = loaderData?.shop;
+    const name = shop ? `${shop.name} — Parfumerie` : "Perfume QR — boutiques de parfums";
+    const description =
+      shop?.tagline ||
+      "Découvrez notre catalogue de parfums et commandez directement sur WhatsApp.";
+    const image = shop?.cover_url || shop?.logo_url || "";
+
+    return {
+      meta: [
+        { title: name },
+        { name: "description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Perfume QR" },
+        { property: "og:title", content: name },
+        { property: "og:description", content: description },
+        { property: "og:url", content: SITE_URL },
+        ...(image ? [{ property: "og:image", content: image }] : []),
+        { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+      ],
+      links: [{ rel: "canonical", href: SITE_URL }],
+    };
+  },
 });
 
 function Home() {

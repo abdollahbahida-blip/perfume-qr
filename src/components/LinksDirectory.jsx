@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Copy, ExternalLink, Lock, ShieldCheck, Store } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site-config";
 
 const DEMO_SHOP_ID = "6b15ee2ea47d2913dc68d857";
 
@@ -56,12 +57,12 @@ export default function LinksDirectory() {
   const [copied, setCopied] = useState("");
 
   useEffect(() => {
-    setOrigin(window.location.origin);
+    setOrigin(SITE_URL);
   }, []);
 
   const copy = async (path) => {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}${path}`);
+      await navigator.clipboard.writeText(`${SITE_URL}${path}`);
       setCopied(path);
       setTimeout(() => setCopied(""), 1600);
     } catch {
