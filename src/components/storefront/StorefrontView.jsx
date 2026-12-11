@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
+import PackGallery from "@/components/storefront/PackGallery";
 import CartSheet from "@/components/storefront/CartSheet";
 import StoreHeader from "@/components/storefront/StoreHeader";
 import StoreHero from "@/components/storefront/StoreHero";
@@ -42,10 +43,14 @@ export default function StorefrontView({ shop, products }) {
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
   const houses = new Set(products.map((product) => product.brand).filter(Boolean)).size;
 
+  const packs = useMemo(() => products.filter((product) => product.is_pack), [products]);
+
   const collections = useMemo(
     () =>
       GENDERS.map((name) => {
-        const items = products.filter((product) => product.family === name);
+        const items = products.filter(
+          (product) => !product.is_pack && product.family === name,
+        );
         const photo = items.find((product) => product.featured && product.image_url) ?? items.find((p) => p.image_url);
         return { name, count: items.length, image: photo?.image_url ?? "" };
       }).filter((collection) => collection.count > 0),
@@ -98,6 +103,8 @@ export default function StorefrontView({ shop, products }) {
           onFamily={setFamily}
         />
       </section>
+
+      <PackGallery shop={shop} packs={packs} onAdd={cart.add} />
 
       <section className="mt-16 border-y border-border bg-secondary md:mt-24">
         <div className="shell flex flex-col items-center gap-5 py-14 text-center md:flex-row md:justify-between md:text-start">

@@ -37,26 +37,31 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(null);
 
+  const singles = useMemo(
+    () => products.filter((product) => !product.is_pack),
+    [products],
+  );
+
   const genders = useMemo(
     () =>
-      ORDER.filter((name) => products.some((product) => product.family === name)).concat(
-        [...new Set(products.map((product) => product.family).filter(Boolean))].filter(
+      ORDER.filter((name) => singles.some((product) => product.family === name)).concat(
+        [...new Set(singles.map((product) => product.family).filter(Boolean))].filter(
           (name) => !ORDER.includes(name),
         ),
       ),
-    [products],
+    [singles],
   );
 
   const brands = useMemo(
-    () => [...new Set(products.map((product) => product.brand).filter(Boolean))].sort(),
-    [products],
+    () => [...new Set(singles.map((product) => product.brand).filter(Boolean))].sort(),
+    [singles],
   );
 
-  const featured = useMemo(() => products.filter((product) => product.featured), [products]);
+  const featured = useMemo(() => singles.filter((product) => product.featured), [singles]);
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
-    return products.filter((product) => {
+    return singles.filter((product) => {
       if (family !== "all" && product.family !== family) return false;
       if (brand !== "all" && product.brand !== brand) return false;
       if (!term) return true;
@@ -66,9 +71,9 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
         .toLowerCase()
         .includes(term);
     });
-  }, [products, family, brand, query]);
+  }, [singles, family, brand, query]);
 
-  if (products.length === 0) {
+  if (singles.length === 0) {
     return (
       <div className="mt-12 border border-dashed border-border px-6 py-20 text-center">
         <h2 className="font-heading text-3xl">{t.shelves}</h2>
