@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { MessageCircle, MapPin, Clock } from "lucide-react";
+import { MessageCircle, MapPin, Clock, Lock } from "lucide-react";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import PackGallery from "@/components/storefront/PackGallery";
 import CartSheet from "@/components/storefront/CartSheet";
@@ -28,6 +28,7 @@ const COPY = {
     serviceSub: "سؤال على عطر، على هدية، ولا على التوفر؟ راسلنا على واتساب ونجاوبوك دغيا.",
     serviceCta: "تواصل معانا على واتساب",
     shopNow: "تسوق دابا",
+    ownerLogin: "دخول صاحب المتجر",
   },
   fr: {
     order: "Commander sur WhatsApp",
@@ -41,6 +42,7 @@ const COPY = {
     serviceSub: "Un parfum, un cadeau, une disponibilité ? Écrivez-nous sur WhatsApp.",
     serviceCta: "Écrire sur WhatsApp",
     shopNow: "Je découvre",
+    ownerLogin: "Connexion propriétaire",
   },
 };
 
@@ -209,6 +211,14 @@ export default function StorefrontView({ shop, products }) {
             className="mt-2 text-[10.5px] text-muted-foreground transition-colors hover:text-accent"
           >
             {t.by}
+          </Link>
+          <Link
+            to="/login"
+            search={{ returnTo: `/dashboard/${shop.id}`, shop: shop.slug }}
+            className="mt-3 inline-flex items-center gap-1.5 text-[10.5px] text-muted-foreground/80 transition-colors hover:text-accent"
+          >
+            <Lock className="size-3" strokeWidth={1.7} />
+            {t.ownerLogin}
           </Link>
         </div>
       </footer>

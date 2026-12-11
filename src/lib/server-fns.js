@@ -661,3 +661,16 @@ export const getPlatformAnalytics = createServerFn({ method: "GET" })
     ]);
     return { shops, active, products, visits, whatsapps };
   });
+
+// The store a visitor arrived from on the login page: only its public name, so the
+// owner recognises which boutique they are signing in to manage.
+export const getShopLabel = createServerFn({ method: "GET" })
+  .validator(z.object({ slug: z.string().min(1).max(80) }))
+  .handler(async ({ data, context }) => {
+    const shop = items(
+      await context
+        .getBase44()
+        .entities.Shop.filter({ slug: data.slug, active: true }, { limit: 1 }),
+    )[0];
+    return shop ? { id: shop.id, name: shop.name } : null;
+  });

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ProductsTab from "@/components/dashboard/ProductsTab";
@@ -14,7 +14,16 @@ export const Route = createFileRoute("/_authed/dashboard/$shopId")({
   validateSearch: (search) => ({
     tab: typeof search.tab === "string" ? search.tab : "products",
   }),
-  loader: ({ params }) => getShopDetail({ data: { shopId: params.shopId } }),
+  // A store owner who signs in from another boutique's link is sent to their own
+  // space instead of being shown a shop they may not manage.
+  loader: async ({ params }) => {
+    try {
+      return await getShopDetail({ data: { shopId: params.shopId } });
+    } catch (error) {
+      if (error?.status === 403) throw redirect({ to: "/dashboard" });
+      throw error;
+    }
+  },
   component: ManageShop,
 });
 

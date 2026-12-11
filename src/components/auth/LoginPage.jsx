@@ -1,5 +1,7 @@
 import { Lock, LogIn, Mail } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { getShopLabel } from "@/lib/server-fns";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AuthError, AuthLink, GoogleButton, OrDivider, SubmitButton } from "@/components/auth/parts";
 import { Input } from "@/components/ui/input";
@@ -21,6 +23,24 @@ export function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [mfaChallenge, setMfaChallenge] = useState(null);
+
+  // Arriving from a boutique's own "Store owner login" link (?shop=…): name the
+  // store so the owner knows which dashboard they are opening.
+  const loadShop = useServerFn(getShopLabel);
+  const [shopLabel, setShopLabel] = useState(null);
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("shop");
+    if (!slug) return;
+    let alive = true;
+    loadShop({ data: { slug } })
+      .then((shop) => {
+        if (alive) setShopLabel(shop);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [loadShop]);
 
   async function submit(e) {
     e.preventDefault();
@@ -44,7 +64,15 @@ export function LoginPage() {
   if (mfaChallenge) return <MfaScreen><MfaFlow challenge={mfaChallenge} returnTo={returnTo} /></MfaScreen>;
 
   return (
-    <AuthLayout icon={LogIn} title="Bon retour" subtitle="Connectez-vous à votre compte">
+    <AuthLayout
+      icon={LogIn}
+      title="Bon retour"
+      subtitle={
+        shopLabel
+          ? `Espace propriétaire · ${shopLabel.name}`
+          : "Connectez-vous à votre compte"
+      }
+    >
       <GoogleButton returnTo={returnTo} onError={setError} />
       <OrDivider />
       <AuthError>{error}</AuthError>
