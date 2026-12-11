@@ -9,8 +9,9 @@ export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const shop = loaderData?.shop;
     const name = shop ? `${shop.name} — محل العطور` : "Perfume QR — ستورات العطور";
-    const description =
-      shop?.tagline || "شوف كتالوج العطور ديالنا واطلب مباشرة على واتساب.";
+    const description = shop
+      ? `كتالوج عطور ${shop.name}، صور حقيقية وطلب مباشر على واتساب.`
+      : "شوف كتالوج العطور ديالنا واطلب مباشرة على واتساب.";
     const image = shop?.cover_url || shop?.logo_url || "";
 
     return {
@@ -35,7 +36,7 @@ function Home() {
 
   if (!data) {
     return (
-      <div className="landing-dark flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground">
+      <div className="store-luxe flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground">
         <h1 className="text-4xl">مازال ما كاين حتى ستور أونلاين.</h1>
         <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
           دخّل الستور ديالك من لوحة التحكم وغادي يبان هنا.

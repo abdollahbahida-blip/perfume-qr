@@ -11,7 +11,7 @@ export function slugify(value) {
 }
 
 const CURRENCY_AR = {
-  MAD: "د.م.",
+  MAD: "DH",
   EUR: "€",
   USD: "$",
   GBP: "£",

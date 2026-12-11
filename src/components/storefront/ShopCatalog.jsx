@@ -8,13 +8,13 @@ import { useLang } from "@/lib/i18n";
 const COPY = {
   ar: {
     featured: "مختارات الدار",
-    featuredSub: "العطور التي نرشحها أولاً.",
+    featuredSub: "العطور اللي كنرشحو ليك أولاً.",
     catalog: "الكتالوج الكامل",
-    catalogSub: "كل عطر في البوتيك، بصورة خاصة به.",
-    emptyTitle: "لا نتائج.",
+    catalogSub: "كل عطر بصورة خاصة بيه. عيّن وأمر على واتساب.",
+    emptyTitle: "ما لقيناش نتائج.",
     emptySub: "جرّب كلمة أخرى أو مجموعة مختلفة.",
     shelves: "الرفوف قيد التحضير.",
-    shelvesSub: "هذا البوتيك لم ينشر عطوره بعد. راسله على واتساب.",
+    shelvesSub: "هاد البوتيك مازال ما نشرش العطور ديالو. راسلو على واتساب.",
   },
   fr: {
     featured: "Sélection de la maison",
@@ -57,7 +57,10 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
     [singles],
   );
 
-  const featured = useMemo(() => singles.filter((product) => product.featured), [singles]);
+  const featured = useMemo(
+    () => singles.filter((product) => product.featured || product.best_seller),
+    [singles],
+  );
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -75,9 +78,9 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
 
   if (singles.length === 0) {
     return (
-      <div className="mt-12 border border-dashed border-border px-6 py-20 text-center">
-        <h2 className="font-heading text-3xl">{t.shelves}</h2>
-        <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-muted-foreground">
+      <div className="mt-10 rounded-sm border border-dashed border-border bg-card/60 px-6 py-16 text-center">
+        <h2 className="font-heading text-2xl text-foreground">{t.shelves}</h2>
+        <p className="mx-auto mt-2 max-w-sm text-[12.5px] leading-relaxed text-muted-foreground">
           {t.shelvesSub}
         </p>
       </div>
@@ -89,7 +92,7 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
   return (
     <div>
       {browsing && featured.length ? (
-        <div className="mb-14">
+        <div className="mb-12">
           <ProductRail
             title={t.featured}
             subtitle={t.featuredSub}
@@ -100,10 +103,10 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-end justify-between gap-3 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-3 pb-5">
         <div>
-          <h3 className="font-heading text-3xl md:text-4xl">{t.catalog}</h3>
-          <p className="mt-1.5 text-[12px] tracking-wide text-muted-foreground">{t.catalogSub}</p>
+          <h3 className="font-heading text-[26px] text-foreground md:text-[34px]">{t.catalog}</h3>
+          <p className="mt-1 text-[12px] text-muted-foreground">{t.catalogSub}</p>
         </div>
       </div>
 
@@ -120,14 +123,14 @@ export default function ShopCatalog({ shop, products, onAdd, family = "all", onF
       />
 
       {visible.length === 0 ? (
-        <div className="mt-12 border border-dashed border-border px-6 py-16 text-center">
-          <h3 className="font-heading text-2xl">{t.emptyTitle}</h3>
-          <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
+        <div className="mt-10 rounded-sm border border-dashed border-border bg-card/60 px-6 py-14 text-center">
+          <h3 className="font-heading text-xl text-foreground">{t.emptyTitle}</h3>
+          <p className="mx-auto mt-2 max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
             {t.emptySub}
           </p>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-5 md:gap-y-12 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-3 md:gap-x-5 md:gap-y-10 lg:grid-cols-4">
           {visible.map((product) => (
             <ProductCard
               key={product.id}

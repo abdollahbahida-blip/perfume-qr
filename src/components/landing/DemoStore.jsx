@@ -73,8 +73,8 @@ export default function DemoStore({ shop, products }) {
           </Link>
         </div>
 
-        <div className="landing-dark relative mt-10 overflow-hidden rounded-sm border border-accent/40 bg-background shadow-[0_40px_90px_-50px_rgba(11,11,11,0.5)]">
-          <span className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-background/90 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-accent">
+        <div className="store-luxe relative mt-10 overflow-hidden rounded-sm border border-accent/40 bg-background shadow-[0_40px_90px_-50px_rgba(11,11,11,0.5)]">
+          <span className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-background/90 px-2.5 py-1 text-[10px] text-accent">
             <span className="size-1.5 rounded-full bg-accent" />
             {t.live}
           </span>
@@ -111,7 +111,7 @@ export default function DemoStore({ shop, products }) {
                     key={name}
                     type="button"
                     onClick={() => setFamily(name)}
-                    className={`rounded-sm border px-3 py-1.5 text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                    className={`rounded-full border px-3.5 py-1.5 text-[11.5px] transition-colors ${
                       active
                         ? "border-accent bg-accent text-accent-foreground"
                         : "border-border text-muted-foreground hover:border-accent/50 hover:text-accent"

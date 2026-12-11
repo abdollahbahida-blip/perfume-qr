@@ -36,6 +36,7 @@ export function useCart(slug) {
           brand: product.brand || "",
           size: product.size || "",
           image_url: product.image_url || "",
+          price: Number(product.price) > 0 ? Number(product.price) : 0,
           qty: 1,
         },
       ];

@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Image } from "@/components/ui/image";
 import { MessageCircle, ShoppingBag } from "lucide-react";
-import { orderMessage, waLink } from "@/lib/shop-utils";
+import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
 import { categoryLabel, useLang } from "@/lib/i18n";
 import { trackLead } from "@/components/MetaPixel";
 
@@ -10,7 +10,7 @@ const COPY = {
     notes: "النوتات",
     order: "اطلب على واتساب",
     add: "أضف إلى السلة",
-    soldOut: "نفد حالياً — اسألنا عن موعد توفره.",
+    soldOut: "نفد حالياً، سولنا على موعد توفرو.",
     inStock: "متوفر في البوتيك",
   },
   fr: {
@@ -25,24 +25,26 @@ const COPY = {
 export default function ProductDialog({ shop, product, onClose, onAdd }) {
   const { lang } = useLang();
   const t = COPY[lang];
+  const amount = Number(product?.price);
+  const hasPrice = Number.isFinite(amount) && amount > 0;
 
   return (
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         dir={lang === "fr" ? "ltr" : "rtl"}
-        className={`landing-dark max-h-[92vh] overflow-y-auto border-accent/25 bg-background text-foreground sm:max-w-2xl ${
-          lang === "fr" ? "lang-ltr font-body" : ""
+        className={`store-luxe max-h-[92vh] overflow-y-auto rounded-sm border-border bg-background text-foreground sm:max-w-2xl ${
+          lang === "fr" ? "lang-ltr font-body" : "font-body"
         }`}
       >
         {product ? (
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-border bg-secondary">
               {product.image_url ? (
                 <Image
                   src={product.image_url}
                   alt={product.name}
                   fittingType={product.is_pack ? "fit" : "fill"}
-                  className={`h-full w-full ${product.is_pack ? "object-contain" : "object-cover"}`}
+                  className={`h-full w-full ${product.is_pack ? "object-contain p-1.5" : "object-cover"}`}
                 />
               ) : (
                 <div className="flex h-full items-center justify-center">
@@ -57,24 +59,30 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
               {product.family ? (
                 <p className="lux-eyebrow">{categoryLabel(product.family, lang)}</p>
               ) : null}
-              <DialogTitle className="mt-2 font-heading text-3xl font-normal leading-snug">
+              <DialogTitle className="mt-1.5 font-heading text-[28px] font-normal leading-snug text-foreground">
                 {product.name}
               </DialogTitle>
-              <DialogDescription className="mt-1 text-[12px] tracking-wide text-muted-foreground">
+              <DialogDescription className="mt-1 text-[12px] text-muted-foreground">
                 {[product.brand, product.size].filter(Boolean).join(" · ")}
               </DialogDescription>
 
-              <div className="lux-rule mt-5" />
+              {hasPrice ? (
+                <p className="mt-3 text-[20px] font-semibold text-foreground">
+                  {formatPrice(amount, shop?.currency || "MAD", lang)}
+                </p>
+              ) : null}
+
+              <div className="lux-rule mt-4" />
 
               {product.notes ? (
-                <div className="mt-5">
+                <div className="mt-4">
                   <p className="lux-eyebrow">{t.notes}</p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed">{product.notes}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-foreground">{product.notes}</p>
                 </div>
               ) : null}
 
               {product.description ? (
-                <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+                <p className="mt-3 text-[12.5px] leading-relaxed text-muted-foreground">
                   {product.description}
                 </p>
               ) : null}
@@ -88,17 +96,17 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
                   onClick={() => trackLead({ content_name: product.name, content_ids: [product.id] })}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-accent px-4 py-3 text-[11px] uppercase tracking-[0.22em] text-accent-foreground transition-opacity duration-300 hover:opacity-90"
+                  className="store-btn store-btn-primary mt-3 w-full"
                 >
-                  <MessageCircle className="size-4" strokeWidth={1.7} />
+                  <MessageCircle className="size-4" strokeWidth={1.8} />
                   {t.order}
                 </a>
                 <button
                   type="button"
                   onClick={() => onAdd?.(product)}
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 border border-border px-4 py-2.5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors duration-300 hover:border-accent/50 hover:text-accent"
+                  className="store-btn store-btn-ghost mt-2 w-full"
                 >
-                  <ShoppingBag className="size-3.5" strokeWidth={1.6} />
+                  <ShoppingBag className="size-3.5" strokeWidth={1.7} />
                   {t.add}
                 </button>
               </div>

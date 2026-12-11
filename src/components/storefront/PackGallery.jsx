@@ -7,7 +7,7 @@ const COPY = {
   ar: {
     eyebrow: "العلب",
     title: "علب و مجموعات",
-    sub: "مجموعاتنا الكاملة، بصورتها الأصلية.",
+    sub: "مجموعات كاملة، بصورتها الأصلية، للهدايا والمناسبات.",
   },
   fr: {
     eyebrow: "Les coffrets",
@@ -24,12 +24,12 @@ export default function PackGallery({ shop, packs, onAdd }) {
   if (!packs?.length) return null;
 
   return (
-    <section id="coffrets" className="shell scroll-mt-20 border-t border-border pt-14 md:pt-20">
-      <div className="flex flex-col items-center pb-10 text-center">
+    <section id="coffrets" className="shell scroll-mt-24 border-t border-border/70 pt-12 md:pt-16">
+      <div className="flex flex-col items-center pb-8 text-center">
         <p className="lux-eyebrow">{t.eyebrow}</p>
-        <h2 className="mt-3 text-4xl md:text-5xl">{t.title}</h2>
-        <p className="mt-3 max-w-md text-[13px] leading-relaxed text-muted-foreground">{t.sub}</p>
-        <div className="lux-rule mt-5 w-24" />
+        <h2 className="mt-2.5 text-[26px] text-foreground md:text-[34px]">{t.title}</h2>
+        <p className="mt-2.5 max-w-md text-[12.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
+        <div className="lux-rule mt-4 w-20" />
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
@@ -40,18 +40,19 @@ export default function PackGallery({ shop, packs, onAdd }) {
             onClick={() => setSelected(pack)}
             className="group flex flex-col text-start"
           >
-            <span className="relative block aspect-[4/5] w-full overflow-hidden border border-border bg-card transition-colors duration-500 group-hover:border-accent/60">
+            <span className="store-card relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-card">
               <Image
                 src={pack.image_url}
                 alt={pack.name}
+                loading="lazy"
                 fittingType="fit"
-                className="h-full w-full object-contain p-1.5 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="h-full w-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </span>
-            <span className="mt-2.5 block truncate text-[9.5px] uppercase tracking-[0.2em] text-accent">
+            <span className="mt-2.5 block truncate text-[10px] text-accent">
               {pack.brand || t.eyebrow}
             </span>
-            <span className="mt-1 block font-heading text-[15px] leading-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-[17px]">
+            <span className="mt-0.5 block font-heading text-[15px] leading-tight text-foreground transition-colors duration-300 group-hover:text-accent md:text-[17px]">
               {pack.name}
             </span>
           </button>

@@ -1,100 +1,135 @@
-import { MessageCircle, MapPin, Clock, ArrowDown } from "lucide-react";
+import { MessageCircle, ShoppingBag, ArrowLeft, Sparkles } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
     eyebrow: "دار عطور",
-    explore: "اكتشف العطور",
+    title: "لقى العطر اللي كيمثلك",
+    sub: "كتالوج كامل ديال العطور، مصور واحد بواحد. عيّن اللي عجبك وأمر مباشرة على واتساب، بلا تسجيل وبلا تعقيد.",
+    shop: "تسوق دابا",
+    discover: "اكتشف العطور",
     order: "اطلب على واتساب",
     perfumes: (n) => `${n} عطر`,
     houses: (n) => `${n} دار`,
-    since: "منتخبة واحدة واحدة",
+    chosen: "مختار من الدار",
   },
   fr: {
     eyebrow: "Maison de parfum",
-    explore: "Découvrir les parfums",
+    title: "Trouvez le parfum qui vous ressemble",
+    sub: "Un catalogue complet, chaque parfum photographié un par un. Choisissez, puis commandez sur WhatsApp.",
+    shop: "Je découvre",
+    discover: "Explorer les parfums",
     order: "Commander sur WhatsApp",
     perfumes: (n) => `${n} parfums`,
     houses: (n) => `${n} maisons`,
-    since: "Sélectionnés un par un",
+    chosen: "Sélection de la maison",
   },
 };
 
-export default function StoreHero({ shop, productCount, houseCount, greeting, onExplore }) {
+export default function StoreHero({
+  shop,
+  productCount,
+  houseCount,
+  greeting,
+  heroImage,
+  onShop,
+  onDiscover,
+}) {
   const { lang } = useLang();
   const t = COPY[lang];
 
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--gold)/0.20),transparent_62%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-5 border border-accent/20 md:inset-8" />
+    <section className="store-hero relative isolate overflow-hidden border-b border-border/70">
+      <div className="shell grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-16">
+        <div className="text-center lg:text-start">
+          <div className="flex items-center justify-center gap-3 lg:justify-start">
+            {shop.logo_url ? (
+              <Image
+                src={shop.logo_url}
+                alt={shop.name}
+                className="size-12 shrink-0 rounded-full border border-accent/40 object-cover"
+              />
+            ) : (
+              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-lg text-accent">
+                {shop.name.slice(0, 1)}
+              </span>
+            )}
+            <div className="text-start">
+              <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
+                {shop.name}
+              </p>
+              <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+                {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
+              </p>
+            </div>
+          </div>
 
-      <div className="relative shell flex min-h-[560px] flex-col items-center justify-center py-24 text-center md:min-h-[640px]">
-        {shop.logo_url ? (
-          <Image
-            src={shop.logo_url}
-            alt={shop.name}
-            className="h-24 w-24 border border-accent/40 object-cover shadow-[0_30px_80px_-40px_hsl(var(--gold)/0.7)]"
-          />
-        ) : (
-          <span className="grid size-20 place-items-center rounded-full border border-accent/40 font-heading text-2xl text-accent">
-            {shop.name.slice(0, 1)}
-          </span>
-        )}
-
-        <p className="lux-eyebrow mt-8">{t.eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl text-5xl leading-[1.1] md:text-7xl">{shop.name}</h1>
-        <div className="lux-rule mt-7 w-40" />
-
-        {shop.tagline ? (
-          <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-foreground/75">
-            {shop.tagline}
+          <h1 className="mt-6 text-[33px] leading-[1.28] text-foreground sm:text-[42px] lg:text-[54px]">
+            {t.title}
+          </h1>
+          <div className="lux-rule mx-auto mt-5 w-24 lg:mx-0" />
+          <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-[1.95] text-muted-foreground lg:mx-0">
+            {t.sub}
           </p>
-        ) : (
-          <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-foreground/75">{t.since}</p>
-        )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] tracking-wide text-foreground/60">
-          {shop.city || shop.address ? (
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="size-3" strokeWidth={1.6} />
-              {[shop.address, shop.city].filter(Boolean).join(" · ")}
-            </span>
-          ) : null}
-          {shop.hours ? (
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="size-3" strokeWidth={1.6} />
-              {shop.hours}
-            </span>
-          ) : null}
-          {productCount > 0 ? (
-            <span>
-              {t.perfumes(productCount)}
-              {houseCount > 0 ? ` · ${t.houses(houseCount)}` : ""}
-            </span>
-          ) : null}
+          <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
+            <button type="button" onClick={onShop} className="store-btn store-btn-primary w-full sm:w-auto">
+              <ShoppingBag className="size-4" strokeWidth={1.7} />
+              {t.shop}
+            </button>
+            <button type="button" onClick={onDiscover} className="store-btn store-btn-ghost w-full sm:w-auto">
+              {t.discover}
+              <ArrowLeft className="size-4" strokeWidth={1.8} />
+            </button>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11.5px] text-muted-foreground lg:justify-start">
+            {productCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-accent" />
+                {t.perfumes(productCount)}
+              </span>
+            ) : null}
+            {houseCount > 0 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-accent" />
+                {t.houses(houseCount)}
+              </span>
+            ) : null}
+            <a
+              href={greeting}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-accent transition-colors hover:text-primary"
+            >
+              <MessageCircle className="size-3.5" strokeWidth={1.8} />
+              {t.order}
+            </a>
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={onExplore}
-            className="inline-flex items-center gap-2.5 bg-accent px-7 py-3.5 text-[10.5px] uppercase tracking-[0.24em] text-accent-foreground transition-opacity duration-300 hover:opacity-90"
-          >
-            {t.explore}
-            <ArrowDown className="size-3.5" strokeWidth={2} />
-          </button>
-          <a
-            href={greeting}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2.5 border border-accent/40 px-7 py-3.5 text-[10.5px] uppercase tracking-[0.24em] text-accent transition-colors duration-300 hover:bg-accent hover:text-accent-foreground"
-          >
-            <MessageCircle className="size-3.5" strokeWidth={1.7} />
-            {t.order}
-          </a>
+        <div className="relative mx-auto w-full max-w-[380px] pb-6 lg:max-w-[420px]">
+          <div className="store-arch relative border border-accent/35 bg-secondary shadow-[0_40px_90px_-50px_hsl(24_30%_18%/0.8)]">
+            {heroImage ? (
+              <Image
+                src={heroImage}
+                alt={shop.name}
+                loading="eager"
+                className="h-[330px] w-full object-cover sm:h-[400px] lg:h-[480px]"
+              />
+            ) : (
+              <div className="grid h-[330px] w-full place-items-center bg-gradient-to-b from-secondary to-card sm:h-[400px] lg:h-[480px]">
+                <span className="font-heading text-6xl text-accent/40">{shop.name.slice(0, 1)}</span>
+              </div>
+            )}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-primary/45 to-transparent" />
+          </div>
+
+          <div className="absolute inset-x-0 -bottom-1 mx-auto flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 shadow-[0_18px_40px_-28px_hsl(24_30%_18%/0.8)]">
+            <Sparkles className="size-3.5 text-accent" strokeWidth={1.7} />
+            <span className="text-[11.5px] tracking-wide text-foreground">{t.chosen}</span>
+          </div>
         </div>
       </div>
     </section>
