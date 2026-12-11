@@ -6,6 +6,7 @@ import ProductsTab from "@/components/dashboard/ProductsTab";
 import CategoriesTab from "@/components/dashboard/CategoriesTab";
 import SettingsTab from "@/components/dashboard/SettingsTab";
 import QrPanel from "@/components/dashboard/QrPanel";
+import AnalyticsTab from "@/components/dashboard/AnalyticsTab";
 import { getShopDetail } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_authed/dashboard/$shopId")({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/_authed/dashboard/$shopId")({
 });
 
 function ManageShop() {
-  const { shop, products, categories } = Route.useLoaderData();
+  const { shop, products, categories, analytics } = Route.useLoaderData();
   const { tab } = Route.useSearch();
   const [current, setCurrent] = useState(tab);
 
@@ -72,6 +73,12 @@ function ManageShop() {
             Catégories
           </TabsTrigger>
           <TabsTrigger
+            value="analytics"
+            className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+          >
+            Statistiques
+          </TabsTrigger>
+          <TabsTrigger
             value="qr"
             className="rounded-none border-b-2 border-transparent px-4 pb-3 text-[13px] data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:shadow-none"
           >
@@ -90,6 +97,9 @@ function ManageShop() {
         </TabsContent>
         <TabsContent value="categories" className="mt-8">
           <CategoriesTab shop={shop} categories={categories} products={products} />
+        </TabsContent>
+        <TabsContent value="analytics" className="mt-8">
+          <AnalyticsTab analytics={analytics} />
         </TabsContent>
         <TabsContent value="qr" className="mt-8">
           <QrPanel shop={shop} />

@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { MessageCircle, MapPin, Clock } from "lucide-react";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import PackGallery from "@/components/storefront/PackGallery";
@@ -10,6 +11,7 @@ import CategoryNav from "@/components/storefront/CategoryNav";
 import TrustStrip from "@/components/storefront/TrustStrip";
 import { useCart } from "@/hooks/useCart";
 import { orderMessage, waLink } from "@/lib/shop-utils";
+import { recordStoreEvent } from "@/lib/server-fns";
 import { dirProps, useLang } from "@/lib/i18n";
 import { trackLead } from "@/components/MetaPixel";
 
@@ -51,6 +53,29 @@ export default function StorefrontView({ shop, products }) {
   const cart = useCart(shop.slug);
   const [cartOpen, setCartOpen] = useState(false);
   const [family, setFamily] = useState("all");
+  const record = useServerFn(recordStoreEvent);
+
+  // Store analytics: one visit per browsing session, and every WhatsApp order
+  // click anywhere in this storefront.
+  useEffect(() => {
+    const key = `pq_seen_${shop.id}`;
+    let first = true;
+    try {
+      first = !sessionStorage.getItem(key);
+      if (first) sessionStorage.setItem(key, "1");
+    } catch {
+      first = true;
+    }
+    if (first) record({ data: { slug: shop.slug, type: "visit" } }).catch(() => {});
+
+    const onClick = (event) => {
+      const link =
+        event.target instanceof Element ? event.target.closest('a[href*="wa.me"]') : null;
+      if (link) record({ data: { slug: shop.slug, type: "whatsapp" } }).catch(() => {});
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [record, shop.id, shop.slug]);
 
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
   const houses = new Set(products.map((product) => product.brand).filter(Boolean)).size;

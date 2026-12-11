@@ -15,6 +15,8 @@ const EMPTY = {
   family: "",
   notes: "",
   description: "",
+  price: "",
+  old_price: "",
   size: "",
   image_url: "",
   in_stock: true,
@@ -60,7 +62,14 @@ export default function ProductForm({
           className="space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
-            onSubmit(values);
+            onSubmit({
+              ...values,
+              price: values.price === "" ? undefined : Number(values.price),
+              old_price:
+                values.old_price === "" || values.old_price == null
+                  ? undefined
+                  : Number(values.old_price),
+            });
           }}
         >
           <div className="grid gap-4 sm:grid-cols-2">
@@ -100,6 +109,30 @@ export default function ProductForm({
                 value={values.size}
                 onChange={set("size")}
                 placeholder="100 ml"
+                className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+              />
+            </Field>
+            <Field label="Prix" hint="Enregistré pour vous, jamais affiché sur le catalogue public">
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={values.price ?? ""}
+                onChange={set("price")}
+                placeholder="350"
+                className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+              />
+            </Field>
+            <Field label="Ancien prix" hint="Pour votre remise (non affiché publiquement)">
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={values.old_price ?? ""}
+                onChange={set("old_price")}
+                placeholder="450"
                 className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
               />
             </Field>

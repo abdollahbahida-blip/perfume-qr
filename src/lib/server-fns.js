@@ -44,9 +44,20 @@ async function countsByShop(base44) {
   return map;
 }
 
+// A boutique belongs to its assigned owner (owner_email) and to whoever created it.
+// Super Admins reach every boutique; everyone else only their own.
+export function canManageShop(shop, user) {
+  return (
+    user.role === "admin" ||
+    shop.created_by_id === user.id ||
+    (Boolean(shop.owner_email) &&
+      shop.owner_email.toLowerCase() === String(user.email ?? "").toLowerCase())
+  );
+}
+
 async function shopForUser(base44, user, shopId) {
   const shop = await base44.entities.Shop.get(shopId);
-  if (shop.created_by_id !== user.id && user.role !== "admin") {
+  if (!canManageShop(shop, user)) {
     throw Object.assign(new Error("You do not have access to this boutique."), { status: 403 });
   }
   return shop;
@@ -98,7 +109,15 @@ export const listMyShops = createServerFn({ method: "GET" })
   .middleware([requireUser])
   .handler(async ({ context }) => {
     const base44 = context.getBase44();
-    const query = context.user.role === "admin" ? {} : { created_by_id: context.user.id };
+    const query =
+      context.user.role === "admin"
+        ? {}
+        : {
+            $or: [
+              { created_by_id: context.user.id },
+              { owner_email: context.user.email },
+            ],
+          };
     const shops = items(await base44.entities.Shop.filter(query, { sort: "-created_date", limit: 200 }));
     const counts = await countsByShop(base44);
     return shops.map((shop) => ({ ...shop, product_count: counts[shop.id] ?? 0 }));
@@ -116,7 +135,37 @@ export const getShopDetail = createServerFn({ method: "GET" })
     const categories = items(
       await base44.entities.Category.filter({ shop_id: shop.id }, { sort: "position", limit: 100 }),
     );
-    return { shop, products, categories };
+
+    const totals = await base44.entities.StoreEvent.aggregate({
+      query: { shop_id: shop.id },
+      groupBy: "type",
+    });
+    const pick = (rows, type) => (rows ?? []).find((row) => row.type === type)?.count ?? 0;
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const [visits30, whatsapps30] = await Promise.all([
+      base44.entities.StoreEvent.count({
+        shop_id: shop.id,
+        type: "visit",
+        created_date: { $gte: since },
+      }),
+      base44.entities.StoreEvent.count({
+        shop_id: shop.id,
+        type: "whatsapp",
+        created_date: { $gte: since },
+      }),
+    ]);
+
+    return {
+      shop,
+      products,
+      categories,
+      analytics: {
+        visits: pick(totals?.rows, "visit"),
+        whatsapps: pick(totals?.rows, "whatsapp"),
+        visits30,
+        whatsapps30,
+      },
+    };
   });
 
 export const getPrimaryStorefront = createServerFn({ method: "GET" }).handler(async ({ context }) => {
@@ -138,7 +187,9 @@ export const setShopFeatured = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
     await shopForUser(base44, context.user, data.shopId);
-    return await base44.entities.Shop.update(data.shopId, { featured: data.featured });
+    return await base44.asServiceRole.entities.Shop.update(data.shopId, {
+      featured: data.featured,
+    });
   });
 
 export const createCategory = createServerFn({ method: "POST" })
@@ -146,7 +197,7 @@ export const createCategory = createServerFn({ method: "POST" })
   .validator(z.object({ shopId: z.string().min(1), name: z.string().trim().min(1).max(40) }))
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
-    await shopForUser(base44, context.user, data.shopId);
+    const shop = await shopForUser(base44, context.user, data.shopId);
     const existing = items(
       await base44.entities.Category.filter({ shop_id: data.shopId }, { limit: 100 }),
     );
@@ -158,6 +209,7 @@ export const createCategory = createServerFn({ method: "POST" })
     }
     return await base44.entities.Category.create({
       shop_id: data.shopId,
+      owner_email: shop.owner_email || context.user.email,
       name: data.name,
       position: existing.length,
     });
@@ -195,7 +247,12 @@ export const createShop = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
     await assertSlugFree(base44, data.slug);
-    return await base44.entities.Shop.create({ ...data, active: true, featured: false });
+    return await base44.entities.Shop.create({
+      ...data,
+      owner_email: context.user.email,
+      active: true,
+      featured: false,
+    });
   });
 
 export const updateShop = createServerFn({ method: "POST" })
@@ -206,7 +263,9 @@ export const updateShop = createServerFn({ method: "POST" })
     await shopForUser(base44, context.user, data.shopId);
     await assertSlugFree(base44, data.slug, data.shopId);
     const { shopId, ...values } = data;
-    return await base44.entities.Shop.update(shopId, values);
+    // Ownership is verified above; the service-role write keeps an assigned owner
+    // (who did not create the record) able to edit their own boutique.
+    return await base44.asServiceRole.entities.Shop.update(shopId, values);
   });
 
 export const setShopActive = createServerFn({ method: "POST" })
@@ -215,7 +274,7 @@ export const setShopActive = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
     await shopForUser(base44, context.user, data.shopId);
-    return await base44.entities.Shop.update(data.shopId, { active: data.active });
+    return await base44.asServiceRole.entities.Shop.update(data.shopId, { active: data.active });
   });
 
 export const deleteShop = createServerFn({ method: "POST" })
@@ -224,8 +283,10 @@ export const deleteShop = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
     await shopForUser(base44, context.user, data.shopId);
-    await base44.entities.Product.deleteMany({ shop_id: data.shopId });
-    await base44.entities.Shop.delete(data.shopId);
+    const service = base44.asServiceRole;
+    await service.entities.Product.deleteMany({ shop_id: data.shopId });
+    await service.entities.Category.deleteMany({ shop_id: data.shopId });
+    await service.entities.Shop.delete(data.shopId);
     return { ok: true };
   });
 
@@ -234,9 +295,13 @@ export const createProduct = createServerFn({ method: "POST" })
   .validator(productInput.extend({ shopId: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
-    await shopForUser(base44, context.user, data.shopId);
+    const shop = await shopForUser(base44, context.user, data.shopId);
     const { shopId, ...values } = data;
-    return await base44.entities.Product.create({ ...values, shop_id: shopId });
+    return await base44.entities.Product.create({
+      ...values,
+      shop_id: shopId,
+      owner_email: shop.owner_email || context.user.email,
+    });
   });
 
 export const updateProduct = createServerFn({ method: "POST" })
@@ -290,7 +355,20 @@ export const listAllShops = createServerFn({ method: "GET" })
     const base44 = context.getBase44();
     const shops = items(await base44.entities.Shop.list({ sort: "-created_date", limit: 300 }));
     const counts = await countsByShop(base44);
-    return shops.map((shop) => ({ ...shop, product_count: counts[shop.id] ?? 0 }));
+    const [visits, whatsapps] = await Promise.all([
+      base44.entities.StoreEvent.aggregate({ query: { type: "visit" }, groupBy: "shop_id" }),
+      base44.entities.StoreEvent.aggregate({ query: { type: "whatsapp" }, groupBy: "shop_id" }),
+    ]);
+    const byShop = (rows) =>
+      Object.fromEntries((rows ?? []).map((row) => [row.shop_id, row.count]));
+    const visitMap = byShop(visits?.rows);
+    const whatsappMap = byShop(whatsapps?.rows);
+    return shops.map((shop) => ({
+      ...shop,
+      product_count: counts[shop.id] ?? 0,
+      visits: visitMap[shop.id] ?? 0,
+      whatsapps: whatsappMap[shop.id] ?? 0,
+    }));
   });
 
 /* ------------------------------------------------------------------ *
@@ -458,7 +536,8 @@ export const importPerfumes = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
-    await shopForUser(base44, context.user, data.shopId);
+    const shop = await shopForUser(base44, context.user, data.shopId);
+    const ownerEmail = shop.owner_email || context.user.email;
 
     const existing = items(
       await base44.entities.Product.filter({ shop_id: data.shopId }, { limit: 500 }),
@@ -476,6 +555,7 @@ export const importPerfumes = createServerFn({ method: "POST" })
       taken.add(key);
       rows.push({
         shop_id: data.shopId,
+        owner_email: ownerEmail,
         name: item.name.trim(),
         brand: item.brand.trim(),
         family: "",
@@ -493,4 +573,91 @@ export const importPerfumes = createServerFn({ method: "POST" })
 
     const created = rows.length ? await base44.entities.Product.bulkCreate(rows) : [];
     return { created: Array.isArray(created) ? created.length : 0, skipped };
+  });
+
+/* ------------------------------------------------------------------ *
+ * Two-level roles — Super Admin and store owner
+ * ------------------------------------------------------------------ */
+
+// Super Admin only: hand a boutique to a store-owner account. Ownership is copied
+// onto the boutique's perfumes and categories so row-level rules isolate them.
+export const assignShopOwner = createServerFn({ method: "POST" })
+  .middleware([requireUser])
+  .validator(
+    z.object({
+      shopId: z.string().min(1),
+      email: z
+        .string()
+        .trim()
+        .max(160)
+        .regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, "Entrez une adresse e-mail valide."),
+      invite: z.boolean().default(true),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    assertAdmin(context.user);
+    const service = context.getBase44().asServiceRole;
+    const email = data.email.toLowerCase();
+
+    const shop = await service.entities.Shop.get(data.shopId);
+    await service.entities.Shop.update(shop.id, { owner_email: email });
+    await service.entities.Product.updateMany(
+      { shop_id: shop.id },
+      { $set: { owner_email: email } },
+    );
+    await service.entities.Category.updateMany(
+      { shop_id: shop.id },
+      { $set: { owner_email: email } },
+    );
+
+    let invited = false;
+    if (data.invite) {
+      try {
+        await service.users.inviteUser(email, "user");
+        invited = true;
+      } catch (error) {
+        // Already has an account or a pending invite: the assignment still stands.
+        if (error?.status !== 400 && error?.status !== 409) throw error;
+      }
+    }
+    return { ok: true, invited };
+  });
+
+// Public storefront tracking: visits and WhatsApp clicks, written with the service
+// role so visitors need no account. Only the shop's public slug is accepted.
+export const recordStoreEvent = createServerFn({ method: "POST" })
+  .validator(
+    z.object({
+      slug: z.string().min(1).max(80),
+      type: z.enum(["visit", "whatsapp"]),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    const service = context.getBase44().asServiceRole;
+    const shop = items(
+      await service.entities.Shop.filter({ slug: data.slug, active: true }, { limit: 1 }),
+    )[0];
+    if (!shop) return { ok: false };
+    await service.entities.StoreEvent.create({
+      shop_id: shop.id,
+      type: data.type,
+      owner_email: shop.owner_email || "",
+    });
+    return { ok: true };
+  });
+
+// Platform-wide figures for the Super Admin dashboard.
+export const getPlatformAnalytics = createServerFn({ method: "GET" })
+  .middleware([requireUser])
+  .handler(async ({ context }) => {
+    assertAdmin(context.user);
+    const base44 = context.getBase44();
+    const [shops, active, products, visits, whatsapps] = await Promise.all([
+      base44.entities.Shop.count({}),
+      base44.entities.Shop.count({ active: true }),
+      base44.entities.Product.count({}),
+      base44.entities.StoreEvent.count({ type: "visit" }),
+      base44.entities.StoreEvent.count({ type: "whatsapp" }),
+    ]);
+    return { shops, active, products, visits, whatsapps };
   });

@@ -6,6 +6,10 @@
       "type": "string",
       "description": "The boutique this scent belongs to"
     },
+    "owner_email": {
+      "type": "string",
+      "description": "Owner of the parent boutique; mirrors Shop.owner_email for row-level isolation"
+    },
     "name": {
       "type": "string"
     },
@@ -26,11 +30,11 @@
     },
     "price": {
       "type": "number",
-      "description": "Unused: prices are not shown on the storefront"
+      "description": "Stored for the owner; never shown on the public storefront"
     },
     "old_price": {
       "type": "number",
-      "description": "Unused: prices are not shown on the storefront"
+      "description": "Compare-at price (discount) stored for the owner; never shown publicly"
     },
     "size": {
       "type": "string",
@@ -69,12 +73,24 @@
   "rls": {
     "read": {},
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "$or": [
         {
           "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -87,6 +103,9 @@
       "$or": [
         {
           "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
         },
         {
           "user_condition": {

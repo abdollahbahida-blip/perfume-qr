@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { listMyShops } from "@/lib/server-fns";
 import ShopCard from "@/components/dashboard/ShopCard";
@@ -6,6 +6,10 @@ import StatCard from "@/components/dashboard/StatCard";
 
 export const Route = createFileRoute("/_authed/dashboard/")({
   ssr: false,
+  // The Super Admin's home is the platform administration screen.
+  beforeLoad: ({ context }) => {
+    if (context.user?.role === "admin") throw redirect({ to: "/dashboard/admin" });
+  },
   loader: () => listMyShops(),
   component: Overview,
 });

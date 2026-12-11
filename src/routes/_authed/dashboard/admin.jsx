@@ -16,20 +16,30 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import StatCard from "@/components/dashboard/StatCard";
+import OwnerAssign from "@/components/dashboard/OwnerAssign";
 import LinksDirectory from "@/components/LinksDirectory";
-import { deleteShop, listAllShops, setShopActive } from "@/lib/server-fns";
+import {
+  deleteShop,
+  getPlatformAnalytics,
+  listAllShops,
+  setShopActive,
+} from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_authed/dashboard/admin")({
   ssr: false,
   beforeLoad: ({ context }) => {
     if (context.user?.role !== "admin") throw redirect({ to: "/dashboard" });
   },
-  loader: () => listAllShops(),
+  loader: async () => {
+    const shops = await listAllShops();
+    const totals = await getPlatformAnalytics();
+    return { shops, totals };
+  },
   component: AdminPage,
 });
 
 function AdminPage() {
-  const shops = Route.useLoaderData();
+  const { shops, totals } = Route.useLoaderData();
   const router = useRouter();
   const toggle = useServerFn(setShopActive);
   const removeShop = useServerFn(deleteShop);
@@ -60,9 +70,6 @@ function AdminPage() {
     }
   };
 
-  const scents = shops.reduce((total, shop) => total + (shop.product_count ?? 0), 0);
-  const live = shops.filter((shop) => shop.active).length;
-
   return (
     <div className="px-6 py-10 md:px-10 md:py-14">
       <p className="label-caps">Plateforme</p>
@@ -72,10 +79,12 @@ function AdminPage() {
         la supprimer.
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Boutiques" value={shops.length} />
-        <StatCard label="En ligne" value={live} />
-        <StatCard label="Parfums" value={scents} />
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <StatCard label="Boutiques" value={totals.shops} />
+        <StatCard label="En ligne" value={totals.active} />
+        <StatCard label="Parfums" value={totals.products} />
+        <StatCard label="Visites" value={totals.visits} hint="Tous catalogues" />
+        <StatCard label="Clics WhatsApp" value={totals.whatsapps} hint="Toutes commandes" />
       </div>
 
       <Link
@@ -95,10 +104,10 @@ function AdminPage() {
       </Link>
 
       <div className="mt-10 overflow-hidden rounded-sm border border-border bg-card">
-        <div className="hidden grid-cols-[2fr_1fr_1fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[1.7fr_1.6fr_0.9fr_auto] gap-4 border-b border-border px-5 py-3 text-[11px] text-muted-foreground md:grid">
           <span>Boutique</span>
-          <span>Lien</span>
-          <span>Parfums</span>
+          <span>Propriétaire</span>
+          <span>Visites · WhatsApp</span>
           <span className="text-right">Statut</span>
         </div>
 
@@ -110,7 +119,7 @@ function AdminPage() {
           shops.map((shop) => (
             <div
               key={shop.id}
-              className="grid gap-3 border-b border-border px-5 py-4 last:border-b-0 md:grid-cols-[2fr_1fr_1fr_auto] md:items-center md:gap-4"
+              className="grid gap-3 border-b border-border px-5 py-4 last:border-b-0 md:grid-cols-[1.7fr_1.6fr_0.9fr_auto] md:items-center md:gap-4"
             >
               <div className="min-w-0">
                 <Link
@@ -124,8 +133,26 @@ function AdminPage() {
                   {shop.city || "Sans ville"}
                 </p>
               </div>
-              <p className="truncate text-[12.5px] text-muted-foreground">/s/{shop.slug}</p>
-              <p className="text-[12.5px] text-muted-foreground">{shop.product_count} parfums</p>
+              <div className="min-w-0">
+                <p className="truncate text-[12px] text-foreground">
+                  {shop.owner_email || "Non attribuée"}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <OwnerAssign shop={shop} />
+                  <Link
+                    to="/s/$slug"
+                    params={{ slug: shop.slug }}
+                    target="_blank"
+                    className="text-[11px] text-muted-foreground hover:text-accent"
+                  >
+                    /s/{shop.slug}
+                  </Link>
+                </div>
+              </div>
+              <p className="text-[12px] text-muted-foreground">
+                {shop.visits ?? 0} · {shop.whatsapps ?? 0}
+                <span className="block text-[11px]">{shop.product_count} parfums</span>
+              </p>
               <div className="flex items-center justify-end gap-3">
                 <Switch
                   checked={Boolean(shop.active)}

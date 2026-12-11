@@ -1,0 +1,63 @@
+{
+  "name": "StoreEvent",
+  "type": "object",
+  "properties": {
+    "shop_id": {
+      "type": "string",
+      "description": "Boutique the event belongs to"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Owner of the boutique at the time of the event; scopes analytics reads"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "visit",
+        "whatsapp"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "description": "Storefront visit or WhatsApp order click"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Optional perfume the event relates to"
+    }
+  },
+  "required": [
+    "shop_id",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

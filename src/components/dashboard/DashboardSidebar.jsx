@@ -21,10 +21,25 @@ export default function DashboardSidebar({ user }) {
       </div>
 
       <div className="flex items-center gap-2 overflow-x-auto px-3 pb-3 lg:flex-col lg:items-stretch lg:gap-1 lg:pb-0">
-        <Link to="/dashboard" className={navClass} activeProps={{ className: `${navClass} ${activeClass}` }}>
-          <LayoutGrid className="size-4" strokeWidth={1.6} />
-          Vue d'ensemble
-        </Link>
+        {user?.role === "admin" ? (
+          <Link
+            to="/dashboard/admin"
+            className={navClass}
+            activeProps={{ className: `${navClass} ${activeClass}` }}
+          >
+            <ShieldCheck className="size-4" strokeWidth={1.6} />
+            Administration
+          </Link>
+        ) : (
+          <Link
+            to="/dashboard"
+            className={navClass}
+            activeProps={{ className: `${navClass} ${activeClass}` }}
+          >
+            <LayoutGrid className="size-4" strokeWidth={1.6} />
+            Ma boutique
+          </Link>
+        )}
         <Link
           to="/dashboard/new"
           className={navClass}
@@ -34,24 +49,14 @@ export default function DashboardSidebar({ user }) {
           Nouvelle boutique
         </Link>
         {user?.role === "admin" ? (
-          <>
-            <Link
-              to="/dashboard/admin"
-              className={navClass}
-              activeProps={{ className: `${navClass} ${activeClass}` }}
-            >
-              <ShieldCheck className="size-4" strokeWidth={1.6} />
-              Administration
-            </Link>
-            <Link
-              to="/dashboard/import"
-              className={navClass}
-              activeProps={{ className: `${navClass} ${activeClass}` }}
-            >
-              <Images className="size-4" strokeWidth={1.6} />
-              استيراد صور العطور
-            </Link>
-          </>
+          <Link
+            to="/dashboard/import"
+            className={navClass}
+            activeProps={{ className: `${navClass} ${activeClass}` }}
+          >
+            <Images className="size-4" strokeWidth={1.6} />
+            استيراد صور العطور
+          </Link>
         ) : null}
         <Link to="/shops" className={navClass}>
           <Store className="size-4" strokeWidth={1.6} />
@@ -60,7 +65,10 @@ export default function DashboardSidebar({ user }) {
       </div>
 
       <div className="hidden lg:absolute lg:inset-x-0 lg:bottom-0 lg:block lg:border-t lg:border-border lg:p-4">
-        <p className="truncate text-[12px] text-muted-foreground">{user?.email}</p>
+        <p className="text-[10px] uppercase tracking-[0.14em] text-accent">
+          {user?.role === "admin" ? "Super Admin" : "Propriétaire"}
+        </p>
+        <p className="mt-1 truncate text-[12px] text-muted-foreground">{user?.email}</p>
         <button
           type="button"
           onClick={() => logout()}

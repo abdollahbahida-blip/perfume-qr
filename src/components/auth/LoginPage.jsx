@@ -12,7 +12,10 @@ import { safeReturnTo } from "@/lib/authReturnTo";
 // The /login page. ?returnTo= (or the platform's ?from_url=) is where the visitor
 // goes after signing in — the login gate and the MCP consent page send people here with it.
 export function LoginPage() {
-  const returnTo = safeReturnTo();
+  // No explicit destination: land in the dashboard. /dashboard itself sends a
+  // Super Admin on to the platform administration screen, a store owner stays home.
+  const requested = safeReturnTo();
+  const returnTo = requested === "/" ? "/dashboard" : requested;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
