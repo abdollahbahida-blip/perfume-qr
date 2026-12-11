@@ -8,10 +8,9 @@ export const Route = createFileRoute("/")({
   component: Home,
   head: ({ loaderData }) => {
     const shop = loaderData?.shop;
-    const name = shop ? `${shop.name} — Parfumerie` : "Perfume QR — boutiques de parfums";
+    const name = shop ? `${shop.name} — محل العطور` : "Perfume QR — ستورات العطور";
     const description =
-      shop?.tagline ||
-      "Découvrez notre catalogue de parfums et commandez directement sur WhatsApp.";
+      shop?.tagline || "شوف كتالوج العطور ديالنا واطلب مباشرة على واتساب.";
     const image = shop?.cover_url || shop?.logo_url || "";
 
     return {
@@ -37,12 +36,12 @@ function Home() {
   if (!data) {
     return (
       <div className="landing-dark flex min-h-screen flex-col items-center justify-center bg-background px-6 text-center text-foreground">
-        <h1 className="text-4xl">Aucune boutique en ligne pour le moment.</h1>
+        <h1 className="text-4xl">مازال ما كاين حتى ستور أونلاين.</h1>
         <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
-          Créez votre boutique depuis l'espace de gestion, elle apparaîtra ici.
+          دخّل الستور ديالك من لوحة التحكم وغادي يبان هنا.
         </p>
         <Link to="/platform" className="btn-gold mt-8 px-6 py-3">
-          Découvrir Perfume QR
+          شوف Perfume QR
         </Link>
       </div>
     );

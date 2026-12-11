@@ -5,10 +5,10 @@ import { getStorefront } from "@/lib/server-fns";
 import { SITE_URL } from "@/lib/site-config";
 
 const COPY = {
-  notOpen: "Cette boutique n'est pas ouverte.",
+  notOpen: "هاد الستور ماشي محلول دابا.",
   notOpenSub:
-    "Le lien a peut-être changé, ou la boutique fait une pause. Demandez le nouveau QR code au propriétaire.",
-  browse: "Voir les boutiques",
+    "يمكن الرابط تبدّل، ولا الستور واقف مؤقتاً. طلب من المول الـ QR Code الجديد.",
+  browse: "شوف الستورات",
 };
 
 export const Route = createFileRoute("/s/$slug")({
@@ -17,9 +17,9 @@ export const Route = createFileRoute("/s/$slug")({
   head: ({ loaderData }) => {
     const shop = loaderData?.shop;
     const url = shop ? `${SITE_URL}/s/${shop.slug}` : SITE_URL;
-    const name = shop?.name ?? "Boutique";
+    const name = shop?.name ?? "ستور العطور";
     const description =
-      shop?.tagline || "Parcourez ce catalogue de parfums et commandez directement sur WhatsApp.";
+      shop?.tagline || "شوف هاد الكتالوج ديال العطور واطلب مباشرة على واتساب.";
     const image = shop?.cover_url || shop?.logo_url || "";
 
     return {

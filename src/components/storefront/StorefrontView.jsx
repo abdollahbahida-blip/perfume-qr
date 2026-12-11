@@ -18,8 +18,8 @@ const COPY = {
     catalog: "الكتالوج",
     scents: "العطور",
     about: "عن البوتيك",
-    by: "Catalogue par Perfume QR",
-    contact: "سؤال، هدية، أو رغبة في الاكتشاف؟ راسلنا مباشرة.",
+    by: "كاتالوج من Perfume QR",
+    contact: "سؤال، هدية، ولا بغيتي تكتشف أكثر؟ راسلنا مباشرة.",
   },
   fr: {
     order: "Commander sur WhatsApp",

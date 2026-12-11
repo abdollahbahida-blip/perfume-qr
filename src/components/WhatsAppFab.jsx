@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
-const LABEL = { ar: "تواصل على واتساب", fr: "Contacter sur WhatsApp" };
+const LABEL = { ar: "تواصل معانا فالواتساب", fr: "Contacter sur WhatsApp" };
 
 export default function WhatsAppFab() {
   const { lang } = useLang();

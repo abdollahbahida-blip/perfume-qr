@@ -4,7 +4,7 @@ import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_site/links")({
   component: LinksPage,
-  head: () => ({ meta: [{ title: "Liens directs — Perfume QR" }] }),
+  head: () => ({ meta: [{ title: "روابط مباشرة — Perfume QR" }] }),
 });
 
 function LinksPage() {
@@ -12,14 +12,10 @@ function LinksPage() {
 
   return (
     <div className="shell py-16 md:py-24">
-      <p className="label-caps text-accent">{lang === "ar" ? "روابط مباشرة" : "Liens directs"}</p>
-      <h1 className="mt-4 text-4xl md:text-5xl">
-        {lang === "ar" ? "كل ما تحتاجه في مكان واحد." : "Tous vos accès au même endroit."}
-      </h1>
+      <p className="label-caps text-accent">روابط مباشرة</p>
+      <h1 className="mt-4 text-4xl md:text-5xl">كلشي فبلاصة وحدة.</h1>
       <p className="mt-4 max-w-xl text-[13.5px] leading-relaxed text-muted-foreground">
-        {lang === "ar"
-          ? "احفظ هذه الصفحة في الهاتف. لوحات التحكم محمية بتسجيل الدخول، وكل مالك يدير متجره فقط."
-          : "Enregistrez cette page sur votre téléphone. Les espaces de gestion restent protégés par la connexion, et chaque propriétaire ne gère que sa boutique."}
+        حفظ هاد الصفحة فالتيليفون ديالك. لوحات التحكم محمية بتسجيل الدخول، وكل مالك كيسيّر غير الستور ديالو.
       </p>
 
       <div className="mt-12">

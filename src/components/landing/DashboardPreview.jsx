@@ -70,7 +70,7 @@ export default function DashboardPreview() {
               <span className="grid size-8 place-items-center rounded-full border border-accent/40 font-heading text-[11px] text-accent">
                 PR
               </span>
-              <p className="font-heading text-[15px]">Mes parfums</p>
+              <p className="font-heading text-[15px]">العطور ديالي</p>
             </div>
             <span className="rounded-sm bg-accent px-2.5 py-1 text-[10px] text-accent-foreground">
               {t.add}

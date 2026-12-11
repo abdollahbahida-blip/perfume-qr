@@ -6,12 +6,12 @@ import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    label: "الدور",
-    title: "البوتيكات",
-    sub: "كل بوتيك هنا يحتفظ بكتالوجه، واتسابه ورمز QR الخاص به.",
-    emptyTitle: "لم يُفتح أي بوتيك بعد.",
-    emptySub: "كن أول دار عطور على Perfume QR وضع كتالوجك خلف مسحة واحدة.",
-    cta: "أنشئ بوتيكاً",
+    label: "الستورات",
+    title: "الستورات",
+    sub: "كل ستور هنا عندو الكتالوج ديالو، الواتساب ديالو و QR Code خاص بيه.",
+    emptyTitle: "مازال ما فتح حتى ستور.",
+    emptySub: "كون نتا أول محل عطور على Perfume QR وحط الكتالوج ديالك ورا سكانة وحدة.",
+    cta: "دخّل الستور ديالك",
     scents: (n) => `${n} عطر`,
   },
   fr: {
@@ -30,10 +30,10 @@ export const Route = createFileRoute("/_site/shops")({
   loader: () => listPublicShops(),
   head: () => ({
     meta: [
-      { title: "Boutiques — Perfume QR" },
+      { title: "الستورات — Perfume QR" },
       {
         name: "description",
-        content: "Parcourez les boutiques de parfum indépendantes et leurs catalogues sur Perfume QR.",
+        content: "دخل شوف الستورات ديال محلات العطور والكتالوجات ديالهم على Perfume QR.",
       },
     ],
   }),

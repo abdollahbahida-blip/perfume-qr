@@ -2,12 +2,16 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const LanguageContext = createContext({ lang: "ar", setLang: () => {} });
 
+// Moroccan Darija is the default for every visitor. The key changed on purpose so
+// a previously stored French preference never overrides the default again.
+const STORAGE_KEY = "pq_lang_v2";
+
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState("ar");
 
   useEffect(() => {
     try {
-      const stored = window.localStorage.getItem("pq_lang");
+      const stored = window.localStorage.getItem(STORAGE_KEY);
       if (stored === "fr" || stored === "ar") setLangState(stored);
     } catch {
       // storage unavailable
@@ -17,7 +21,7 @@ export function LanguageProvider({ children }) {
   const setLang = (next) => {
     setLangState(next);
     try {
-      window.localStorage.setItem("pq_lang", next);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // storage unavailable
     }
@@ -25,6 +29,16 @@ export function LanguageProvider({ children }) {
 
   return (
     <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>
+  );
+}
+
+// Pins a subtree to one language. The sales site uses it so every page is Darija,
+// whatever the visitor picked in the storefront.
+export function LanguageScope({ lang = "ar", children }) {
+  return (
+    <LanguageContext.Provider value={{ lang, setLang: () => {} }}>
+      {children}
+    </LanguageContext.Provider>
   );
 }
 

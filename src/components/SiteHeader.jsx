@@ -1,15 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { useState } from "react";
-import LanguageToggle from "@/components/LanguageToggle";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
     nav: [
-      { href: "/platform#features", label: "المميزات" },
+      { href: "/platform#features", label: "شنو كاين" },
       { href: "/platform#how", label: "كيفاش كتخدم" },
-      { href: "/platform#demo", label: "المتجر التجريبي" },
+      { href: "/platform#demo", label: "الستور التجريبي" },
       { href: "/platform#qr", label: "الـ QR" },
       { href: "/platform#pricing", label: "الثمن" },
     ],
@@ -57,7 +56,6 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <LanguageToggle className="hidden sm:inline-flex" />
           <Link
             to="/login"
             className="hidden text-[12.5px] text-muted-foreground transition-colors hover:text-foreground md:block"
@@ -97,9 +95,6 @@ export default function SiteHeader() {
             >
               {t.login}
             </Link>
-            <div className="px-2 py-2">
-              <LanguageToggle />
-            </div>
           </div>
         </div>
       ) : null}

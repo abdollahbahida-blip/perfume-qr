@@ -13,11 +13,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Perfume QR — le catalogue de votre boutique, à un scan" },
+      { title: "Perfume QR — الستور الرقمي ديال محل العطور ديالك" },
       {
         name: "description",
         content:
-          "Perfume QR donne à chaque boutique de parfums son lien, son catalogue et son QR code, avec des commandes directes sur WhatsApp.",
+          "Perfume QR كيعطي لكل محل عطور الستور الرقمي ديالو: الكتالوج، الـ QR Code، وطلبات مباشرة على واتساب.",
       },
       { name: "theme-color", content: "#F7F2E9" },
     ],
