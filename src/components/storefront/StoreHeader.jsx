@@ -5,19 +5,19 @@ import { orderMessage, waLink } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
 
 const NAV = [
+  { family: "all", ar: "الكل", fr: "Tout" },
   { family: "Parfums Homme", ar: "رجالي", fr: "Homme" },
   { family: "Parfums Femme", ar: "نسائي", fr: "Femme" },
-  { family: "Parfums Unisex", ar: "للجنسين", fr: "Mixte" },
 ];
 
-export default function StoreHeader({ shop, cartCount, onCart, onPick }) {
+export default function StoreHeader({ shop, cartCount, onCart, onPick, active = "all" }) {
   const { lang } = useLang();
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="shell flex h-[68px] items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
+        <button type="button" onClick={() => onPick("all")} className="flex min-w-0 cursor-pointer items-center gap-3 text-start">
           {shop.logo_url ? (
             <Image
               src={shop.logo_url}
@@ -29,10 +29,10 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick }) {
               {shop.name.slice(0, 1)}
             </span>
           )}
-          <span className="truncate font-heading text-lg uppercase tracking-[0.24em] leading-none">
+          <span className="truncate font-heading text-lg uppercase leading-none tracking-[0.24em]">
             {shop.name}
           </span>
-        </div>
+        </button>
 
         <nav className="hidden items-center gap-7 lg:flex">
           {NAV.map((item) => (
@@ -40,7 +40,11 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick }) {
               key={item.family}
               type="button"
               onClick={() => onPick(item.family)}
-              className="text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground transition-colors duration-300 hover:text-accent"
+              className={`cursor-pointer border-b pb-1 text-[10px] uppercase tracking-[0.24em] transition-colors duration-300 ${
+                active === item.family
+                  ? "border-accent text-accent"
+                  : "border-transparent text-muted-foreground hover:text-accent"
+              }`}
             >
               {item[lang]}
             </button>
@@ -53,7 +57,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick }) {
             type="button"
             onClick={onCart}
             aria-label="panier"
-            className="relative grid size-9 place-items-center border border-border text-foreground transition-colors duration-300 hover:border-accent/60 hover:text-accent"
+            className="relative grid size-9 cursor-pointer place-items-center border border-border text-foreground transition-colors duration-300 hover:border-accent/60 hover:text-accent"
           >
             <ShoppingBag className="size-4" strokeWidth={1.5} />
             {cartCount > 0 ? (

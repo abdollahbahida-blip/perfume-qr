@@ -41,7 +41,6 @@ export function dirProps(lang) {
 const CATEGORY_LABELS = {
   "Parfums Homme": { ar: "عطور رجالية", fr: "Parfums Homme" },
   "Parfums Femme": { ar: "عطور نسائية", fr: "Parfums Femme" },
-  "Parfums Unisex": { ar: "عطور للجنسين", fr: "Parfums Mixtes" },
 };
 
 export function categoryLabel(name, lang = "ar") {

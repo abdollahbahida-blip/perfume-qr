@@ -29,6 +29,8 @@ const COPY = {
   },
 };
 
+const GENDERS = ["Parfums Homme", "Parfums Femme"];
+
 export default function StorefrontView({ shop, products }) {
   const { lang } = useLang();
   const t = COPY[lang];
@@ -40,17 +42,15 @@ export default function StorefrontView({ shop, products }) {
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
   const houses = new Set(products.map((product) => product.brand).filter(Boolean)).size;
 
-  const categories = useMemo(() => {
-    const order = ["Parfums Homme", "Parfums Femme", "Parfums Unisex"];
-    const counts = new Map();
-    for (const product of products) {
-      if (!product.family) continue;
-      counts.set(product.family, (counts.get(product.family) || 0) + 1);
-    }
-    return [...counts.entries()]
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
-  }, [products]);
+  const collections = useMemo(
+    () =>
+      GENDERS.map((name) => {
+        const items = products.filter((product) => product.family === name);
+        const photo = items.find((product) => product.featured && product.image_url) ?? items.find((p) => p.image_url);
+        return { name, count: items.length, image: photo?.image_url ?? "" };
+      }).filter((collection) => collection.count > 0),
+    [products],
+  );
 
   const scrollToCatalog = () => {
     if (typeof document !== "undefined") {
@@ -70,6 +70,7 @@ export default function StorefrontView({ shop, products }) {
         cartCount={cart.count}
         onCart={() => setCartOpen(true)}
         onPick={pickFamily}
+        active={family}
       />
 
       <StoreHero
@@ -80,27 +81,25 @@ export default function StorefrontView({ shop, products }) {
         onExplore={scrollToCatalog}
       />
 
-      <CategoryNav items={categories} active={family} onPick={pickFamily} />
+      <CategoryNav items={collections} active={family} onPick={pickFamily} />
 
-      <section id="catalogue" className="shell scroll-mt-24 pb-16 md:pb-24">
-        <div className="flex flex-col items-center text-center">
+      <section id="catalogue" className="shell scroll-mt-20 border-t border-border pt-14 md:pt-20">
+        <div className="flex flex-col items-center pb-10 text-center">
           <p className="lux-eyebrow">{t.catalog}</p>
           <h2 className="mt-3 text-4xl md:text-5xl">{t.scents}</h2>
           <div className="lux-rule mt-5 w-24" />
         </div>
 
-        <div className="mt-12">
-          <ShopCatalog
-            shop={shop}
-            products={products}
-            onAdd={cart.add}
-            family={family}
-            onFamily={setFamily}
-          />
-        </div>
+        <ShopCatalog
+          shop={shop}
+          products={products}
+          onAdd={cart.add}
+          family={family}
+          onFamily={setFamily}
+        />
       </section>
 
-      <section className="border-y border-border bg-secondary">
+      <section className="mt-16 border-y border-border bg-secondary md:mt-24">
         <div className="shell flex flex-col items-center gap-5 py-14 text-center md:flex-row md:justify-between md:text-start">
           <div className="max-w-xl">
             <p className="lux-eyebrow">{t.about}</p>
@@ -143,7 +142,7 @@ export default function StorefrontView({ shop, products }) {
         target="_blank"
         rel="noreferrer"
         aria-label={t.order}
-        className="fixed inset-x-4 bottom-4 z-40 inline-flex items-center justify-center gap-2 bg-accent py-3.5 text-[10.5px] uppercase tracking-[0.24em] text-accent-foreground shadow-[0_20px_50px_-20px_hsl(var(--gold)/0.8)] sm:hidden"
+        className="fixed inset-x-4 bottom-4 z-40 inline-flex items-center justify-center gap-2 bg-accent py-3.5 text-[10.5px] uppercase tracking-[0.24em] text-accent-foreground shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)] sm:hidden"
       >
         <MessageCircle className="size-4" strokeWidth={1.7} />
         {t.order}

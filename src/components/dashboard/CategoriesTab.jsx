@@ -77,7 +77,7 @@ export default function CategoriesTab({ shop, categories, products }) {
         <input
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Parfums Homme, Parfums Femme, Unisex…"
+          placeholder="Parfums Homme, Parfums Femme…"
           className="h-10 min-w-0 flex-1 rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
         />
         <button type="submit" disabled={busy} className="btn-gold gap-2 px-4 py-2.5 disabled:opacity-60">

@@ -16,7 +16,7 @@ const COPY = {
     shop: "Maison Al Aṣāla",
     tagline: "Parfums authentiques · Casablanca",
     search: "Rechercher un parfum…",
-    chips: ["Homme", "Femme", "Mixte"],
+    chips: ["Homme", "Femme"],
     order: "Commander sur WhatsApp",
     toast: "Nouvelle commande",
   },
