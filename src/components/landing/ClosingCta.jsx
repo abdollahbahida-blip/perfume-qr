@@ -1,24 +1,21 @@
-import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
-    title: "بغيتي حتى المحل ديالك يكون عندو ستور رقمي؟",
-    sub: "صيفط لينا رسالة فالواتساب، وكنوجدو ليك الستور بالاسم واللوغو والألوان ديال محلك.",
-    whatsapp: "تواصل معانا دابا فالواتساب",
-    register: "سجّل حسابك",
-    login: "عندك ستور ديجا؟",
-    loginLink: "دخل للوحة التحكم",
+    eyebrow: "ستور ديالك",
+    title: "بغيتي حتى نتا ستور ديالك؟",
+    sub: "وجد ستور رقمي احترافي خاص بمحل العطور ديالك، وخلي الزبناء يكتاشفو المنتجات ديالك بسهولة.",
+    cta: "بغيت ستور ديالي",
+    note: "ضغط على الزر، وغادي تتفتح ليك محادثة واتساب مباشرة.",
   },
   fr: {
-    title: "Prêt à ouvrir votre boutique ?",
-    sub: "Écrivez-nous sur WhatsApp : nous préparons votre boutique avec le nom, le logo et les couleurs de votre maison.",
-    whatsapp: "Contacter sur WhatsApp",
-    register: "Créer mon compte",
-    login: "Vous avez déjà une boutique ?",
-    loginLink: "Accéder à l'espace pro",
+    eyebrow: "Votre boutique",
+    title: "Vous voulez aussi votre boutique ?",
+    sub: "Nous créons une boutique digitale professionnelle pour votre parfumerie, pour que vos clients découvrent vos produits facilement.",
+    cta: "Je veux ma boutique",
+    note: "Un clic ouvre directement la conversation WhatsApp.",
   },
 };
 
@@ -27,47 +24,46 @@ export default function ClosingCta() {
   const t = COPY[lang];
 
   return (
-    <section className="border-t border-border/60 py-20 md:py-24">
+    <section
+      id="store"
+      className="scroll-mt-24 border-t border-border/60 bg-secondary/50 py-20 md:py-28"
+    >
       <div className="shell">
-        <div className="relative overflow-hidden rounded-sm border border-accent/30 bg-card px-8 py-14 text-center md:px-16">
+        <div className="relative mx-auto max-w-3xl overflow-hidden rounded-sm border border-accent/40 bg-card px-6 py-14 text-center shadow-[0_40px_90px_-60px_rgba(24,16,10,0.5)] md:px-16 md:py-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-70"
+            className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(60% 80% at 50% 0%, rgba(197,160,89,0.16) 0%, transparent 70%)",
+                "radial-gradient(70% 90% at 50% -10%, rgba(197,160,89,0.18) 0%, transparent 68%)",
             }}
           />
-          <div className="relative mx-auto max-w-xl">
-            <h2 className="text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
-            <p className="mx-auto mt-4 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+          />
+
+          <div className="relative">
+            <p className="lux-eyebrow">{t.eyebrow}</p>
+            <h2 className="mx-auto mt-4 max-w-xl text-[27px] leading-[1.35] md:text-[38px]">
+              {t.title}
+            </h2>
+            <div className="lux-rule mx-auto mt-5 w-24" />
+            <p className="mx-auto mt-5 max-w-lg text-[13.5px] leading-[1.95] text-muted-foreground">
               {t.sub}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={contactWaLink(lang)}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-gold gap-2 px-6 py-3"
-              >
-                <MessageCircle className="size-4" strokeWidth={1.7} />
-                {t.whatsapp}
-              </a>
-              <Link
-                to="/register"
-                className="rounded-sm border border-border px-6 py-3 text-[13px] transition-colors hover:bg-secondary"
-              >
-                {t.register}
-              </Link>
-            </div>
+            <a
+              href={contactWaLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-gold mt-8 inline-flex items-center gap-2.5 px-8 py-4 text-[13.5px]"
+            >
+              <MessageCircle className="size-4" strokeWidth={1.9} />
+              {t.cta}
+            </a>
 
-            <p className="mt-6 text-[12px] text-muted-foreground">
-              {t.login}{" "}
-              <Link to="/login" className="text-accent underline underline-offset-4">
-                {t.loginLink}
-              </Link>
-            </p>
+            <p className="mt-4 text-[11.5px] text-muted-foreground">{t.note}</p>
           </div>
         </div>
       </div>

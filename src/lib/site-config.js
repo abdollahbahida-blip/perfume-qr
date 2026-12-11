@@ -1,14 +1,12 @@
 export const SITE_URL = "https://perfumeqr.com";
 
+// Every contact and "I want my own store" action on the site opens this exact
+// WhatsApp conversation.
 export const CONTACT_WHATSAPP = "212635670331";
 
-const MESSAGES = {
-  ar: "سلام، شفت خدمة Perfume QR وبغيت نعرف كيفاش نقدر ندير ستور رقمي خاص بمحل العطور ديالي.",
-  fr: "Bonjour, je suis intéressé par votre service Perfume QR. Je souhaite créer ma propre boutique digitale pour mon magasin de parfums.",
-};
+export const CONTACT_MESSAGE =
+  "سلام، بغيت ندير ستور رقمي خاص بمحل العطور ديالي. ممكن تعطيني التفاصيل؟";
 
-export function contactWaLink(lang = "ar") {
-  return `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(
-    MESSAGES[lang] ?? MESSAGES.ar,
-  )}`;
+export function contactWaLink() {
+  return `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(CONTACT_MESSAGE)}`;
 }

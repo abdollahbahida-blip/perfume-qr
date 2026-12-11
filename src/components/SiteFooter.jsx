@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
@@ -9,9 +10,7 @@ const COPY = {
     platform: "المنصة",
     shops: "المتاجر",
     create: "دخّل متجرك",
-    login: "دخول",
-    owners: "لأصحاب المحلات",
-    account: "سجّل حسابك",
+    login: "دخول أصحاب المحلات",
     rights: "© Perfume QR. كل عطر، على بعد سكانة وحدة.",
     made: "مصمّم للعطّارين المستقلين.",
   },
@@ -21,9 +20,7 @@ const COPY = {
     platform: "Plateforme",
     shops: "Boutiques",
     create: "Ouvrir une boutique",
-    login: "Connexion",
-    owners: "Pour les boutiques",
-    account: "Créer un compte",
+    login: "Connexion commerçants",
     rights: "© Perfume QR. Chaque parfum, à un scan.",
     made: "Conçu pour les parfumeurs indépendants.",
   },
@@ -46,28 +43,22 @@ export default function SiteFooter() {
           <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{t.blurb}</p>
         </div>
 
-        <div className="flex gap-14 text-[13px]">
-          <div className="space-y-3">
-            <p className="label-caps">{t.platform}</p>
-            <Link to="/shops" className="block text-muted-foreground hover:text-foreground">
-              {t.shops}
-            </Link>
-            <Link to="/register" className="block text-muted-foreground hover:text-foreground">
-              {t.create}
-            </Link>
-            <Link to="/login" className="block text-muted-foreground hover:text-foreground">
-              {t.login}
-            </Link>
-          </div>
-          <div className="space-y-3">
-            <p className="label-caps">{t.owners}</p>
-            <Link to="/login" className="block text-muted-foreground hover:text-foreground">
-              {t.login}
-            </Link>
-            <Link to="/register" className="block text-muted-foreground hover:text-foreground">
-              {t.account}
-            </Link>
-          </div>
+        <div className="space-y-3 text-[13px]">
+          <p className="label-caps">{t.platform}</p>
+          <Link to="/shops" className="block text-muted-foreground hover:text-foreground">
+            {t.shops}
+          </Link>
+          <a
+            href={contactWaLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="block text-muted-foreground hover:text-foreground"
+          >
+            {t.create}
+          </a>
+          <Link to="/login" className="block text-muted-foreground hover:text-foreground">
+            {t.login}
+          </Link>
         </div>
       </div>
       <div className="border-t border-border/70">

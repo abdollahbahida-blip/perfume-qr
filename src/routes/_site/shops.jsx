@@ -3,6 +3,7 @@ import { Image } from "@/components/ui/image";
 import { listPublicShops } from "@/lib/server-fns";
 import { Sparkles } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
@@ -59,9 +60,14 @@ function ShopsPage() {
           <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
             {t.emptySub}
           </p>
-          <Link to="/register" className="btn-gold mt-8 px-6 py-3">
+          <a
+            href={contactWaLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-gold mt-8 px-6 py-3"
+          >
             {t.cta}
-          </Link>
+          </a>
         </div>
       ) : (
         <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

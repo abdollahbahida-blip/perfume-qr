@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";
+import { contactWaLink } from "@/lib/site-config";
 
 const COPY = {
   ar: {
@@ -12,8 +13,7 @@ const COPY = {
       { href: "/platform#qr", label: "الـ QR" },
       { href: "/platform#pricing", label: "الثمن" },
     ],
-    login: "دخول أصحاب المحلات",
-    cta: "بغيت الستور ديالك",
+    cta: "بغيت ستور ديالي",
   },
   fr: {
     nav: [
@@ -23,8 +23,7 @@ const COPY = {
       { href: "/platform#qr", label: "QR code" },
       { href: "/platform#pricing", label: "Tarif" },
     ],
-    login: "Connexion commerçants",
-    cta: "Créer ma boutique",
+    cta: "Je veux ma boutique",
   },
 };
 
@@ -40,7 +39,7 @@ export default function SiteHeader() {
           <span className="grid size-8 place-items-center rounded-full border border-accent/40 text-accent">
             <span className="size-2 rotate-45 bg-accent" />
           </span>
-          <span className="font-heading text-lg tracking-[0.18em] uppercase">Perfume QR</span>
+          <span className="font-heading text-lg uppercase tracking-[0.18em]">Perfume QR</span>
         </Link>
 
         <nav className="hidden items-center gap-6 text-[12.5px] lg:flex">
@@ -56,15 +55,15 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            to="/login"
-            className="hidden text-[12.5px] text-muted-foreground transition-colors hover:text-foreground md:block"
+          <a
+            href={contactWaLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-gold gap-1.5 px-4 py-2 text-[12.5px]"
           >
-            {t.login}
-          </Link>
-          <Link to="/register" className="btn-gold px-4 py-2 text-[12.5px]">
+            <MessageCircle className="size-3.5" strokeWidth={1.9} />
             {t.cta}
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -89,12 +88,6 @@ export default function SiteHeader() {
                 {item.label}
               </a>
             ))}
-            <Link
-              to="/login"
-              className="rounded-sm px-2 py-2 text-[13px] text-muted-foreground hover:text-foreground"
-            >
-              {t.login}
-            </Link>
           </div>
         </div>
       ) : null}
