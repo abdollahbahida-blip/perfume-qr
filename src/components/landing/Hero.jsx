@@ -22,7 +22,7 @@ const COPY = {
     badge: "Boutiques digitales pour les parfumeries au Maroc",
     title: "Votre parfumerie mérite sa propre boutique en ligne.",
     sub: "Présentez vos parfums avec des photos soignées, gérez vos produits sans effort et recevez les commandes directement sur WhatsApp. Nous préparons la boutique, vous la pilotez.",
-    primary: "Voir les boutiques",
+    primary: "Découvrir la démo",
     secondary: "Commander ma boutique",
     perks: [
       { icon: Wallet, label: "Paiement unique, sans abonnement" },
@@ -65,10 +65,10 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/shops" className="btn-gold gap-2 px-6 py-3">
+            <a href="#demo" className="btn-gold gap-2 px-6 py-3">
               {t.primary}
               <Arrow className="size-4" strokeWidth={1.8} />
-            </Link>
+            </a>
             <a
               href={contactWaLink(lang)}
               target="_blank"

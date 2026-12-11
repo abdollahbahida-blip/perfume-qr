@@ -1,79 +1,164 @@
+import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Image } from "@/components/ui/image";
-import { DEMO_PRODUCTS } from "@/lib/demo-products";
-import { useLang } from "@/lib/i18n";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import ProductCard from "@/components/storefront/ProductCard";
+import ProductDialog from "@/components/storefront/ProductDialog";
+import CartSheet from "@/components/storefront/CartSheet";
+import { useCart } from "@/hooks/useCart";
+import { categoryLabel, useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    label: "المتجر التجريبي",
-    title: "هكذا كيشوف الزبون محلك.",
-    sub: "متجر تجريبي حقيقي وعامر بالعطور. قلّب فيه، شوف الصور والأثمنة، وجرّب زر واتساب — نفس التجربة اللي غادي يعيشها زبونك.",
-    shop: "Maison Al Aṣāla",
-    tagline: "عطور أصلية · الدار البيضاء",
-    cta: "افتح المتجر التجريبي",
-    meta: "13 عطر · 5 أصناف · بحث وفلترة · طلب على واتساب",
+    label: "المتجر التجريبي — متجر حقيقي",
+    title: "جرّب المتجر بنفسك، بلا ما تخرج من الصفحة.",
+    sub: "المتجر اللي لتحت هو متجر حقيقي كامل، ماشي صورة. قلّب فالعطور، فلتر، حلّ بطاقة عطر، وجرّب زر واتساب — نفس التجربة اللي غادي يعيشها الزبون ديالك.",
+    live: "ديمو حي",
+    full: "افتح المتجر كامل",
+    all: "الكل",
+    cart: "السلة",
+    note: "هاد الجزء هو المتجر التجريبي فقط — صفحة البيع هي اللي كنت فيها.",
   },
   fr: {
-    label: "Boutique démo",
-    title: "Voici ce que voit votre client.",
-    sub: "Une vraie boutique remplie de parfums. Parcourez-la, regardez les photos et les prix, essayez le bouton WhatsApp — exactement l'expérience de vos clients.",
-    shop: "Maison Al Aṣāla",
-    tagline: "Parfums authentiques · Casablanca",
-    cta: "Voir les boutiques",
-    meta: "13 parfums · 5 catégories · recherche et filtres · commande WhatsApp",
+    label: "Boutique démo — une vraie boutique",
+    title: "Essayez la boutique ici, sans quitter la page.",
+    sub: "La boutique ci-dessous est une vraie boutique complète, pas une capture d'écran. Parcourez les parfums, filtrez, ouvrez une fiche, testez le bouton WhatsApp : c'est exactement l'expérience de vos clients.",
+    live: "Démo live",
+    full: "Ouvrir la boutique complète",
+    all: "Tout",
+    cart: "Panier",
+    note: "Cette zone est la boutique de démonstration — la page de vente reste celle-ci.",
   },
 };
 
-export default function DemoStore() {
+const FAMILIES = ["Parfums Homme", "Parfums Femme"];
+const LIMIT = 8;
+
+export default function DemoStore({ shop, products }) {
   const { lang } = useLang();
   const t = COPY[lang];
+  const cart = useCart(shop?.slug ?? "demo");
+  const [family, setFamily] = useState("all");
+  const [selected, setSelected] = useState(null);
+  const [cartOpen, setCartOpen] = useState(false);
+
+  const families = useMemo(
+    () => FAMILIES.filter((name) => (products ?? []).some((product) => product.family === name)),
+    [products],
+  );
+
+  const shown = useMemo(() => {
+    const pool = (products ?? []).filter((product) => product.image_url);
+    const list = family === "all" ? pool : pool.filter((product) => product.family === family);
+    return list.slice(0, LIMIT);
+  }, [products, family]);
+
+  if (!shop) return null;
 
   return (
-    <section id="demo" className="scroll-mt-20 border-t border-border/60 py-20 md:py-28">
+    <section id="demo" className="scroll-mt-20 border-t border-border/60 bg-secondary/40 py-20 md:py-28">
       <div className="shell">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
             <p className="label-caps text-accent">{t.label}</p>
             <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
             <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
           </div>
-          <Link to="/s/$slug" params={{ slug: "lux-perfumes" }} className="btn-gold shrink-0 px-5 py-2.5">
-            {t.cta}
+          <Link
+            to="/s/$slug"
+            params={{ slug: shop.slug }}
+            className="btn-gold shrink-0 gap-2 px-5 py-2.5"
+          >
+            {t.full}
+            <ArrowUpRight className="size-4" strokeWidth={1.8} />
           </Link>
         </div>
 
-        <div className="mt-12 overflow-hidden rounded-sm border border-border bg-card">
-          <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-            <span className="grid size-9 place-items-center rounded-full border border-accent/40 font-heading text-[11px] text-accent">
-              PR
-            </span>
-            <div>
-              <p className="font-heading text-lg leading-tight">{t.shop}</p>
-              <p className="text-[11px] text-muted-foreground">{t.tagline}</p>
-            </div>
-          </div>
+        <div className="relative mt-10 overflow-hidden rounded-sm border border-accent/30 bg-background">
+          <span className="absolute end-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-background/90 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-accent">
+            <span className="size-1.5 rounded-full bg-accent" />
+            {t.live}
+          </span>
 
-          <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3 lg:grid-cols-6">
-            {DEMO_PRODUCTS.slice(0, 6).map((product) => (
-              <div key={product.name} className="bg-card p-3">
-                <div className="aspect-[4/5] overflow-hidden rounded-sm bg-secondary">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="mt-2 truncate text-[12px] leading-tight">{product.name}</p>
-                <p className="truncate text-[10px] text-muted-foreground">{product.brand}</p>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3.5 pe-28 md:pe-4">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-[10px] text-accent">
+                {shop.name.slice(0, 2).toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-heading text-[15px] leading-tight">{shop.name}</p>
+                <p dir="ltr" className="truncate text-[10px] text-muted-foreground">
+                  perfumeqr.com/s/{shop.slug}
+                </p>
               </div>
-            ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              className="inline-flex items-center gap-2 rounded-sm border border-border px-3 py-1.5 text-[11px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
+            >
+              <ShoppingBag className="size-3.5" strokeWidth={1.6} />
+              {t.cart} ({cart.count})
+            </button>
           </div>
 
-          <p className="border-t border-border px-5 py-3 text-[11px] text-muted-foreground">
-            {t.meta}
-          </p>
+          <div className="px-4 pb-6 pt-4 md:px-6 md:pb-8">
+            <div className="flex flex-wrap items-center gap-2">
+              {["all", ...families].map((name) => {
+                const active = family === name;
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => setFamily(name)}
+                    className={`rounded-sm border px-3 py-1.5 text-[10.5px] uppercase tracking-[0.14em] transition-colors ${
+                      active
+                        ? "border-accent bg-accent text-accent-foreground"
+                        : "border-border text-muted-foreground hover:border-accent/50 hover:text-accent"
+                    }`}
+                  >
+                    {name === "all" ? t.all : categoryLabel(name, lang)}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-x-4">
+              {shown.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  shop={shop}
+                  onOpen={() => setSelected(product)}
+                />
+              ))}
+            </div>
+
+            <p className="mt-7 border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground">
+              {t.note}
+            </p>
+          </div>
         </div>
       </div>
+
+      <ProductDialog
+        shop={shop}
+        product={selected}
+        onClose={() => setSelected(null)}
+        onAdd={(product) => {
+          cart.add(product);
+          setSelected(null);
+          setCartOpen(true);
+        }}
+      />
+
+      <CartSheet
+        open={cartOpen}
+        onOpenChange={setCartOpen}
+        cart={cart}
+        shop={shop}
+        lang={lang}
+      />
     </section>
   );
 }
