@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { MessageCircle, MapPin, Clock } from "lucide-react";
+import { MessageCircle, MapPin, Clock, LogIn } from "lucide-react";
 import ShopCatalog from "@/components/storefront/ShopCatalog";
 import PackGallery from "@/components/storefront/PackGallery";
 import CartSheet from "@/components/storefront/CartSheet";
@@ -28,7 +28,7 @@ const COPY = {
     serviceSub: "سؤال على عطر، على هدية، ولا على التوفر؟ راسلنا على واتساب ونجاوبوك دغيا.",
     serviceCta: "تواصل معانا على واتساب",
     shopNow: "تسوق دابا",
-    ownerLogin: "إدارة المتجر",
+    ownerLogin: "دخول صاحب المتجر",
   },
   fr: {
     order: "Commander sur WhatsApp",
@@ -42,7 +42,7 @@ const COPY = {
     serviceSub: "Un parfum, un cadeau, une disponibilité ? Écrivez-nous sur WhatsApp.",
     serviceCta: "Écrire sur WhatsApp",
     shopNow: "Je découvre",
-    ownerLogin: "Gérer ma boutique",
+    ownerLogin: "Owner Login",
   },
 };
 
@@ -218,11 +218,10 @@ export default function StorefrontView({ shop, products }) {
           <Link
             to="/login"
             search={{ returnTo: `/dashboard/${shop.id}`, shop: shop.slug }}
-            className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-card px-4 py-2 text-[12px] font-medium text-foreground/85 transition-colors hover:border-accent hover:text-accent"
+            aria-label={t.ownerLogin}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3.5 py-1.5 text-[11.5px] text-muted-foreground transition-colors hover:border-accent/60 hover:text-accent"
           >
-            <span aria-hidden="true" className="text-[13px] leading-none">
-              ⚙️
-            </span>
+            <LogIn className="size-3.5" strokeWidth={1.7} aria-hidden="true" />
             {t.ownerLogin}
           </Link>
         </div>
