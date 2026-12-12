@@ -89,6 +89,9 @@
           "created_by_id": "{{user.id}}"
         },
         {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
           }
