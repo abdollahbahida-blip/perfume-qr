@@ -17,12 +17,9 @@ export const Route = createFileRoute("/_authed/dashboard/$shopId")({
   // A store owner who signs in from another boutique's link is sent to their own
   // space instead of being shown a shop they may not manage.
   loader: async ({ params }) => {
-    try {
-      return await getShopDetail({ data: { shopId: params.shopId } });
-    } catch (error) {
-      if (error?.status === 403) throw redirect({ to: "/dashboard" });
-      throw error;
-    }
+    const detail = await getShopDetail({ data: { shopId: params.shopId } });
+    if (!detail) throw redirect({ to: "/dashboard" });
+    return detail;
   },
   component: ManageShop,
 });

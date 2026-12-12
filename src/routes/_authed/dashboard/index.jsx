@@ -10,7 +10,14 @@ export const Route = createFileRoute("/_authed/dashboard/")({
   beforeLoad: ({ context }) => {
     if (context.user?.role === "admin") throw redirect({ to: "/dashboard/admin" });
   },
-  loader: () => listMyShops(),
+  // A store owner with one assigned boutique lands straight in it instead of a list.
+  loader: async ({ context }) => {
+    const shops = await listMyShops();
+    if (context.user?.role !== "admin" && shops.length === 1) {
+      throw redirect({ to: "/dashboard/$shopId", params: { shopId: shops[0].id } });
+    }
+    return shops;
+  },
   component: Overview,
 });
 

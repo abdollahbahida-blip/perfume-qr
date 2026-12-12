@@ -10,6 +10,10 @@
       "type": "string",
       "description": "Unique link segment, e.g. maison-oud"
     },
+    "owner_email": {
+      "type": "string",
+      "description": "E-mail of the store owner assigned to this boutique; drives the owner dashboard and its data isolation"
+    },
     "tagline": {
       "type": "string",
       "description": "One line under the boutique name"

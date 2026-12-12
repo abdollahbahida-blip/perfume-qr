@@ -39,7 +39,7 @@ export default function ImportStudio({ shops }) {
     if (!shopId) return undefined;
     loadShop({ data: { shopId } })
       .then((detail) => {
-        if (active) setExistingNames(detail.products.map((product) => product.name));
+        if (active) setExistingNames((detail?.products ?? []).map((product) => product.name));
       })
       .catch(() => {});
     return () => {

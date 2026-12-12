@@ -37,10 +37,20 @@ const productInput = z.object({
 
 const items = (page) => page?.items ?? (Array.isArray(page) ? page : []);
 
-async function countsByShop(base44) {
-  const result = await base44.entities.Product.aggregate({ query: {}, groupBy: "shop_id" });
+async function countsByShop(base44, shops, aggregate) {
   const map = {};
-  for (const row of result?.rows ?? []) map[row.shop_id] = row.count;
+  if (aggregate) {
+    const result = await base44.entities.Product.aggregate({ query: {}, groupBy: "shop_id" });
+    for (const row of result?.rows ?? []) map[row.shop_id] = row.count;
+    return map;
+  }
+  // A store owner's counts stay inside their own boutiques, read through their rules.
+  const counts = await Promise.all(
+    shops.map((shop) => base44.entities.Product.count({ shop_id: shop.id })),
+  );
+  shops.forEach((shop, index) => {
+    map[shop.id] = counts[index] ?? 0;
+  });
   return map;
 }
 
@@ -78,7 +88,7 @@ export const listPublicShops = createServerFn({ method: "GET" }).handler(async (
     await base44.entities.Shop.filter({ active: true }, { sort: "-created_date", limit: 120 }),
   );
   if (!shops.length) return [];
-  const counts = await countsByShop(base44);
+  const counts = await countsByShop(base44, shops, true);
   return shops.map((shop) => ({
     id: shop.id,
     name: shop.name,
@@ -119,7 +129,7 @@ export const listMyShops = createServerFn({ method: "GET" })
             ],
           };
     const shops = items(await base44.entities.Shop.filter(query, { sort: "-created_date", limit: 200 }));
-    const counts = await countsByShop(base44);
+    const counts = await countsByShop(base44, shops, context.user.role === "admin");
     return shops.map((shop) => ({ ...shop, product_count: counts[shop.id] ?? 0 }));
   });
 
@@ -128,7 +138,13 @@ export const getShopDetail = createServerFn({ method: "GET" })
   .validator(z.object({ shopId: z.string().min(1) }))
   .handler(async ({ data, context }) => {
     const base44 = context.getBase44();
-    const shop = await shopForUser(base44, context.user, data.shopId);
+    // A store owner only ever opens their own boutique. Anyone else gets null, and the
+    // route sends them back to their dashboard instead of failing the whole page.
+    const shop = await base44.entities.Shop.get(data.shopId).catch((error) => {
+      if (error?.status === 404) return null;
+      throw error;
+    });
+    if (!shop || !canManageShop(shop, context.user)) return null;
     const products = items(
       await base44.entities.Product.filter({ shop_id: shop.id }, { limit: 300 }),
     );
@@ -136,13 +152,10 @@ export const getShopDetail = createServerFn({ method: "GET" })
       await base44.entities.Category.filter({ shop_id: shop.id }, { sort: "position", limit: 100 }),
     );
 
-    const totals = await base44.entities.StoreEvent.aggregate({
-      query: { shop_id: shop.id },
-      groupBy: "type",
-    });
-    const pick = (rows, type) => (rows ?? []).find((row) => row.type === type)?.count ?? 0;
     const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    const [visits30, whatsapps30] = await Promise.all([
+    const [visits, whatsapps, visits30, whatsapps30] = await Promise.all([
+      base44.entities.StoreEvent.count({ shop_id: shop.id, type: "visit" }),
+      base44.entities.StoreEvent.count({ shop_id: shop.id, type: "whatsapp" }),
       base44.entities.StoreEvent.count({
         shop_id: shop.id,
         type: "visit",
@@ -159,12 +172,7 @@ export const getShopDetail = createServerFn({ method: "GET" })
       shop,
       products,
       categories,
-      analytics: {
-        visits: pick(totals?.rows, "visit"),
-        whatsapps: pick(totals?.rows, "whatsapp"),
-        visits30,
-        whatsapps30,
-      },
+      analytics: { visits, whatsapps, visits30, whatsapps30 },
     };
   });
 
@@ -354,7 +362,7 @@ export const listAllShops = createServerFn({ method: "GET" })
     }
     const base44 = context.getBase44();
     const shops = items(await base44.entities.Shop.list({ sort: "-created_date", limit: 300 }));
-    const counts = await countsByShop(base44);
+    const counts = await countsByShop(base44, shops, true);
     const [visits, whatsapps] = await Promise.all([
       base44.entities.StoreEvent.aggregate({ query: { type: "visit" }, groupBy: "shop_id" }),
       base44.entities.StoreEvent.aggregate({ query: { type: "whatsapp" }, groupBy: "shop_id" }),
