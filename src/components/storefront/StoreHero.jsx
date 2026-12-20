@@ -44,33 +44,42 @@ export default function StoreHero({
     <section className="store-hero relative isolate overflow-hidden border-b border-border/70">
       <div className="shell grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-16">
         <div className="text-center lg:text-start">
-          <div className="flex items-center justify-center gap-3 lg:justify-start">
-            {shop.logo_url ? (
+          {obsidian && shop.logo_url ? (
+            <div className="flex flex-col items-center lg:items-start">
               <Image
                 src={shop.logo_url}
                 alt={shop.name}
-                className={
-                  obsidian
-                    ? "h-14 w-auto max-w-[220px] shrink-0 object-contain"
-                    : "size-12 shrink-0 rounded-full border border-accent/40 object-cover"
-                }
+                loading="eager"
+                className="h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] lg:max-w-[400px]"
               />
-            ) : (
-              <span className="grid size-12 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-lg text-accent">
-                {shop.name.slice(0, 1)}
-              </span>
-            )}
-            <div className="text-start">
-              {obsidian && shop.logo_url ? null : (
-                <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
-                  {shop.name}
-                </p>
-              )}
-              <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+              <div className="lux-rule mt-5 w-28" />
+              <p className="mt-3 text-[11.5px] tracking-[0.16em] text-muted-foreground">
                 {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
               </p>
             </div>
-          </div>
+          ) : (
+            <div className="flex items-center justify-center gap-3 lg:justify-start">
+              {shop.logo_url ? (
+                <Image
+                  src={shop.logo_url}
+                  alt={shop.name}
+                  className="size-12 shrink-0 rounded-full border border-accent/40 object-cover"
+                />
+              ) : (
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-lg text-accent">
+                  {shop.name.slice(0, 1)}
+                </span>
+              )}
+              <div className="text-start">
+                <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
+                  {shop.name}
+                </p>
+                <p className="mt-0.5 text-[11.5px] text-muted-foreground">
+                  {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
+                </p>
+              </div>
+            </div>
+          )}
 
           <h1 className="mt-6 text-[33px] leading-[1.28] text-foreground sm:text-[42px] lg:text-[54px]">
             {t.title}
@@ -123,7 +132,9 @@ export default function StoreHero({
                 src={heroImage}
                 alt={shop.name}
                 loading="eager"
-                className="h-[330px] w-full object-cover sm:h-[400px] lg:h-[480px]"
+                className={`h-[330px] w-full sm:h-[400px] lg:h-[480px] ${
+                  obsidian ? "object-contain p-4" : "object-cover"
+                }`}
               />
             ) : (
               <div className="grid h-[330px] w-full place-items-center bg-gradient-to-b from-secondary to-card sm:h-[400px] lg:h-[480px]">

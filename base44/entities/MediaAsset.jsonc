@@ -1,0 +1,111 @@
+{
+  "name": "MediaAsset",
+  "type": "object",
+  "properties": {
+    "shop_id": {
+      "type": "string",
+      "description": "The boutique this photograph belongs to"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Owner of the parent boutique; mirrors Shop.owner_email for row-level isolation"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "Public URL of the original photograph, never modified or discarded"
+    },
+    "label": {
+      "type": "string",
+      "description": "What the photograph shows, as read on the product"
+    },
+    "collection": {
+      "type": "string",
+      "enum": [
+        "G\u00e9n\u00e9rique",
+        "Collection Priv\u00e9e",
+        "Packs & Coffrets",
+        "Logo",
+        "Non class\u00e9"
+      ],
+      "enumColors": [
+        "gray",
+        "purple",
+        "yellow",
+        "blue",
+        "red"
+      ],
+      "default": "Non class\u00e9",
+      "description": "Collection the photograph is filed under"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "assigned",
+        "unassigned",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "unassigned",
+      "description": "assigned = linked to a product, unassigned = waiting for review, failed = could not be processed"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Product the photograph is displayed on, when assigned"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Name of the assigned product, for a readable library"
+    },
+    "note": {
+      "type": "string",
+      "description": "Why an image is unassigned or failed"
+    }
+  },
+  "required": [
+    "shop_id",
+    "file_url"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

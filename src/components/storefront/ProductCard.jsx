@@ -29,16 +29,14 @@ export default function ProductCard({ product, shop, onOpen }) {
 
   return (
     <article className="store-card group flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-secondary">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-card">
         {product.image_url ? (
           <Image
             src={product.image_url}
             alt={product.name}
             loading="lazy"
-            fittingType={product.is_pack ? "fit" : "fill"}
-            className={`h-full w-full transition-transform duration-[900ms] ease-out group-hover:scale-[1.06] ${
-              product.is_pack ? "object-contain p-1.5" : "object-cover"
-            }`}
+            fittingType="fit"
+            className="h-full w-full object-contain p-2 transition-transform duration-[900ms] ease-out group-hover:scale-[1.04] md:p-3"
           />
         ) : (
           <div className="grid h-full place-items-center font-heading text-4xl text-muted-foreground/40">

@@ -24,7 +24,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
 
   return (
     <header className="sticky top-0 z-30 border-b border-border/80 bg-background/92 backdrop-blur-md">
-      <div className="shell flex h-[60px] items-center justify-between gap-3">
+      <div className="shell flex h-[70px] items-center justify-between gap-3 md:h-[86px]">
         <button
           type="button"
           onClick={() => onPick("all")}
@@ -36,7 +36,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
               alt={shop.name}
               className={
                 obsidian
-                  ? "h-9 w-auto max-w-[130px] shrink-0 object-contain"
+                  ? "h-11 w-auto max-w-[150px] shrink-0 object-contain sm:h-14 sm:max-w-[190px]"
                   : "size-9 shrink-0 rounded-full border border-accent/40 object-cover"
               }
             />

@@ -32,7 +32,9 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         dir={lang === "fr" ? "ltr" : "rtl"}
-        className={`store-luxe max-h-[92vh] overflow-y-auto rounded-sm border-border bg-background text-foreground sm:max-w-2xl ${
+        className={`${
+          shop?.theme === "obsidian" ? "store-obsidian" : "store-luxe"
+        } max-h-[92vh] overflow-y-auto rounded-sm border-border bg-background text-foreground sm:max-w-3xl ${
           lang === "fr" ? "lang-ltr font-body" : "font-body"
         }`}
       >
@@ -43,8 +45,8 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
                 <Image
                   src={product.image_url}
                   alt={product.name}
-                  fittingType={product.is_pack ? "fit" : "fill"}
-                  className={`h-full w-full ${product.is_pack ? "object-contain p-1.5" : "object-cover"}`}
+                  fittingType="fit"
+                  className="h-full w-full object-contain p-3"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center">
