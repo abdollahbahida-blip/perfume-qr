@@ -112,7 +112,10 @@ export const getStorefront = createServerFn({ method: "GET" })
     const products = items(
       await base44.entities.Product.filter({ shop_id: shop.id }, { limit: 300 }),
     );
-    return { shop, products };
+    const categories = items(
+      await base44.entities.Category.filter({ shop_id: shop.id }, { sort: "position", limit: 100 }),
+    );
+    return { shop, products, categories };
   });
 
 export const listMyShops = createServerFn({ method: "GET" })

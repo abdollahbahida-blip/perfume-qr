@@ -49,7 +49,9 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         dir={lang === "fr" ? "ltr" : "rtl"}
-        className={`store-luxe flex w-full flex-col border-border bg-background text-foreground sm:max-w-md ${
+        className={`${
+          shop.theme === "obsidian" ? "store-obsidian" : "store-luxe"
+        } flex w-full flex-col border-border bg-background text-foreground sm:max-w-md ${
           lang === "fr" ? "lang-ltr font-body" : "font-body"
         }`}
       >

@@ -58,5 +58,7 @@ function Storefront() {
     );
   }
 
-  return <StorefrontView shop={data.shop} products={data.products} />;
+  return (
+    <StorefrontView shop={data.shop} products={data.products} categories={data.categories ?? []} />
+  );
 }

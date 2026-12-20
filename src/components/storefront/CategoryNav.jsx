@@ -19,7 +19,7 @@ const COPY = {
   },
 };
 
-export default function CategoryNav({ items, active, onPick }) {
+export default function CategoryNav({ items, active, onPick, heading, subheading }) {
   const { lang } = useLang();
   const t = COPY[lang];
   if (!items.length) return null;
@@ -28,12 +28,18 @@ export default function CategoryNav({ items, active, onPick }) {
     <section id="collections" className="shell scroll-mt-28 py-12 md:py-20">
       <div className="flex flex-col items-center text-center">
         <p className="lux-eyebrow">{t.eyebrow}</p>
-        <h2 className="mt-2.5 text-3xl text-foreground md:text-[42px]">{t.title}</h2>
+        <h2 className="mt-2.5 text-3xl text-foreground md:text-[42px]">{heading || t.title}</h2>
         <div className="lux-rule mt-4 w-20" />
-        <p className="mt-3.5 max-w-sm text-[12.5px] leading-relaxed text-muted-foreground">{t.sub}</p>
+        <p className="mt-3.5 max-w-md text-[12.5px] leading-relaxed text-muted-foreground">
+          {subheading || t.sub}
+        </p>
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10">
+      <div
+        className={`mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 ${
+          items.length > 2 ? "lg:grid-cols-3" : ""
+        }`}
+      >
         {items.map((item) => {
           const selected = active === item.name;
           const feminine = /femme/i.test(item.name);

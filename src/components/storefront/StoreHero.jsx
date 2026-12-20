@@ -38,6 +38,7 @@ export default function StoreHero({
 }) {
   const { lang } = useLang();
   const t = COPY[lang];
+  const obsidian = shop.theme === "obsidian";
 
   return (
     <section className="store-hero relative isolate overflow-hidden border-b border-border/70">
@@ -48,7 +49,11 @@ export default function StoreHero({
               <Image
                 src={shop.logo_url}
                 alt={shop.name}
-                className="size-12 shrink-0 rounded-full border border-accent/40 object-cover"
+                className={
+                  obsidian
+                    ? "h-14 w-auto max-w-[220px] shrink-0 object-contain"
+                    : "size-12 shrink-0 rounded-full border border-accent/40 object-cover"
+                }
               />
             ) : (
               <span className="grid size-12 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-lg text-accent">
@@ -56,9 +61,11 @@ export default function StoreHero({
               </span>
             )}
             <div className="text-start">
-              <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
-                {shop.name}
-              </p>
+              {obsidian && shop.logo_url ? null : (
+                <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
+                  {shop.name}
+                </p>
+              )}
               <p className="mt-0.5 text-[11.5px] text-muted-foreground">
                 {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
               </p>

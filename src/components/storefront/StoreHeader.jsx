@@ -9,8 +9,10 @@ const NAV = [
   { family: "Parfums Femme", ar: "نسائي", fr: "Femme" },
 ];
 
-export default function StoreHeader({ shop, cartCount, onCart, onPick, active = "all" }) {
+export default function StoreHeader({ shop, cartCount, onCart, onPick, active = "all", nav = null }) {
   const { lang } = useLang();
+  const obsidian = shop.theme === "obsidian";
+  const items = nav ?? NAV.map((item) => ({ key: item.family, label: item[lang] }));
   const greeting = waLink(shop.whatsapp_number, orderMessage(shop, null, lang));
 
   const chip = (selected) =>
@@ -32,39 +34,47 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
             <Image
               src={shop.logo_url}
               alt={shop.name}
-              className="size-9 shrink-0 rounded-full border border-accent/40 object-cover"
+              className={
+                obsidian
+                  ? "h-9 w-auto max-w-[130px] shrink-0 object-contain"
+                  : "size-9 shrink-0 rounded-full border border-accent/40 object-cover"
+              }
             />
           ) : (
             <span className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/40 font-heading text-base text-accent">
               {shop.name.slice(0, 1)}
             </span>
           )}
-          <span className="truncate font-heading text-[16px] leading-none tracking-[0.1em]">
-            {shop.name}
-          </span>
+          {obsidian && shop.logo_url ? null : (
+            <span className="truncate font-heading text-[16px] leading-none tracking-[0.1em]">
+              {shop.name}
+            </span>
+          )}
         </button>
 
         <nav className="hidden items-center gap-7 lg:flex">
-          {NAV.map((item) => (
+          {items.map((item) => (
             <button
-              key={item.family}
+              key={item.key}
               type="button"
-              onClick={() => onPick(item.family)}
+              onClick={() => onPick(item.key)}
               className={`cursor-pointer border-b pb-1 text-[11.5px] transition-colors duration-300 ${
-                active === item.family
+                active === item.key
                   ? "border-accent text-accent"
                   : "border-transparent text-muted-foreground hover:text-accent"
               }`}
             >
-              {item[lang]}
+              {item.label}
             </button>
           ))}
-          <a
-            href="#coffrets"
-            className="border-b border-transparent pb-1 text-[11.5px] text-muted-foreground transition-colors duration-300 hover:text-accent"
-          >
-            {lang === "ar" ? "العلب" : "Coffrets"}
-          </a>
+          {nav ? null : (
+            <a
+              href="#coffrets"
+              className="border-b border-transparent pb-1 text-[11.5px] text-muted-foreground transition-colors duration-300 hover:text-accent"
+            >
+              {lang === "ar" ? "العلب" : "Coffrets"}
+            </a>
+          )}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -94,19 +104,21 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
       </div>
 
       <div className="shell store-no-scrollbar flex items-center gap-2 overflow-x-auto pb-2.5 lg:hidden">
-        {NAV.map((item) => (
+        {items.map((item) => (
           <button
-            key={item.family}
+            key={item.key}
             type="button"
-            onClick={() => onPick(item.family)}
-            className={chip(active === item.family)}
+            onClick={() => onPick(item.key)}
+            className={chip(active === item.key)}
           >
-            {item[lang]}
+            {item.label}
           </button>
         ))}
-        <a href="#coffrets" className={chip(false)}>
-          {lang === "ar" ? "العلب" : "Coffrets"}
-        </a>
+        {nav ? null : (
+          <a href="#coffrets" className={chip(false)}>
+            {lang === "ar" ? "العلب" : "Coffrets"}
+          </a>
+        )}
       </div>
     </header>
   );

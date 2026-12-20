@@ -46,12 +46,20 @@ const COPY = {
   },
 };
 
-const GENDERS = ["Parfums Homme", "Parfums Femme"];
+const LEGACY_COLLECTIONS = ["Parfums Homme", "Parfums Femme"];
 
-export default function StorefrontView({ shop, products }) {
+export default function StorefrontView({ shop, products, categories = [] }) {
   const { lang } = useLang();
   const t = COPY[lang];
   const { dir, className } = dirProps(lang);
+  // Curated boutiques (YP PARFUMES) run their own collection shelves; every other
+  // boutique keeps the classic Homme / Femme presentation.
+  const obsidian = shop.theme === "obsidian";
+  const themeClass = obsidian ? "store-obsidian" : "store-luxe";
+  const collectionNames =
+    obsidian && categories.length
+      ? categories.map((category) => category.name)
+      : LEGACY_COLLECTIONS;
   const cart = useCart(shop.slug);
   const [cartOpen, setCartOpen] = useState(false);
   const [family, setFamily] = useState("all");
@@ -91,7 +99,7 @@ export default function StorefrontView({ shop, products }) {
 
   const collections = useMemo(
     () =>
-      GENDERS.map((name) => {
+      collectionNames.map((name) => {
         const items = products.filter(
           (product) => !product.is_pack && product.family === name,
         );
@@ -100,7 +108,7 @@ export default function StorefrontView({ shop, products }) {
           items.find((product) => product.image_url);
         return { name, count: items.length, image: photo?.image_url ?? "" };
       }).filter((collection) => collection.count > 0),
-    [products],
+    [products, collectionNames],
   );
 
   const scrollTo = (id) => {
@@ -115,13 +123,21 @@ export default function StorefrontView({ shop, products }) {
   };
 
   return (
-    <div dir={dir} className={`store-luxe min-h-screen bg-background font-body text-foreground ${className}`}>
+    <div dir={dir} className={`${themeClass} min-h-screen bg-background font-body text-foreground ${className}`}>
       <StoreHeader
         shop={shop}
         cartCount={cart.count}
         onCart={() => setCartOpen(true)}
         onPick={pickFamily}
         active={family}
+        nav={
+          obsidian
+            ? [
+                { key: "all", label: lang === "ar" ? "الكل" : "Tout" },
+                ...collectionNames.map((name) => ({ key: name, label: name })),
+              ]
+            : null
+        }
       />
 
       <StoreHero
@@ -136,7 +152,19 @@ export default function StorefrontView({ shop, products }) {
 
       <TrustStrip />
 
-      <CategoryNav items={collections} active={family} onPick={pickFamily} />
+      <CategoryNav
+        items={collections}
+        active={family}
+        onPick={pickFamily}
+        heading={obsidian ? (lang === "ar" ? "ثلاث مجموعات" : "Trois collections") : undefined}
+        subheading={
+          obsidian
+            ? lang === "ar"
+              ? "الجنيريك، الكوليكسيون بريفي، والباكيات: كل واحدة بعالمها."
+              : "Générique, Collection Privée, Packs & Coffrets — trois univers distincts."
+            : undefined
+        }
+      />
 
       <section id="catalogue" className="shell scroll-mt-28 border-t border-border/70 pt-12 md:pt-16">
         <div className="flex flex-col items-center pb-8 text-center">
