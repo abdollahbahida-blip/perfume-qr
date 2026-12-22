@@ -86,7 +86,7 @@ export default function StoreHero({
           </h1>
           <div className="lux-rule mx-auto mt-5 w-24 lg:mx-0" />
           <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-[1.95] text-muted-foreground lg:mx-0">
-            {t.sub}
+            {shop.tagline || t.sub}
           </p>
 
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">

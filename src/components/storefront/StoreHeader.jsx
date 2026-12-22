@@ -37,7 +37,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
               alt={shop.name}
               className={
                 obsidian
-                  ? "h-11 w-auto max-w-[150px] shrink-0 object-contain sm:h-14 sm:max-w-[190px]"
+                  ? "h-12 w-auto max-w-[150px] shrink-0 object-contain sm:h-16 sm:max-w-[190px]"
                   : "size-9 shrink-0 rounded-full border border-accent/40 object-cover"
               }
             />
