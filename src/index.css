@@ -258,6 +258,12 @@
     overflow: hidden;
   }
 
+  /* Product photography surface: pure white so a white studio shot blends
+     into its frame with no dark band around it. */
+  .store-photo-surface {
+    background: #ffffff;
+  }
+
   .store-btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-7 text-[12.5px] font-medium;
     min-height: 46px;

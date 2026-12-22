@@ -40,7 +40,7 @@ export default function PackGallery({ shop, packs, onAdd }) {
             onClick={() => setSelected(pack)}
             className="group flex flex-col text-start"
           >
-            <span className="store-card relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-card">
+            <span className="store-photo-surface relative block aspect-[4/5] w-full overflow-hidden rounded-sm">
               <Image
                 src={pack.image_url}
                 alt={pack.name}

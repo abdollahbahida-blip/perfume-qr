@@ -29,7 +29,7 @@ export default function ProductCard({ product, shop, onOpen }) {
 
   return (
     <article className="store-card group flex h-full flex-col overflow-hidden">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-card">
+      <div className="store-photo-surface relative aspect-[4/5] w-full overflow-hidden">
         {product.image_url ? (
           <Image
             src={product.image_url}
