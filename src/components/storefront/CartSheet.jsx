@@ -76,14 +76,9 @@ export default function CartSheet({ open, onOpenChange, cart, shop, lang }) {
                 key={item.id}
                 className="flex items-center gap-3 rounded-sm border border-border bg-card p-2.5"
               >
-                <div className="store-arch h-16 w-14 shrink-0 overflow-hidden border border-accent/35 bg-secondary">
+                <div className="h-16 w-14 shrink-0 overflow-hidden rounded-sm border border-border bg-secondary">
                   {item.image_url ? (
-                    <Image
-                      src={item.image_url}
-                      alt=""
-                      fittingType="fit"
-                      className="h-full w-full object-contain p-1"
-                    />
+                    <Image src={item.image_url} alt="" className="h-full w-full object-cover" />
                   ) : null}
                 </div>
 

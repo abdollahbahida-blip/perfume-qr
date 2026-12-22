@@ -29,63 +29,57 @@ export default function ProductCard({ product, shop, onOpen }) {
 
   return (
     <article className="store-card group flex h-full flex-col overflow-hidden">
-      <div className="p-2 md:p-2.5">
-        <div className="store-arch relative aspect-[4/5] w-full overflow-hidden border border-accent/35 bg-secondary">
-          {product.image_url ? (
-            <Image
-              src={product.image_url}
-              alt={product.name}
-              loading="lazy"
-              fittingType="fit"
-              className="h-full w-full object-contain p-2 transition-transform duration-[900ms] ease-out group-hover:scale-[1.04] md:p-3"
-            />
-          ) : (
-            <div className="grid h-full place-items-center font-heading text-4xl text-muted-foreground/40">
-              {product.name.slice(0, 1)}
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={onOpen}
-            aria-label={product.name}
-            className="absolute inset-0 cursor-pointer"
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-card">
+        {product.image_url ? (
+          <Image
+            src={product.image_url}
+            alt={product.name}
+            loading="lazy"
+            fittingType="fit"
+            className="h-full w-full object-contain p-2 transition-transform duration-[900ms] ease-out group-hover:scale-[1.04] md:p-3"
           />
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-          <span className="pointer-events-none absolute inset-0 grid place-items-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-card/95 px-3 py-1.5 text-[10px] text-accent">
-              <Eye className="size-3" strokeWidth={1.7} />
-              {t.view}
-            </span>
-          </span>
-
-          <div
-            className={`pointer-events-none absolute inset-x-0 flex items-end justify-between gap-2 px-2 ${
-              product.in_stock === false ? "bottom-9" : "bottom-2"
-            }`}
-          >
-            {product.best_seller ? (
-              <span className="rounded-full bg-accent px-2.5 py-1 text-[9.5px] font-medium text-accent-foreground">
-                {t.best}
-              </span>
-            ) : (
-              <span />
-            )}
-            {product.new_arrival ? (
-              <span className="rounded-full border border-accent/50 bg-card/90 px-2 py-1 text-[9.5px] text-accent">
-                {t.fresh}
-              </span>
-            ) : null}
+        ) : (
+          <div className="grid h-full place-items-center font-heading text-4xl text-muted-foreground/40">
+            {product.name.slice(0, 1)}
           </div>
+        )}
 
-          {product.in_stock === false ? (
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-primary/90 py-1.5 text-center text-[10px] text-primary-foreground">
-              {t.soldOut}
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={product.name}
+          className="absolute inset-0 cursor-pointer"
+        />
+
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+        <span className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center opacity-0 transition-all duration-500 group-hover:opacity-100">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-card/95 px-3 py-1.5 text-[10px] text-accent">
+            <Eye className="size-3" strokeWidth={1.7} />
+            {t.view}
+          </span>
+        </span>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2">
+          {product.best_seller ? (
+            <span className="rounded-full bg-accent px-2.5 py-1 text-[9.5px] font-medium text-accent-foreground">
+              {t.best}
+            </span>
+          ) : (
+            <span />
+          )}
+          {product.new_arrival ? (
+            <span className="rounded-full border border-accent/50 bg-card/90 px-2 py-1 text-[9.5px] text-accent">
+              {t.fresh}
             </span>
           ) : null}
         </div>
+
+        {product.in_stock === false ? (
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-primary/90 py-1.5 text-center text-[10px] text-primary-foreground">
+            {t.soldOut}
+          </span>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-3 md:p-4">

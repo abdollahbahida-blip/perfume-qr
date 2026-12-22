@@ -40,16 +40,14 @@ export default function PackGallery({ shop, packs, onAdd }) {
             onClick={() => setSelected(pack)}
             className="group flex flex-col text-start"
           >
-            <span className="store-card block p-2">
-              <span className="store-arch relative block aspect-[4/5] w-full overflow-hidden border border-accent/35 bg-secondary">
-                <Image
-                  src={pack.image_url}
-                  alt={pack.name}
-                  loading="lazy"
-                  fittingType="fit"
-                  className="h-full w-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </span>
+            <span className="store-card relative block aspect-[4/5] w-full overflow-hidden rounded-sm bg-card">
+              <Image
+                src={pack.image_url}
+                alt={pack.name}
+                loading="lazy"
+                fittingType="fit"
+                className="h-full w-full object-contain p-2 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
             </span>
             <span className="mt-2.5 block truncate text-[10px] text-accent">
               {pack.brand || t.eyebrow}
