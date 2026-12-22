@@ -40,7 +40,7 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
       >
         {product ? (
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
-            <div className="store-photo-surface relative aspect-[4/5] overflow-hidden rounded-sm border border-border">
+            <div className="store-photo-surface relative aspect-[4/5] overflow-hidden rounded-sm">
               {product.image_url ? (
                 <Image
                   src={product.image_url}

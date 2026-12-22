@@ -126,7 +126,7 @@ export default function StoreHero({
         </div>
 
         <div className="relative mx-auto w-full max-w-[380px] pb-6 lg:max-w-[420px]">
-          <div className="store-photo-surface relative overflow-hidden rounded-sm shadow-[0_40px_90px_-50px_hsl(24_30%_18%/0.8)]">
+          <div className="store-photo-surface relative overflow-hidden rounded-sm">
             {heroImage ? (
               <Image
                 src={heroImage}
