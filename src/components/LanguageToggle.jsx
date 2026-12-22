@@ -1,32 +1,40 @@
 import { useLang } from "@/lib/i18n";
 
+const OPTIONS = [
+  { code: "ar", label: "العربية" },
+  { code: "fr", label: "Français" },
+];
+
+// Elegant bilingual selector: two segments inside one pill, in the current
+// theme's gold accent. Switching is instant (no reload) and remembered.
 export default function LanguageToggle({ className = "" }) {
   const { lang, setLang } = useLang();
 
-  const base = "px-2.5 py-1 text-[11.5px] transition-colors rounded-full";
-  const active = "bg-primary text-primary-foreground";
-  const idle = "text-muted-foreground hover:text-foreground";
-
   return (
     <div
-      className={`inline-flex items-center gap-0.5 rounded-full border border-border p-0.5 ${className}`}
+      role="group"
+      aria-label="Langue / اللغة"
+      className={`inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border bg-card/70 p-0.5 ${className}`}
     >
-      <button
-        type="button"
-        onClick={() => setLang("ar")}
-        aria-pressed={lang === "ar"}
-        className={`${base} ${lang === "ar" ? active : idle}`}
-      >
-        العربية
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang("fr")}
-        aria-pressed={lang === "fr"}
-        className={`${base} ${lang === "fr" ? active : idle}`}
-      >
-        Français
-      </button>
+      {OPTIONS.map((option) => {
+        const active = lang === option.code;
+        return (
+          <button
+            key={option.code}
+            type="button"
+            onClick={() => setLang(option.code)}
+            aria-pressed={active}
+            lang={option.code}
+            className={`cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-[10.5px] transition-colors duration-300 sm:text-[11.5px] ${
+              active
+                ? "bg-accent text-accent-foreground"
+                : "text-muted-foreground hover:text-accent"
+            }`}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

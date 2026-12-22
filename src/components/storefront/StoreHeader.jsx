@@ -2,6 +2,7 @@ import { MessageCircle, ShoppingBag } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { useLang } from "@/lib/i18n";
+import LanguageToggle from "@/components/LanguageToggle";
 
 const NAV = [
   { family: "all", ar: "الكل", fr: "Tout" },
@@ -78,6 +79,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageToggle />
           <button
             type="button"
             onClick={onCart}
@@ -98,7 +100,7 @@ export default function StoreHeader({ shop, cartCount, onCart, onPick, active = 
             className="hidden items-center gap-2 rounded-full border border-accent/50 bg-card/70 px-4 py-2 text-[11.5px] text-accent transition-colors duration-300 hover:bg-accent hover:text-accent-foreground sm:inline-flex"
           >
             <MessageCircle className="size-3.5" strokeWidth={1.8} />
-            واتساب
+            {lang === "ar" ? "واتساب" : "WhatsApp"}
           </a>
         </div>
       </div>
