@@ -39,6 +39,7 @@ export default function StoreHero({
   const { lang } = useLang();
   const t = COPY[lang];
   const obsidian = shop.theme === "obsidian";
+  const meta = [shop.city, shop.hours].filter(Boolean).join(" · ");
 
   return (
     <section className="store-hero relative isolate overflow-hidden border-b border-border/70">
@@ -53,9 +54,11 @@ export default function StoreHero({
                 className="h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] lg:max-w-[400px]"
               />
               <div className="lux-rule mt-5 w-28" />
-              <p className="mt-3 text-[11.5px] tracking-[0.16em] text-muted-foreground">
-                {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
-              </p>
+              {meta ? (
+                <p className="mt-3 text-[11.5px] tracking-[0.16em] text-muted-foreground">
+                  {meta}
+                </p>
+              ) : null}
             </div>
           ) : (
             <div className="flex items-center justify-center gap-3 lg:justify-start">
@@ -74,9 +77,9 @@ export default function StoreHero({
                 <p className="font-heading text-[16px] leading-tight tracking-[0.1em] text-foreground">
                   {shop.name}
                 </p>
-                <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-                  {[shop.city, shop.hours].filter(Boolean).join(" · ") || t.eyebrow}
-                </p>
+                {meta ? (
+                  <p className="mt-0.5 text-[11.5px] text-muted-foreground">{meta}</p>
+                ) : null}
               </div>
             </div>
           )}
