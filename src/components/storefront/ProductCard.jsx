@@ -28,7 +28,7 @@ export default function ProductCard({ product, shop, onOpen }) {
   const hasPrice = Number.isFinite(amount) && amount > 0;
 
   return (
-    <article className="store-card group flex h-full flex-col overflow-hidden">
+    <article className="group flex h-full flex-col overflow-hidden bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-38px_hsl(24_30%_18%/0.55)]">
       <div className="store-photo-surface relative aspect-[4/5] w-full overflow-hidden">
         {product.image_url ? (
           <Image
