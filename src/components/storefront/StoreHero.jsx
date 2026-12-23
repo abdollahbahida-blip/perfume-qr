@@ -40,6 +40,7 @@ export default function StoreHero({
   const t = COPY[lang];
   const obsidian = shop.theme === "obsidian";
   const meta = [shop.city, shop.hours].filter(Boolean).join(" · ");
+  const [hookLead, hookTail] = shop.tagline ? shop.tagline.split("…") : [];
 
   return (
     <section className="store-hero relative isolate overflow-hidden border-b border-border/70">
@@ -85,11 +86,16 @@ export default function StoreHero({
           )}
 
           <h1 className="mt-6 text-[33px] leading-[1.28] text-foreground sm:text-[42px] lg:text-[54px]">
-            {t.title}
+            {hookLead || t.title}
+            {hookTail ? (
+              <span className="mt-2 block text-[0.58em] leading-[1.4] text-accent">
+                {hookTail.trim()}
+              </span>
+            ) : null}
           </h1>
           <div className="lux-rule mx-auto mt-5 w-24 lg:mx-0" />
           <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-[1.95] text-muted-foreground lg:mx-0">
-            {shop.tagline || t.sub}
+            {t.sub}
           </p>
 
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
