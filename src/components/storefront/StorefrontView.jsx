@@ -12,7 +12,7 @@ import TrustStrip from "@/components/storefront/TrustStrip";
 import { useCart } from "@/hooks/useCart";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { recordStoreEvent } from "@/lib/server-fns";
-import { dirProps, useLang } from "@/lib/i18n";
+import { categoryLabel, dirProps, useLang } from "@/lib/i18n";
 import { trackLead } from "@/components/MetaPixel";
 
 const COPY = {
@@ -134,7 +134,10 @@ export default function StorefrontView({ shop, products, categories = [] }) {
           obsidian
             ? [
                 { key: "all", label: lang === "ar" ? "الكل" : "Tout" },
-                ...collectionNames.map((name) => ({ key: name, label: name })),
+                ...collectionNames.map((name) => ({
+                  key: name,
+                  label: categoryLabel(name, lang),
+                })),
               ]
             : null
         }
@@ -156,12 +159,18 @@ export default function StorefrontView({ shop, products, categories = [] }) {
         items={collections}
         active={family}
         onPick={pickFamily}
-        heading={obsidian ? (lang === "ar" ? "ثلاث مجموعات" : "Trois collections") : undefined}
+        heading={
+          obsidian
+            ? lang === "ar"
+              ? `${collections.length} مجموعات`
+              : `${collections.length} collections`
+            : undefined
+        }
         subheading={
           obsidian
             ? lang === "ar"
-              ? "الجنيريك، الكوليكسيون بريفي، والباكيات: كل واحدة بعالمها."
-              : "Générique, Collection Privée, Packs & Coffrets — trois univers distincts."
+              ? "عطور نسائية، عطور رجالية، كوليكسيون بريفي والباكيات: كل واحدة بعالمها."
+              : "Parfums Femme, Parfums Homme, Collection Privée et Packs — chaque univers à part."
             : undefined
         }
       />

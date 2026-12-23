@@ -28,7 +28,7 @@ const COPY = {
   },
 };
 
-const ORDER = ["Parfums Homme", "Parfums Femme"];
+const ORDER = ["Parfums Homme", "Parfums Femme", "Parfums Mixte"];
 
 export default function ShopCatalog({ shop, products, onAdd, family = "all", onFamily = () => {} }) {
   const { lang } = useLang();
