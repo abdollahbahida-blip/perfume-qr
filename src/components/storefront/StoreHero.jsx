@@ -4,9 +4,6 @@ import { useLang } from "@/lib/i18n";
 
 const COPY = {
   ar: {
-    eyebrow: "دار عطور",
-    title: "لقى العطر اللي كيمثلك",
-    sub: "كتالوج كامل ديال العطور، مصور واحد بواحد. عيّن اللي عجبك وأمر مباشرة على واتساب، بلا تسجيل وبلا تعقيد.",
     shop: "تسوق دابا",
     discover: "اكتشف العطور",
     order: "اطلب على واتساب",
@@ -15,9 +12,6 @@ const COPY = {
     chosen: "مختار من الدار",
   },
   fr: {
-    eyebrow: "Maison de parfum",
-    title: "Trouvez le parfum qui vous ressemble",
-    sub: "Un catalogue complet, chaque parfum photographié un par un. Choisissez, puis commandez sur WhatsApp.",
     shop: "Je découvre",
     discover: "Explorer les parfums",
     order: "Commander sur WhatsApp",
@@ -85,18 +79,15 @@ export default function StoreHero({
             </div>
           )}
 
-          <h1 className="mt-6 text-[33px] leading-[1.28] text-foreground sm:text-[42px] lg:text-[54px]">
-            {hookLead || t.title}
+          <h1 className="mt-6 text-balance text-[31px] leading-[1.32] text-foreground sm:text-[40px] lg:text-[50px]">
+            {hookLead || shop.name}
             {hookTail ? (
-              <span className="mt-2 block text-[0.58em] leading-[1.4] text-accent">
+              <span className="mt-2.5 block text-[0.6em] leading-[1.4] text-accent">
                 {hookTail.trim()}
               </span>
             ) : null}
           </h1>
-          <div className="lux-rule mx-auto mt-5 w-24 lg:mx-0" />
-          <p className="mx-auto mt-5 max-w-md text-[13.5px] leading-[1.95] text-muted-foreground lg:mx-0">
-            {t.sub}
-          </p>
+          <div className="lux-rule mx-auto mt-6 w-24 lg:mx-0" />
 
           <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:justify-center lg:justify-start">
             <button type="button" onClick={onShop} className="store-btn store-btn-primary w-full sm:w-auto">
