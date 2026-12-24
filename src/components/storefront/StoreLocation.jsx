@@ -42,7 +42,18 @@ export default function StoreLocation({ shop }) {
             {place ? (
               <p className="flex items-center justify-center gap-2 lg:justify-start">
                 <MapPin className="size-4 shrink-0 text-accent" strokeWidth={1.7} />
-                <span>{place}</span>
+                {shop.map_url ? (
+                  <a
+                    href={shop.map_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent"
+                  >
+                    {place}
+                  </a>
+                ) : (
+                  <span>{place}</span>
+                )}
               </p>
             ) : null}
             {shop.hours ? (
@@ -71,14 +82,28 @@ export default function StoreLocation({ shop }) {
         </div>
 
         {place ? (
-          <div className="store-card overflow-hidden rounded-sm p-0">
+          <div className="store-card group relative overflow-hidden rounded-sm p-0">
             <iframe
               title={t.mapTitle}
               src={embed}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[260px] w-full border-0 sm:h-[320px] lg:h-full lg:min-h-[340px]"
+              className="pointer-events-none h-[260px] w-full border-0 sm:h-[320px] lg:h-full lg:min-h-[340px]"
             />
+            {shop.map_url ? (
+              <a
+                href={shop.map_url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t.cta}
+                className="absolute inset-0 flex items-end justify-center bg-foreground/0 p-4 transition-colors duration-300 group-hover:bg-foreground/10"
+              >
+                <span className="store-btn store-btn-primary pointer-events-none px-5 text-[12px] shadow-[0_18px_40px_-20px_hsl(24_30%_12%/0.7)]">
+                  <Navigation className="size-3.5" strokeWidth={1.8} />
+                  {t.cta}
+                </span>
+              </a>
+            ) : null}
           </div>
         ) : null}
       </div>
