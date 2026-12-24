@@ -5,14 +5,12 @@ const COPY = {
   ar: {
     eyebrow: "الموقع",
     title: "فين تلقانا",
-    note: "دخل شوف العطور على الطبيعة، ونصاحبك يخدمك بكل سرور.",
     cta: "افتح فالخريطة",
     mapTitle: "موقع البوتيك على الخريطة",
   },
   fr: {
     eyebrow: "Nous trouver",
     title: "Où nous trouver",
-    note: "Passez découvrir les parfums en boutique, vous serez reçu avec plaisir.",
     cta: "Ouvrir dans Google Maps",
     mapTitle: "Emplacement de la boutique sur la carte",
   },
@@ -63,10 +61,6 @@ export default function StoreLocation({ shop }) {
               </p>
             ) : null}
           </div>
-
-          <p className="mt-4 max-w-md text-[12.5px] leading-relaxed text-muted-foreground lg:mx-0 mx-auto">
-            {t.note}
-          </p>
 
           {shop.map_url ? (
             <a
