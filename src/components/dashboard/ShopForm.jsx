@@ -16,6 +16,7 @@ const EMPTY = {
   city: "",
   address: "",
   hours: "",
+  map_url: "",
   instagram: "",
   currency: "MAD",
   active: true,
@@ -161,6 +162,14 @@ export default function ShopForm({ initial, onSubmit, saving, submitLabel, showS
               value={values.hours}
               onChange={set("hours")}
               placeholder="9H — 21H"
+              className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+            />
+          </Field>
+          <Field label="Lien Google Maps" hint="Colle le lien de ta boutique sur Google Maps">
+            <input
+              value={values.map_url}
+              onChange={set("map_url")}
+              placeholder="https://maps.app.goo.gl/…"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>

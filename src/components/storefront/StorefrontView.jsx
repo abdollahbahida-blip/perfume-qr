@@ -9,6 +9,7 @@ import StoreHeader from "@/components/storefront/StoreHeader";
 import StoreHero from "@/components/storefront/StoreHero";
 import CategoryNav from "@/components/storefront/CategoryNav";
 import TrustStrip from "@/components/storefront/TrustStrip";
+import StoreLocation from "@/components/storefront/StoreLocation";
 import { useCart } from "@/hooks/useCart";
 import { orderMessage, waLink } from "@/lib/shop-utils";
 import { recordStoreEvent } from "@/lib/server-fns";
@@ -192,6 +193,8 @@ export default function StorefrontView({ shop, products, categories = [] }) {
       </section>
 
       <PackGallery shop={shop} packs={packs} onAdd={cart.add} />
+
+      <StoreLocation shop={shop} />
 
       <section className="mt-14 border-y border-border/70 bg-secondary/70 md:mt-20">
         <div className="shell flex flex-col items-center gap-6 py-12 text-center md:flex-row md:justify-between md:text-start">

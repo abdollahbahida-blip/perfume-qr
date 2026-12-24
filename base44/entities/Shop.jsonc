@@ -57,6 +57,10 @@
       "type": "string",
       "description": "Opening hours, e.g. 9H \u2014 21H"
     },
+    "map_url": {
+      "type": "string",
+      "description": "Google Maps link of the boutique location, opened by the storefront location button"
+    },
     "instagram": {
       "type": "string"
     },

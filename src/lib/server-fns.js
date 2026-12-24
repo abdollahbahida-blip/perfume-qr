@@ -15,6 +15,7 @@ const shopInput = z.object({
   city: z.string().max(80).default(""),
   address: z.string().max(200).default(""),
   hours: z.string().max(60).default(""),
+  map_url: z.string().max(700).default(""),
   instagram: z.string().max(160).default(""),
   currency: z.enum(["MAD", "EUR", "USD", "GBP", "AED"]).default("MAD"),
 });
