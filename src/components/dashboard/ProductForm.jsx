@@ -14,6 +14,8 @@ const EMPTY = {
   brand: "",
   family: "",
   notes: "",
+  notes_fr: "",
+  notes_ar: "",
   description: "",
   price: "",
   old_price: "",
@@ -138,11 +140,27 @@ export default function ProductForm({
             </Field>
           </div>
 
-          <Field label="Notes" hint="Tête, cœur et fond sur une ligne">
+          <Field
+            label="Notes — Français"
+            hint="Séparées par des virgules, affichées avec des points ( • )"
+          >
             <input
-              value={values.notes}
-              onChange={set("notes")}
-              placeholder="Safran · Rose · Oud, ambre, musc"
+              value={values.notes_fr}
+              onChange={set("notes_fr")}
+              placeholder="Safran, Rose, Oud, Ambre, Musc"
+              className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
+            />
+          </Field>
+
+          <Field
+            label="المكوّنات — العربية"
+            hint="مفصولة بفاصلة، وكتظهر بنقاط ( • ) فالستور"
+          >
+            <input
+              dir="rtl"
+              value={values.notes_ar}
+              onChange={set("notes_ar")}
+              placeholder="الزعفران، الورد، العود، العنبر، المسك"
               className="h-10 w-full rounded-sm border border-input bg-card px-3 text-[13.5px] outline-none focus:border-foreground/40"
             />
           </Field>

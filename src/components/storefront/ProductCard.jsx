@@ -3,6 +3,7 @@ import { Image } from "@/components/ui/image";
 import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
 import { categoryLabel, useLang } from "@/lib/i18n";
 import { trackLead } from "@/components/MetaPixel";
+import { notesLine } from "@/lib/perfume-notes";
 
 const LABELS = {
   ar: {
@@ -26,6 +27,7 @@ export default function ProductCard({ product, shop, onOpen }) {
   const t = LABELS[lang];
   const amount = Number(product.price);
   const hasPrice = Number.isFinite(amount) && amount > 0;
+  const notes = notesLine(product, lang);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-38px_hsl(24_30%_18%/0.55)]">
@@ -100,6 +102,10 @@ export default function ProductCard({ product, shop, onOpen }) {
             .filter(Boolean)
             .join(" · ") || "\u00a0"}
         </p>
+
+        {notes ? (
+          <p className="mt-1 truncate text-[10.5px] text-accent/85">{notes}</p>
+        ) : null}
 
         {hasPrice ? (
           <p className="mt-1.5 text-[14px] font-semibold text-foreground md:text-[15px]">

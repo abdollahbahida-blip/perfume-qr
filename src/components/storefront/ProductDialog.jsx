@@ -4,6 +4,7 @@ import { MessageCircle, ShoppingBag } from "lucide-react";
 import { formatPrice, orderMessage, waLink } from "@/lib/shop-utils";
 import { categoryLabel, useLang } from "@/lib/i18n";
 import { trackLead } from "@/components/MetaPixel";
+import { productNotes } from "@/lib/perfume-notes";
 
 const COPY = {
   ar: {
@@ -27,6 +28,7 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
   const t = COPY[lang];
   const amount = Number(product?.price);
   const hasPrice = Number.isFinite(amount) && amount > 0;
+  const notes = productNotes(product, lang);
 
   return (
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
@@ -76,10 +78,17 @@ export default function ProductDialog({ shop, product, onClose, onAdd }) {
 
               <div className="lux-rule mt-4" />
 
-              {product.notes ? (
+              {notes.length ? (
                 <div className="mt-4">
                   <p className="lux-eyebrow">{t.notes}</p>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-foreground">{product.notes}</p>
+                  <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] leading-relaxed text-foreground">
+                    {notes.map((note, index) => (
+                      <span key={`${note}-${index}`} className="inline-flex items-center gap-1.5">
+                        {index > 0 ? <span className="text-accent">•</span> : null}
+                        {note}
+                      </span>
+                    ))}
+                  </p>
                 </div>
               ) : null}
 

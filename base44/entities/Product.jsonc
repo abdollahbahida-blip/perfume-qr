@@ -23,7 +23,15 @@
     },
     "notes": {
       "type": "string",
-      "description": "Top, heart and base notes on one line"
+      "description": "Legacy single-language notes; used only when the bilingual notes are empty"
+    },
+    "notes_fr": {
+      "type": "string",
+      "description": "Perfume notes in French, separated by commas"
+    },
+    "notes_ar": {
+      "type": "string",
+      "description": "Perfume notes in Arabic, separated by commas"
     },
     "description": {
       "type": "string"
