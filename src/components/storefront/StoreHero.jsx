@@ -1,5 +1,6 @@
 import { MessageCircle, ShoppingBag, ArrowLeft, Sparkles } from "lucide-react";
 import { Image } from "@/components/ui/image";
+import Logo3D from "@/components/storefront/Logo3D";
 import { useLang } from "@/lib/i18n";
 
 const COPY = {
@@ -42,12 +43,7 @@ export default function StoreHero({
         <div className="text-center lg:text-start">
           {obsidian && shop.logo_url ? (
             <div className="flex flex-col items-center lg:items-start">
-              <Image
-                src={shop.logo_url}
-                alt={shop.name}
-                loading="eager"
-                className="h-auto w-full max-w-[280px] object-contain sm:max-w-[340px] lg:max-w-[400px]"
-              />
+              <Logo3D src={shop.logo_url} alt={shop.name} />
               <div className="lux-rule mt-5 w-28" />
               {meta ? (
                 <p className="mt-3 text-[11.5px] tracking-[0.16em] text-muted-foreground">
