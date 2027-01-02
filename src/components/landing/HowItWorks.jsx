@@ -1,81 +1,55 @@
-import { useLang } from "@/lib/i18n";
+import { Link2, MessageCircle, QrCode, Sparkles } from "lucide-react";
 
-const COPY = {
-  ar: {
-    label: "كيفاش كتخدم",
-    title: "أربع خطوات، ومحلك كيولي عندو ستور رقمي.",
-    steps: [
-      {
-        n: "01",
-        title: "كنوجدو الستور ديالك",
-        copy: "ستور رقمي خاص بمحلك، بالاسم واللوغو والألوان ديالك، بالدارجة والفرنسية.",
-      },
-      {
-        n: "02",
-        title: "كنضيفو العطور",
-        copy: "الصور، الأسماء، الماركات، الأثمنة والأوصاف — كتالوج كامل ومنظم بالأصناف.",
-      },
-      {
-        n: "03",
-        title: "كتوصلك الـ QR code",
-        copy: "كود فريد خاص بمحلك، جاهز للطباعة والعرض فالمحل ولا فالفواتير.",
-      },
-      {
-        n: "04",
-        title: "الزبون كيسكان وكيطلب",
-        copy: "كيتفرج فالعطور، كيختار، وكيصيفط الطلب على واتساب ديالك برسالة جاهزة.",
-      },
-    ],
+const STEPS = [
+  {
+    n: "01",
+    icon: MessageCircle,
+    title: "كتواصل معانا وكتعطينا المعلومات",
+    copy: "الاسم، اللوغو، وصور العطور — كلشي على واتساب، بلا استمارات وبلا تعقيد.",
   },
-  fr: {
-    label: "Comment ça marche",
-    title: "Quatre étapes, et votre parfumerie a sa boutique.",
-    steps: [
-      {
-        n: "01",
-        title: "Nous créons votre boutique",
-        copy: "Une boutique à votre nom, votre logo et vos couleurs, en arabe et en français.",
-      },
-      {
-        n: "02",
-        title: "Nous ajoutons les parfums",
-        copy: "Photos, noms, marques, prix et descriptions — un catalogue complet, classé par catégories.",
-      },
-      {
-        n: "03",
-        title: "Vous recevez le QR code",
-        copy: "Un code unique pour votre maison, prêt à imprimer pour le comptoir ou les factures.",
-      },
-      {
-        n: "04",
-        title: "Le client scanne et commande",
-        copy: "Il parcourt les parfums, choisit, et envoie sa commande sur votre WhatsApp.",
-      },
-    ],
+  {
+    n: "02",
+    icon: Sparkles,
+    title: "كنوجدو ليك متجر خاص بالهوية ديالك",
+    copy: "كنرتبو العطور، التصنيفات والصور، وكنربطو رقم واتساب ديالك باش الطلبات توصلك مباشرة.",
   },
-};
+  {
+    n: "03",
+    icon: QrCode,
+    title: "كتستلم الرابط و QR Code ديالك",
+    copy: "كتشاركهم مع الزبناء فالمحل، فالستوري ولا فالفاتورة — ومن ديك الساعة الستور ديالك خدام.",
+  },
+];
 
 export default function HowItWorks() {
-  const { lang } = useLang();
-  const t = COPY[lang];
-
   return (
-    <section id="how" className="scroll-mt-20 border-t border-border/60 bg-secondary/40 py-20 md:py-28">
+    <section id="how" className="scroll-mt-20 border-t border-border/60 py-20 md:py-28">
       <div className="shell">
         <div className="max-w-2xl">
-          <p className="label-caps text-accent">{t.label}</p>
-          <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">{t.title}</h2>
+          <p className="label-caps text-accent">ثلاث خطوات</p>
+          <h2 className="mt-4 text-3xl leading-[1.3] md:text-4xl">كيفاش كنخدمو؟</h2>
+          <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">
+            نتا كتعطينا المعلومات، وحنا كنديرو الخدمة. ما كاين حتى شي حاجة تقنية عليك.
+          </p>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {t.steps.map((step) => (
-            <div key={step.n} className="bg-card p-7">
-              <p className="font-heading text-2xl text-accent">{step.n}</p>
-              <h3 className="mt-4 text-lg leading-snug">{step.title}</h3>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">{step.copy}</p>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-sm border border-border bg-border md:grid-cols-3">
+          {STEPS.map(({ n, icon: Icon, title, copy }) => (
+            <div key={n} className="bg-card p-7">
+              <div className="flex items-center justify-between">
+                <Icon className="size-5 text-accent" strokeWidth={1.4} />
+                <p className="font-heading text-2xl text-accent">{n}</p>
+              </div>
+              <h3 className="mt-5 text-lg leading-snug">{title}</h3>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">{copy}</p>
             </div>
           ))}
         </div>
+
+        <p className="mt-6 flex items-center gap-2 text-[12px] text-muted-foreground">
+          <Link2 className="size-3.5 text-accent" strokeWidth={1.6} />
+          الرابط و QR Code كيبقاو ديالك، وكتشاركهم مع من بغيت.
+        </p>
       </div>
     </section>
   );

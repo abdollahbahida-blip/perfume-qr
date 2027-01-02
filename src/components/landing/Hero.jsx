@@ -1,42 +1,15 @@
-import { ArrowLeft, ArrowRight, MessageCircle, QrCode, Sparkles, Wallet } from "lucide-react";
+import { ArrowLeft, MessageCircle, QrCode, Smartphone, Wallet } from "lucide-react";
 import PhoneMockup from "@/components/landing/PhoneMockup";
-import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
-const COPY = {
-  ar: {
-    badge: "ستورات رقمية لمحلات العطور فالمغرب",
-    title: "المحل ديال العطور ديالك يستاهل يكون عندو ستور رقمي احترافي!",
-    sub: "وجدنا ليك حل باش تعرض العطور ديالك بطريقة عصرية ومنظمة. كل زبون يقدر يشوف المنتجات والأثمنة ديالك من تلفونو، غير بسكان ديال QR Code.",
-    whatsapp: "تواصل معانا فالواتساب",
-    demo: "شوف كيفاش خدام",
-    perks: [
-      { icon: Wallet, label: "أداء مرة واحدة، بلا اشتراك شهري" },
-      { icon: Sparkles, label: "بالدارجة والفرنسية" },
-      { icon: QrCode, label: "QR Code دائم ديال محلك" },
-    ],
-    caption: "ستور خاص بمحلك · رابط و QR Code فريد",
-  },
-  fr: {
-    badge: "Boutiques digitales pour les parfumeries au Maroc",
-    title: "Votre parfumerie mérite une boutique digitale à sa hauteur.",
-    sub: "Des photos soignées, un catalogue classé, un QR code à votre nom et des commandes qui arrivent directement sur WhatsApp. Nous créons la boutique, vous la pilotez.",
-    whatsapp: "Écrire sur WhatsApp",
-    demo: "Voir comment ça marche",
-    perks: [
-      { icon: Wallet, label: "Paiement unique, sans abonnement" },
-      { icon: Sparkles, label: "Arabe et français" },
-      { icon: QrCode, label: "QR code permanent" },
-    ],
-    caption: "Une boutique à votre nom · lien et QR code uniques",
-  },
-};
+const OFFER = [
+  { icon: Smartphone, label: "متجر إلكتروني خاص بيك" },
+  { icon: QrCode, label: "QR Code خاص بمتجرك" },
+  { icon: MessageCircle, label: "الطلب مباشرة عبر واتساب" },
+  { icon: Wallet, label: "900 درهم مرة وحدة — بلا اشتراك شهري" },
+];
 
 export default function Hero() {
-  const { lang } = useLang();
-  const t = COPY[lang];
-  const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
-
   return (
     <section className="relative overflow-hidden border-b border-border/70">
       <div
@@ -47,51 +20,61 @@ export default function Hero() {
             "radial-gradient(60% 60% at 80% 0%, rgba(197,160,89,0.22) 0%, transparent 62%), radial-gradient(50% 45% at 0% 100%, rgba(232,214,178,0.55) 0%, transparent 70%)",
         }}
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+      />
 
-      <div className="shell relative grid gap-16 py-16 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24">
+      <div className="shell relative grid gap-16 py-14 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-20">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-card/70 px-3.5 py-1.5 text-[11px] text-muted-foreground">
             <span className="size-1.5 rounded-full bg-accent" />
-            {t.badge}
+            متجر إلكتروني لمحلات العطور فالمغرب · 900 درهم مرة وحدة
           </p>
 
-          <h1 className="mt-7 max-w-xl text-[2.4rem] leading-[1.18] tracking-[-0.01em] md:text-[3.2rem]">
-            {t.title}
+          <h1 className="mt-7 max-w-xl text-[2.3rem] leading-[1.2] tracking-[-0.01em] md:text-[3.1rem]">
+            عطورك تستاهل تكون معروضة فمتجر احترافي باسمك
           </h1>
 
-          <p className="mt-6 max-w-lg text-[14px] leading-relaxed text-muted-foreground">{t.sub}</p>
+          <p className="mt-6 max-w-lg text-[14px] leading-[1.9] text-muted-foreground">
+            جمع جميع العطور ديالك فمتجر إلكتروني خاص بيك، باللوغو والهوية ديالك. خلي الزبناء يتفرجو
+            فمنتجاتك، يكتاشفو المجموعة ديالك ويتواصلو معاك مباشرة عبر واتساب.
+          </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <ul className="mt-7 grid max-w-lg gap-2 sm:grid-cols-2">
+            {OFFER.map(({ icon: Icon, label }) => (
+              <li
+                key={label}
+                className="flex items-start gap-2 text-[12px] leading-snug text-foreground"
+              >
+                <Icon className="mt-0.5 size-3.5 shrink-0 text-accent" strokeWidth={1.7} />
+                {label}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
-              href={contactWaLink(lang)}
+              href={contactWaLink()}
               target="_blank"
               rel="noreferrer"
-              className="btn-gold gap-2 px-6 py-3.5"
+              className="btn-gold gap-2 px-7 py-3.5 text-[13.5px]"
             >
               <MessageCircle className="size-4" strokeWidth={1.9} />
-              {t.whatsapp}
+              بغيت المتجر ديالي
             </a>
             <a
-              href="#how"
-              className="inline-flex items-center gap-2 rounded-sm border border-foreground/20 bg-card/40 px-6 py-3.5 text-[13px] transition-colors hover:border-accent hover:text-accent"
+              href="#demo"
+              className="inline-flex items-center justify-center gap-2 rounded-sm border border-foreground/20 bg-card/40 px-6 py-3.5 text-[13px] transition-colors hover:border-accent hover:text-accent"
             >
-              {t.demo}
-              <Arrow className="size-4" strokeWidth={1.8} />
+              شوف المتجر كيفاش كيخدم
+              <ArrowLeft className="size-4" strokeWidth={1.8} />
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-border pt-6">
-            {t.perks.map(({ icon: Icon, label }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 text-[11.5px] text-muted-foreground"
-              >
-                <Icon className="size-3.5 text-accent" strokeWidth={1.6} />
-                {label}
-              </span>
-            ))}
-          </div>
+          <p className="mt-4 text-[11.5px] text-muted-foreground">
+            ضغطة وحدة وغادي تتفتح ليك محادثة واتساب — بلا استمارات وبلا انتظار.
+          </p>
         </div>
 
         <div className="relative">
@@ -103,7 +86,9 @@ export default function Hero() {
           <div className="relative">
             <PhoneMockup />
           </div>
-          <p className="mt-8 text-center text-[11px] text-muted-foreground">{t.caption}</p>
+          <p className="mt-8 text-center text-[11px] text-muted-foreground">
+            هاكدا كيشوف الزبون الستور ديالك فالتليفون · رابط و QR Code فريد
+          </p>
         </div>
       </div>
     </section>

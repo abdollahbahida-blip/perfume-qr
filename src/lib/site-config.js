@@ -5,7 +5,9 @@ export const SITE_URL = "https://perfumeqr.com";
 export const CONTACT_WHATSAPP = "212635670331";
 
 export const CONTACT_MESSAGE =
-  "سلام، بغيت ندير ستور رقمي خاص بمحل العطور ديالي. ممكن تعطيني التفاصيل؟";
+  "سلام، مهتم بالمتجر الإلكتروني ديال العطور بـ900 درهم. بغيت نعرف كيفاش نقدر نبدا.";
+
+export const PRICE = "900 درهم";
 
 export function contactWaLink() {
   return `https://wa.me/${CONTACT_WHATSAPP}?text=${encodeURIComponent(CONTACT_MESSAGE)}`;

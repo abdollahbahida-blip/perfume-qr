@@ -15,6 +15,7 @@ export default function WhatsAppFab() {
       className="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-[12.5px] font-medium text-[#0b2e17] shadow-xl transition-transform hover:scale-[1.03]"
     >
       <MessageCircle className="size-4" strokeWidth={1.9} />
+      <span className="sm:hidden">واتساب</span>
       <span className="hidden sm:inline">{LABEL[lang]}</span>
     </a>
   );

@@ -7,13 +7,14 @@ import { contactWaLink } from "@/lib/site-config";
 const COPY = {
   ar: {
     nav: [
-      { href: "/platform#features", label: "شنو كاين" },
-      { href: "/platform#how", label: "كيفاش كتخدم" },
+      { href: "/platform#problems", label: "المشاكل" },
+      { href: "/platform#features", label: "المميزات" },
       { href: "/platform#demo", label: "الستور التجريبي" },
-      { href: "/platform#qr", label: "الـ QR" },
+      { href: "/platform#how", label: "كيفاش كنخدمو" },
       { href: "/platform#pricing", label: "الثمن" },
+      { href: "/platform#faq", label: "الأسئلة" },
     ],
-    cta: "بغيت ستور ديالي",
+    cta: "بغيت المتجر ديالي",
   },
   fr: {
     nav: [

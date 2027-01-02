@@ -1,31 +1,10 @@
 import { MessageCircle } from "lucide-react";
-import { useLang } from "@/lib/i18n";
 import { contactWaLink } from "@/lib/site-config";
 
-const COPY = {
-  ar: {
-    eyebrow: "ستور ديالك",
-    title: "بغيتي حتى نتا ستور ديالك؟",
-    sub: "وجد ستور رقمي احترافي خاص بمحل العطور ديالك، وخلي الزبناء يكتاشفو المنتجات ديالك بسهولة.",
-    cta: "بغيت ستور ديالي",
-    note: "ضغط على الزر، وغادي تتفتح ليك محادثة واتساب مباشرة.",
-  },
-  fr: {
-    eyebrow: "Votre boutique",
-    title: "Vous voulez aussi votre boutique ?",
-    sub: "Nous créons une boutique digitale professionnelle pour votre parfumerie, pour que vos clients découvrent vos produits facilement.",
-    cta: "Je veux ma boutique",
-    note: "Un clic ouvre directement la conversation WhatsApp.",
-  },
-};
-
 export default function ClosingCta() {
-  const { lang } = useLang();
-  const t = COPY[lang];
-
   return (
     <section
-      id="store"
+      id="start"
       className="scroll-mt-24 border-t border-border/60 bg-secondary/50 py-20 md:py-28"
     >
       <div className="shell">
@@ -44,13 +23,14 @@ export default function ClosingCta() {
           />
 
           <div className="relative">
-            <p className="lux-eyebrow">{t.eyebrow}</p>
-            <h2 className="mx-auto mt-4 max-w-xl text-[27px] leading-[1.35] md:text-[38px]">
-              {t.title}
+            <p className="lux-eyebrow">بدا دابا</p>
+            <h2 className="mx-auto mt-4 max-w-2xl text-[26px] leading-[1.35] md:text-[36px]">
+              خلي الزبون يكتاشف عالم العطور ديالك بطريقة احترافية
             </h2>
             <div className="lux-rule mx-auto mt-5 w-24" />
             <p className="mx-auto mt-5 max-w-lg text-[13.5px] leading-[1.95] text-muted-foreground">
-              {t.sub}
+              ما تخليش منتجاتك متفرقة بين الصور والمحادثات. جمعها فمتجر واحد، باسمك وبالهوية ديالك،
+              وخلي الزبون يكتاشف المجموعة ديالك بسهولة.
             </p>
 
             <a
@@ -60,10 +40,12 @@ export default function ClosingCta() {
               className="btn-gold mt-8 inline-flex items-center gap-2.5 px-8 py-4 text-[13.5px]"
             >
               <MessageCircle className="size-4" strokeWidth={1.9} />
-              {t.cta}
+              تواصل معانا وبدا متجرك
             </a>
 
-            <p className="mt-4 text-[11.5px] text-muted-foreground">{t.note}</p>
+            <p className="mt-4 text-[11.5px] text-muted-foreground">
+              ضغطة وحدة وغادي تتفتح ليك محادثة واتساب مباشرة.
+            </p>
           </div>
         </div>
       </div>
